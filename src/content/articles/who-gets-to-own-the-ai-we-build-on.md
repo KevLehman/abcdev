@@ -4,18 +4,22 @@ title: "Who gets to own the AI we build on?"
 date: 2026-12-01
 slug: "who-gets-to-own-the-ai-we-build-on"
 tags: ["ai", "opensource", "programming"]
-excerpt: "If my database host drops the version I need, I can move it. When an AI provider retires a model, what can I take with me?"
+excerpt: "Anthropic and OpenAI have good reasons to slow the AI race. They also have a financial stake in who gets to enter it."
 draft: false
 unlisted: true
 featured: false
 featuredImage: "../../assets/images/ai-gatehouse.webp"
 ---
 
-If my database host drops the version of PostgreSQL my application needs, I have a migration on my hands. I can restore a backup on another machine, run the same version there and upgrade after I've tested it. When Anthropic [retired Claude Sonnet 3.5 from its API](https://platform.claude.com/docs/en/about-claude/model-deprecations) on October 28, 2025, developers could take their prompts and test cases with them. The one thing they couldn't take was the model those tests had passed against.
+There's money in building a great AI model. There's likely more money in being the *only* company that can build one. What do Anthropic and OpenAI stand to gain by slowing the race?
 
-I don't expect Anthropic to run an old model forever. What worries me about Anthropic and OpenAI helping write the safety rules for frontier AI is that the rules could make renting a model the only practical option. A choice between five database hosts means something because I can take PostgreSQL to a sixth. A choice between five proprietary models still leaves five companies deciding which parts of my application get to keep working.
+OpenAI and Anthropic can both come out ahead under stronger safeguards. If both have to test their next model before shipping it, neither has to worry as much about the other signing up customers by skipping the tests. Meanwhile, their investors can fund the work and their customers can keep paying for the models already on sale. Dario Amodei [makes that case himself](https://darioamodei.com/post/we-must-pace-the-frontier): he wants time for safety work “without sacrificing commercial advantage.”
 
-In his [first essay](https://darioamodei.com/post/we-must-pace-the-frontier), Dario Amodei makes a proposal I like: give outside evaluators access comparable to what the lab's own safety researchers have, and let them publish uncomfortable findings. If a company says its model is safe, somebody outside the company ought to be able to look. He also wants competing labs to work together on safety standards, with the government mediating or allowing that coordination.
+In 1958, the U.S., Britain and the Soviet Union [suspended nuclear testing](https://history.state.gov/historicaldocuments/frus1961-63v07-09mSupp/summaryvii). They spent the next three years negotiating a ban. In September 1961, the Soviets resumed testing. [Kennedy said afterward](https://www.presidency.ucsb.edu/documents/the-presidents-news-conference-190) that Moscow had prepared the series in secret while the talks were still going on. Washington could see when Moscow broke the pause. It couldn't see how long Moscow had been getting ready to break it.
+
+OpenAI ran into that uncertainty in September. [Sam Altman and Greg Brockman](https://openai.com/index/people-must-remain-in-control-of-the-future/) say they paused training and evaluation of their most capable models for safety work “at a real competitive cost to OpenAI.” Now, let's think for a second: I run a company that wants to make money. I publicly call for pacing the frontier, then I pause training for safety. If my rival keeps training and signs up the customers I was counting on, what are the odds I'm going to lose money being nice a second time?
+
+Both companies want their model to be the gold standard for AI: the one developers reach for when they start a project and keep paying for once it ships. If I can persuade my rival to slow down while I keep going, I get the first shot at becoming that default. That's where the money is.
 
 {% embed https://darioamodei.com/post/we-must-pace-the-frontier %}
 
@@ -23,7 +27,7 @@ The [second essay](https://darioamodei.com/post/we-must-pace-the-frontier-part-2
 
 {% embed https://darioamodei.com/post/we-must-pace-the-frontier-part-2 %}
 
-Sam Altman, Greg Brockman and OpenAI make a different case in [*People must remain in control of the future*](https://openai.com/index/people-must-remain-in-control-of-the-future/). They argue that competition gives people choices and helps keep any one company from gaining too much power. But competition also gives each lab a reason to keep going when it ought to stop. OpenAI says it paused training and evaluation of its most capable models in September for safety work, without knowing whether other labs were taking comparable precautions. A shared standard would make it easier for a lab to take that time without handing a rival a lead.
+Altman and Brockman also make a case for competition in [*People must remain in control of the future*](https://openai.com/index/people-must-remain-in-control-of-the-future/). They argue that competing labs give people choices and help keep any one company from gaining too much power.
 
 {% embed https://openai.com/index/people-must-remain-in-control-of-the-future/ %}
 
