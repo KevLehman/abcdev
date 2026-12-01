@@ -4,16 +4,16 @@ title: "Who gets to own the AI we build on?"
 date: 2026-12-01
 slug: "who-gets-to-own-the-ai-we-build-on"
 tags: ["ai", "opensource", "programming"]
-excerpt: "A retired model can't be pinned back into existence. What Anthropic and OpenAI's safety proposals mean for the people who want to run their own models."
+excerpt: "If my database host drops the version I need, I can move it. When an AI provider retires a model, what can I take with me?"
 draft: false
 unlisted: true
 featured: false
 featuredImage: "../../assets/images/ai-gatehouse.webp"
 ---
 
-On October 28, 2025, Anthropic retired both versions of Claude Sonnet 3.5 from its API. You could have pinned the exact model ID, kept your prompts in Git and tested every release of your application. On October 29, the same request would still fail. Anthropic [gave developers advance notice](https://platform.claude.com/docs/en/about-claude/model-deprecations). What it couldn't give them through an API was the option to keep running the version they'd tested.
+If my database host drops the version of PostgreSQL my application needs, I have a migration on my hands. I can restore a backup on another machine, run the same version there and upgrade after I've tested it. When Anthropic [retired Claude Sonnet 3.5 from its API](https://platform.claude.com/docs/en/about-claude/model-deprecations) on October 28, 2025, developers could take their prompts and test cases with them. The one thing they couldn't take was the model those tests had passed against.
 
-I kept thinking about that retirement notice while reading what Anthropic and OpenAI want to do about the pace of AI development. Retiring a service is an ordinary business decision. It becomes a different question when the companies selling the service also help write the rules for building an alternative.
+I don't expect Anthropic to run an old model forever. What worries me about Anthropic and OpenAI helping write the safety rules for frontier AI is that the rules could make renting a model the only practical option. A choice between five database hosts means something because I can take PostgreSQL to a sixth. A choice between five proprietary models still leaves five companies deciding which parts of my application get to keep working.
 
 In his [first essay](https://darioamodei.com/post/we-must-pace-the-frontier), Dario Amodei makes a proposal I like: give outside evaluators access comparable to what the lab's own safety researchers have, and let them publish uncomfortable findings. If a company says its model is safe, somebody outside the company ought to be able to look. He also wants competing labs to work together on safety standards, with the government mediating or allowing that coordination.
 
@@ -43,6 +43,6 @@ Take a team routing support tickets in Spanish. They've tested a model on the di
 
 Downloadable weights already give you part of that freedom. Open source goes further because the next person may want to understand or change how the model was built. [Ai2's OLMo 2](https://allenai.org/olmo2), for example, includes training code, data, recipes and intermediate checkpoints. A researcher investigating a failure can compare stages of training and share what they find without needing a job at Ai2. That's why the [Open Source Initiative's definition](https://opensource.org/ai/open-source-ai-definition) asks for the code and information about the training data as well as the parameters. Being able to run the finished product and being able to work on it are different freedoms.
 
-Open source doesn't pay the compute bill. It also makes a release harder to undo: once people have copies of the weights, the original lab can't recall them like an API endpoint. That's a good reason to test a capable model before releasing it. I'd want public criteria for those tests, independent evaluators that smaller teams can afford to use, and a way to challenge a decision. Otherwise “anyone can build one if it's safe” can quietly become “anyone can buy access.”
+The hardest argument against releasing model weights is also the strongest argument for keeping them: once I have a copy, the lab can't switch it off. That protects my support team's working software. It also means the lab can't recall a dangerous model. I'd want an independent evaluation before release that takes that second consequence seriously, with public criteria and a way for a small lab to get its evidence heard.
 
-I'd support a rule that made a frontier lab show its work before shipping a dangerous model. I'd also want an independent team that meets the same standard to be able to release an open one. When the next retirement notice lands, the people who built on that model should have a say in when they move.
+Here's where I'd draw the line. If evaluators can show that a particular model poses a risk serious enough to keep its weights private, I'd support withholding it. But suppose the test for *every* model at the frontier were whether its maker could disable every copy tomorrow. An open model would fail before anyone tested what it could do. We'd have written a rule about who can own the software and called it a safety standard.
