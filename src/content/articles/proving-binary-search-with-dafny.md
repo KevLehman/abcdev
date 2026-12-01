@@ -3,6 +3,7 @@ idx: 23
 title: "What it takes to prove binary search works"
 date: 2026-10-27
 slug: "proving-binary-search-with-dafny"
+devtoUrl: "https://dev.to/kaleman15/what-it-takes-to-prove-binary-search-works-118f"
 tags: ["javascript", "programming", "algorithms", "formalverification"]
 excerpt: "I used Dafny to verify binary search, broke its termination, and compiled the working version to JavaScript."
 draft: false

@@ -3,6 +3,7 @@ idx: 28
 title: "What does it mean to formally verify software?"
 date: 2026-11-10
 slug: "what-does-it-mean-to-formally-verify-software"
+devtoUrl: "https://dev.to/kaleman15/what-does-it-mean-to-formally-verify-software-1o3b"
 tags: ["softwareengineering", "programming", "ai"]
 excerpt: "Formal verification checks software against precise properties. Here's how that works and why it matters when AI can write code faster than we can review it."
 draft: false
