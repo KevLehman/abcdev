@@ -24,8 +24,7 @@ const entries = await Promise.all(articles.map(async (article) => {
 <Base title="Kevin Aleman — Bitácora" description="Una bitácora sobre código, juegos y vida." active="logbook" lang="es">
   <div class="wrap">
     <section class="hero">
-      <p class="eyebrow">// bitácora personal</p>
-      <h1 class="thesis">Escribo sobre vida, ingeniería e <em>inteligencia artificial</em>.</h1>
+      <h1 class="thesis">Escribo sobre vida, ingeniería e inteligencia artificial.</h1>
       <p class="sub">Ingeniero en El Salvador. Una bitácora sobre lo que construyo, juego y aprendo.</p>
     </section>
     {featured.length > 0 && (
@@ -50,9 +49,8 @@ const entries = await Promise.all(articles.map(async (article) => {
 </Base>
 <style>
   .hero { padding: 64px 0 40px; border-bottom: 1px solid var(--hairline); }
-  .thesis { font-family: var(--font-display); font-weight: 500; font-size: 3.1rem;
-    line-height: 1.04; letter-spacing: -.02em; max-width: 18ch; margin-top: 18px; }
-  .thesis em { font-family: var(--font-body); font-style: italic; font-weight: 400; color: var(--signal); }
+  .thesis { font-family: var(--font-body); font-weight: 400; font-size: 3.1rem;
+    line-height: 1.04; letter-spacing: -.02em; max-width: 18ch; }
   .sub { margin-top: 20px; color: var(--slate); font-size: 1.05rem; max-width: 52ch; }
   .empty { margin-top: 20px; color: var(--slate); }
   .start { padding: 32px 0; border-bottom: 1px solid var(--hairline); }

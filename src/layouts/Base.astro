@@ -28,9 +28,15 @@ const pageAlternate = alternate ?? pageAlternates[Astro.url.pathname.replace(/\/
     <BaseHead title={title} description={description} canonical={canonical} ogImage={ogImage} oembed={oembed} markdown={markdown} article={article} noindex={noindex} lang={lang} alternate={pageAlternate} />
   </head>
   <body>
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
     <SiteHeader active={active} lang={lang} alternate={pageAlternate} />
-    <main><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
     <SiteFooter lang={lang} />
     <SearchPalette lang={lang} />
   </body>
 </html>
+<style>
+  .skip-link { position: absolute; z-index: 1; top: .5rem; left: .5rem; padding: .5rem 1rem;
+    background: var(--bone); color: var(--graphite); }
+  .skip-link:not(:focus) { transform: translateY(calc(-100% - 1rem)); }
+</style>

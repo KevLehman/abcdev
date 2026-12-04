@@ -2,6 +2,7 @@
 import ThemeToggle from './ThemeToggle.astro';
 interface Props { active?: string; lang?: 'en' | 'es'; alternate?: string; }
 const { active, lang = 'en', alternate } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/?$/, '/');
 const items = [
   { href: lang === 'es' ? '/es/' : '/', en: 'logbook', es: 'bitácora', key: 'logbook' },
   { href: lang === 'es' ? '/es/about/' : '/about/', en: 'about', es: 'acerca de', key: 'about' },
@@ -18,7 +19,7 @@ const items = [
     <nav aria-label={lang === 'es' ? 'Sitio' : 'Site'}>
       <div class="nav-links">
         {items.map((i) => (
-          <a href={i.href} class={active === i.key ? 'active' : ''} data-en={i.en} data-es={i.es}>{i[lang]}</a>
+          <a href={i.href} class={active === i.key ? 'active' : ''} aria-current={currentPath === i.href ? 'page' : undefined} data-en={i.en} data-es={i.es}>{i[lang]}</a>
         ))}
       </div>
       <div class="nav-tools">
@@ -45,6 +46,7 @@ const items = [
   .nav-links, .nav-tools { display: contents; }
   nav a { color: var(--graphite); text-decoration: none; }
   nav a:hover, nav a.active { color: var(--signal); }
+  nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
   #search-open { font-family: var(--font-mono); font-size: .8rem; background: none; border: 0;
     padding: 0; color: var(--graphite); cursor: pointer; }
   #search-open:hover { color: var(--signal); }
@@ -57,5 +59,9 @@ const items = [
   @media (max-width: 640px) {
     nav { flex-direction: column; align-items: flex-start; gap: 12px; }
     #search-open kbd { display: none; }
+  }
+  @media (pointer: coarse), (max-width: 640px) {
+    nav a, #search-open { min-width: 44px; min-height: 44px; }
+    nav a { display: inline-flex; align-items: center; justify-content: center; }
   }
 </style>

@@ -24,8 +24,7 @@ const entries = await Promise.all(all.map(async (a) => {
 <Base title="Kevin Aleman — Logbook" description="A logbook of code, games, and life by Kevin Aleman." active="logbook">
   <div class="wrap">
     <section class="hero">
-      <p class="eyebrow">// personal log</p>
-      <h1 class="thesis">I write about life, engineering &amp; <em>artificial intelligence</em>.</h1>
+      <h1 class="thesis">I write about life, engineering &amp; artificial intelligence.</h1>
       <p class="sub">Engineer in El Salvador. A logbook of what I'm building, playing, and figuring out — code, games, and everything around them.</p>
     </section>
     {featured.length > 0 && (
@@ -50,9 +49,8 @@ const entries = await Promise.all(all.map(async (a) => {
 </Base>
 <style>
   .hero { padding: 64px 0 40px; border-bottom: 1px solid var(--hairline); }
-  .thesis { font-family: var(--font-display); font-weight: 500; font-size: 3.1rem;
-    line-height: 1.04; letter-spacing: -.02em; max-width: 18ch; margin-top: 18px; }
-  .thesis em { font-family: var(--font-body); font-style: italic; font-weight: 400; color: var(--signal); }
+  .thesis { font-family: var(--font-body); font-weight: 400; font-size: 3.1rem;
+    line-height: 1.04; letter-spacing: -.02em; max-width: 18ch; }
   .sub { margin-top: 20px; color: var(--slate); font-size: 1.05rem; max-width: 52ch; }
   .start { padding: 32px 0; border-bottom: 1px solid var(--hairline); }
   .start h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.4rem; }

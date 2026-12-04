@@ -86,9 +86,9 @@ const index = arts.map((a) => ({
       }
     };
 
-    const search = () => {
+    const search = (selectedHref?: string) => {
       results = searchArticles(data.filter((entry) => entry.lang === document.documentElement.lang), input.value);
-      active = 0;
+      active = selectedHref ? Math.max(0, results.findIndex((entry) => entry.href === selectedHref)) : 0;
       renderRows();
     };
 
@@ -100,13 +100,13 @@ const index = arts.map((a) => ({
         fullIndex = fetch('/search-index.json').then((response) => {
           if (!response.ok) throw new Error('Search index unavailable');
           return response.json();
-        }).then((index) => { data = index; indexState = 'ready'; if (dialog.open) search(); })
+        }).then((index) => { data = index; indexState = 'ready'; if (dialog.open) search(results[active]?.href); })
           .catch(() => { fullIndex = null; indexState = 'unavailable'; if (dialog.open) renderRows(); });
       }
     };
     const toggle = () => (dialog.open ? dialog.close() : open());
 
-    input.addEventListener('input', search);
+    input.addEventListener('input', () => search());
     input.addEventListener('keydown', (ev) => {
       if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
         ev.preventDefault();
@@ -145,7 +145,6 @@ const index = arts.map((a) => ({
     border-bottom: 1px solid var(--hairline); }
   #search-input { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: .95rem;
     background: none; border: 0; color: var(--graphite); }
-  #search-input:focus { outline: none; }
   #search-input::placeholder { color: var(--slate); }
   .search-count { font-family: var(--font-mono); font-size: .7rem; color: var(--slate); white-space: nowrap; }
   #search-results { list-style: none; margin: 0; padding: 0; max-height: 46vh; overflow-y: auto; }
@@ -162,7 +161,7 @@ const index = arts.map((a) => ({
   #search-results :global(li.empty) { padding: 16px 18px; font-family: var(--font-mono);
     font-size: .8rem; color: var(--slate); }
   .search-foot { display: flex; gap: 18px; padding: 10px 18px; border-top: 1px solid var(--hairline);
-    font-family: var(--font-mono); font-size: .68rem; color: var(--slate); }
+    font-family: var(--font-mono); font-size: .75rem; color: var(--slate); }
   @media (max-width: 520px) {
     #search-results :global(a) { grid-template-columns: 38px 1fr; }
     #search-results :global(.r-date) { display: none; }

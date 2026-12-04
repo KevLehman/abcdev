@@ -1,6 +1,6 @@
 ---
 import { serializeStructuredData } from '../lib/structured-data.mjs';
-import headlineFont from '@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2?url';
+import headlineFont from '@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url';
 interface Props { title: string; description: string; canonical?: string; ogImage?: string; oembed?: string; markdown?: string; noindex?: boolean; lang?: 'en' | 'es'; alternate?: string;
   article?: { title: string; publishedTime: Date; tags: string[] }; }
 const { title, description, canonical, ogImage, oembed, markdown, article, noindex = false, lang = 'en', alternate } = Astro.props;
