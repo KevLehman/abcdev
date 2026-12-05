@@ -47,7 +47,7 @@ So, since no plugin was able to fulfill my needs, I had to make a difficult deci
 
 I took the second, and this plugin was the result: [Gatsby-plugin-googledrive](https://github.com/KevLehman/gatsby-plugin-googledrive)
 
-The entire plugin was based on a single idea: given a Google Drive's `folderID`, download all files from the folder, and traverse the subfolders recursively to create the same structure on your selected `destination`. And download the files for each folder.
+The entire plugin was based on a single idea: given a Google Drive's `folderID`, download all files from the folder, and traverse the subfolders recursively to create the same structure on your selected `destination`. For large downloads, [piping a Node.js stream to a file](/the-beauty-of-node-streams/) lets you write chunks to disk as they arrive.
 
 The technical details can be found at the GitHub of the project and, it's open-source, so if you want to build something around it feel free to do so.
 

@@ -5,7 +5,7 @@ date: 2019-11-02T17:12:33.962Z
 lang: es
 translationOf: "from-js-to-go-ii"
 tags: ["golang", "javascript", "tutorial", "opinión"]
-excerpt: "Seguimos explorando Go desde JavaScript: arreglos, slices, diccionarios, conjuntos y funciones."
+excerpt: "Compara Go y JavaScript con ejemplos de arreglos, mapas, conjuntos y funciones. Descubre cuándo un slice comparte memoria y qué ocurre al usar append."
 draft: false
 unlisted: false
 featured: false

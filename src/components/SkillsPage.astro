@@ -1,14 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import { skills } from '../data/skills.mjs';
+import { gitDate } from '../lib/git-date.mjs';
 const { lang = 'en' } = Astro.props;
 const es = lang === 'es';
 const repo = 'https://github.com/KevLehman/agent-skills';
+const route = es ? 'src/pages/es/skills.astro' : 'src/pages/skills.astro';
+const collectionPage = {
+  name: es ? 'Skills para agentes' : 'Agent skills',
+  datePublished: gitDate([route], { added: true }),
+  dateModified: gitDate([route, 'src/components/SkillsPage.astro', 'src/data/skills.mjs']),
+};
 ---
-<Base title={es ? 'Skills — Bitácora de Kev' : "Skills — Kev's logbook"} description={es ? 'Skills para agentes de programación, por Kevin Aleman.' : 'Agent skills for coding and learning, by Kevin Aleman.'} active="skills" lang={lang}>
+<Base title={es ? 'Skills — Bitácora de Kev' : "Skills — Kev's logbook"} description={es ? 'Explora las skills de Kevin Aleman para revisar pull requests, investigar errores y publicar en DEV. Cada una incluye sus instrucciones en GitHub.' : 'Browse Kevin Aleman’s agent skills for reviewing GitHub pull requests, investigating bugs, and publishing on DEV, with setup instructions on GitHub.'} active="skills" lang={lang} collectionPage={collectionPage}>
   <div class="wrap skills">
     <p class="eyebrow">// skills</p>
-    <h1>{es ? 'Skills para agentes' : 'Agent skills'}</h1>
+    <h1>{collectionPage.name}</h1>
     <p class="intro">{es ? 'Instrucciones reutilizables para agentes que leen archivos SKILL.md. Cada skill incluye su propósito y cómo usarlo.' : 'Reusable instructions for agents that read SKILL.md files. Each skill includes its purpose and how to use it.'}</p>
     <p class="repo"><a href={repo}>{es ? 'Ver el repositorio e instrucciones de instalación' : 'View the repository and installation instructions'} ↗</a></p>
     <ul class="list">

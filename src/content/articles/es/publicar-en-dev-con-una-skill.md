@@ -5,7 +5,7 @@ date: 2026-11-12
 lang: es
 translationOf: "cross-posting-to-dev-with-an-agent-skill"
 tags: ["ia", "devto", "escritura", "automatización"]
-excerpt: "Una pequeña skill para publicar un artículo en DEV y mantener el original en tu propio sitio."
+excerpt: "Así publico mis artículos en DEV con una skill que corrige los enlaces relativos, evita duplicados y conserva la URL de mi blog como canónica."
 draft: false
 unlisted: false
 featured: false

@@ -51,6 +51,22 @@ describe('parseMeta', () => {
 });
 
 describe('normalizeCard', () => {
+  it('renders a legacy HTTP thumbnail over HTTPS without losing its query', () => {
+    const url = 'https://engineering.squarespace.com/blog/2019/three-kinds-of-good-tech-debt';
+    const meta = parseMeta('<meta property="og:image" content="http://static1.squarespace.com/home-thumbnail.jpg?format=1500w">');
+    expect(renderEmbedCard(normalizeCard(meta, url))).toContain('src="https://static1.squarespace.com/home-thumbnail.jpg?format=1500w"');
+  });
+
+  it('uses the provider’s secure image URL when it has a different host or path', () => {
+    const meta = parseMeta('<meta property="og:image" content="http://old.tld/a.png"><meta property="og:image:secure_url" content="https://cdn.tld/b.png">');
+    expect(meta.image).toBe('https://cdn.tld/b.png');
+  });
+
+  it('keeps the card without an image when the thumbnail is not a web URL', () => {
+    const card = normalizeCard({ image: 'ftp://example.com/image.png' }, 'https://example.com/post');
+    expect(renderEmbedCard(card)).not.toContain('<img');
+  });
+
   it('fills missing fields from the URL host and absolutizes the image', () => {
     const card = normalizeCard({ image: '/thumb.png' }, 'https://www.example.com/a');
     expect(card).toEqual({

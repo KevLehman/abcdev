@@ -5,11 +5,13 @@ export const socialProfiles = [
   { href: 'https://www.facebook.com/k.alemangarcia', label: 'facebook' },
 ];
 
+/** @typedef {{ name: string, datePublished?: string, dateModified?: string }} CollectionPage */
+
 /**
  * @param {{ site: URL, canonicalURL: URL, description: string, ogImageURL: string,
- *   article?: { title: string, publishedTime: Date, tags: string[] }, noindex?: boolean, lang?: string }} page
+ *   article?: { title: string, publishedTime: Date, modifiedTime?: string, tags: string[] }, collectionPage?: CollectionPage, noindex?: boolean, lang?: string }} page
  */
-export function serializeStructuredData({ site, canonicalURL, description, ogImageURL, article, noindex, lang = 'en' }) {
+export function serializeStructuredData({ site, canonicalURL, description, ogImageURL, article, collectionPage, noindex, lang = 'en' }) {
   if (noindex) return null;
 
   const person = {
@@ -37,11 +39,22 @@ export function serializeStructuredData({ site, canonicalURL, description, ogIma
       description,
       url: canonicalURL.href,
       datePublished: article.publishedTime.toISOString(),
+      dateModified: article.modifiedTime,
       author: { '@id': person['@id'] },
       image: ogImageURL,
       keywords: article.tags,
       mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalURL.href },
       isPartOf: { '@id': website['@id'] },
+    });
+  } else if (collectionPage) {
+    graph.push({
+      '@type': 'CollectionPage',
+      '@id': canonicalURL.href,
+      url: canonicalURL.href,
+      inLanguage: lang,
+      description,
+      isPartOf: { '@id': website['@id'] },
+      ...collectionPage,
     });
   }
   // Escape HTML's script delimiter without changing the JSON values.

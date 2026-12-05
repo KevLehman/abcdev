@@ -14,6 +14,16 @@ const article = {
 };
 
 describe('serializeStructuredData', () => {
+  it('identifies a translated directory with its own URL and dates', () => {
+    const canonicalURL = new URL('/es/skills/', page.site);
+    const collectionPage = { name: 'Skills para agentes', datePublished: '2026-11-05', dateModified: '2026-11-17' };
+    const graph = JSON.parse(serializeStructuredData({ ...page, canonicalURL, lang: 'es', collectionPage }))['@graph'];
+    expect(graph).toContainEqual(expect.objectContaining({
+      '@type': 'CollectionPage', '@id': canonicalURL.href, inLanguage: 'es', ...collectionPage,
+    }));
+    expect(graph.some(node => node['@type'] === 'BlogPosting')).toBe(false);
+  });
+
   it('identifies the language of a translated article', () => {
     const doc = JSON.parse(serializeStructuredData({ ...page, article, lang: 'es' }));
     expect(doc['@graph'].find((node) => node['@type'] === 'BlogPosting').inLanguage).toBe('es');
@@ -43,19 +53,25 @@ describe('serializeStructuredData', () => {
   });
 
   it('uses real article metadata and links its author and canonical page', () => {
-    const doc = JSON.parse(serializeStructuredData({ ...page, article }));
+    const modifiedTime = '2026-12-01T04:32:23.000Z';
+    const doc = JSON.parse(serializeStructuredData({ ...page, article: { ...article, modifiedTime } }));
     const post = doc['@graph'].find((node) => node['@type'] === 'BlogPosting');
     expect(post).toMatchObject({
       headline: 'A post',
       description: 'An entry from the logbook.',
       url: 'https://kevinaleman.com/a-post',
       datePublished: '2020-05-10T17:12:33.962Z',
+      dateModified: modifiedTime,
       author: { '@id': 'https://kevinaleman.com/#kevin-aleman' },
       image: 'https://kevinaleman.com/og/a-post.png',
       keywords: ['postgresql', 'sql'],
       mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://kevinaleman.com/a-post' },
     });
-    expect(post).not.toHaveProperty('dateModified');
+  });
+
+  it('omits the modification date when no revision is known', () => {
+    const doc = JSON.parse(serializeStructuredData({ ...page, article }));
+    expect(doc['@graph'].find((node) => node['@type'] === 'BlogPosting')).not.toHaveProperty('dateModified');
   });
 
   it('keeps script terminators inert while preserving the original text as JSON', () => {

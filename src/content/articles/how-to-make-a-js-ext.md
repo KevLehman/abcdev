@@ -16,7 +16,7 @@ Well, this wasn't born as a blog post at first, but, I wanted to let the world n
 TL;DR: Here's the GitHub repo: https://github.com/KevLehman/visible-ads
 
 ## Requirements!
-1. VSCode (or similar editor)
+1. VSCode, [Vim set up for JavaScript](/develop-js-ts-with-vim/), or whichever editor you already use
 2. Git (to upload your project, or to clone the finished one!)
 3. An icon for your app (you can use [this site](https://www.favicon-generator.org/) to convert your image file to an icon)
 4. Patience ;)

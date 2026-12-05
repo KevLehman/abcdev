@@ -41,7 +41,7 @@ In a lot of open source repos, the git history is the real diary of the project.
 
 ### Treat them like human documentation.
 
-Mentors are walking archives. They know why a function is named weirdly, which refactor everyone is afraid to touch, and that one PR from 2021 that explains everything. Tap into that, but don't drain the well. Try to find the answer yourself first, give it a responsible amount of time, and if you're still spinning, ask. **The deadline is fixed**, and running in circles is the most expensive thing you can do with your summer.
+Mentors are walking archives. They know why a function is named weirdly, which refactor everyone is afraid to touch, and that one PR from 2021 that explains everything. When a mentor points you to the PR that finally explains the bug, [tell them what helped while it’s fresh](/you-re-doing-great-and-you-need-to-hear-that-12ba/). Try to find the answer yourself first, give it a responsible amount of time, and if you're still spinning, ask. **The deadline is fixed**, and running in circles is the most expensive thing you can do with your summer.
 
 ### Ask about the politics the proposal couldn't see.
 
@@ -69,13 +69,13 @@ AI is genuinely great for getting your bearings in a new codebase: "what does th
 
 ![distracted boyfriend meme](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/i78w9b46kc1qu3x8xstf.png)
 
-This is the part I want you to take most seriously. GSoC is one of the safest spaces you'll ever get to make mistakes: you have a mentor, a stipend, and explicit permission to be a beginner. If you outsource the thinking to an LLM, you're trading the most valuable thing about the program for some saved keystrokes. Especially when it comes to understanding issues: sit with the problem first. Read the code. Form your own theory. Then maybe ask the AI for a second opinion. **AI already "knows" a lot of stuff. The whole point of the summer is: what do you know?**
+This is the part I want you to take most seriously. GSoC is one of the safest spaces you'll ever get to make mistakes: you have a mentor, a stipend, and explicit permission to be a beginner. If you outsource the thinking to an LLM, you're trading the most valuable thing about the program for some saved keystrokes. Especially when it comes to understanding issues: sit with the problem first. Read the code. [Form your own theory before asking AI for help](/you-dont-have-to-let-ai-think-for-you/). Then maybe ask the AI for a second opinion. **AI already "knows" a lot of stuff. The whole point of the summer is: what do you know?**
 
 > Balance check: we don't want you to feel we (or I) hate AI. AI is really cool and I'm very happy on using it. But as prof. Oak liked to say: "There's a place and time for everything". AI is cool, but the human using it is cooler.
 
 ### Maintainers can smell it.
 
-I've reviewed enough PRs to tell you this isn't a cute claim: it's true. Code that's 100% AI and 0% human reads differently. The variable names are too generic, the comments explain things nobody would explain, the solution is technically correct but doesn't fit the shape of the codebase, the PR title and/or the code make no sense. Mentors will spot it. And we, the mentors, want you to learn, that's the whole point of GSoC. We want more maintainers for the future. You can be one of them if you use this opportunity.
+I've reviewed enough PRs to tell you this isn't a cute claim: it's true. Code that's 100% AI and 0% human reads differently. The variable names are too generic, the comments explain things nobody would explain, you get [three helper functions where one expression would do](/ai-has-a-problem-with-functional-programming/), the PR title and/or the code make no sense. Mentors will spot it. And we, the mentors, want you to learn, that's the whole point of GSoC. We want more maintainers for the future. You can be one of them if you use this opportunity.
 
 ![bro think he slick meme](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/w2n0h7w190dphxhl9pv6.png)
 

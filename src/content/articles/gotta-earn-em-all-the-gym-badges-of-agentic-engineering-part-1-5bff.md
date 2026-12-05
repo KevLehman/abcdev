@@ -88,6 +88,8 @@ People treat agents like a vending machine: insert prompt, slot opens, finished 
 
 The first output is never the deliverable. It's a sprout. "Good, keep this shape, but the data layer is wrong, redo that part" is the actual loop. The people who look like wizards with agents aren't great prompters, they're patient gardeners who aren't precious about yeeting a bad draft into the sun.
 
+One thing I prune: [helpers that do nothing but call another helper](/ai-has-a-problem-with-functional-programming/).
+
 Plant small, prune often, be responsible for what your agent produces cause that's your personal image too.
 
 ## Halfway to the League

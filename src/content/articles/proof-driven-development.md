@@ -5,7 +5,7 @@ date: 2026-10-21
 slug: "proof-driven-development"
 devtoUrl: "https://dev.to/kaleman15/proof-driven-development-can-the-agent-prove-it-works-1oea"
 tags: ["ai", "programming", "rust", "softwareengineering"]
-excerpt: "Microsoft Research's PDD Kit checks generated Rust code against formal specifications. Here's what I'd borrow for JavaScript and our testing work at Rocket.Chat."
+excerpt: "Microsoft’s PDD Kit checks Rust code against a formal specification. A login example shows how a proof can pass even when the spec misses a bug."
 draft: false
 unlisted: false
 featured: false
@@ -38,7 +38,7 @@ function canUseSession(session, now) {
 }
 ```
 
-Looks reasonable. A valid signature and a session that hasn't expired. You test a valid session, an expired session and an invalid signature. Everything passes. Then a user logs out, you mark the session as revoked, and... the function still accepts it. We never checked `session.revoked`. We could add a test for that. We should. But now imagine we had formally specified the function as: *Accept the session if and only if its signature is valid and it hasn't expired.* The implementation satisfies that rule. We could prove it and still have the exact same bug, because **we forgot revocation in the requirement too**.
+Looks reasonable. A valid signature and a session that hasn't expired. You test a valid session, an expired session and an invalid signature. Everything passes. Then a user logs out, you mark the session as revoked, and... the function still accepts it. We never checked `session.revoked`. That’s [what a green test suite can miss](/evolution-of-qa/). We should add a test for revocation. But now imagine we had formally specified the function as: *Accept the session if and only if its signature is valid and it hasn't expired.* The implementation satisfies that rule. We could prove it and still have the exact same bug, because **we forgot revocation in the requirement too**.
 
 This is exactly the kind of gap Chopin and PDD Kit are meant to help us catch. PDD Kit discusses the intended behavior before proposing a formal specification, and [Chopin gives the team a shared place to question the plan](https://githubnext.com/projects/chopin/) and resolve those decisions. For this example, that conversation should include: “Does logging out revoke the session immediately?”, “What happens at the exact expiration time?” and “Should every otherwise valid session be accepted?” The tools can help turn “make session validation work” into a set of explicit decisions, with the answers carried into the specification. That's a useful part of the workflow: **you don't have to arrive with a perfect specification already written.**
 
@@ -79,6 +79,6 @@ There's another detail in our session example: `signatureValid` is an input. The
 
 I don't work in Rust, so Verus isn't something I can apply to my JavaScript projects. But I can borrow **PDD Kit's approach: agree on the contract before generating the implementation**. I'd use [Chopin](https://githubnext.com/projects/chopin/) for the shared plan, questions and decisions, with its MCP server connecting the coding agent. Then turn those agreed rules into unit and integration tests, use [fast-check](https://fast-check.dev/docs/introduction/why-property-based/) to exercise generated input combinations, and add browser checks for the user flow. For our session example, that means explicitly checking revocation, expiration boundaries and valid sessions being accepted. This doesn't give JavaScript the same formal guarantees, but it gives the agent concrete requirements to implement and us something specific to check before merging.
 
-At Rocket.Chat, we're already increasing code coverage significantly, and every new feature has to come with a decent amount of testing. **PDD's approach could help us get more out of that effort by making the expected behavior explicit before we write the tests.** For a room-permissions change, for example, the agent could help us work through who should have access, who shouldn't, and what happens when membership changes. Those agreed rules would give us something concrete to connect to the implementation and its tests during review, and make missing cases easier to spot.
+At Rocket.Chat, we're already increasing code coverage significantly, and every new feature has to come with a decent amount of testing. **PDD's approach could help us get more out of that effort by making the expected behavior explicit before we write the tests.** For a change to [how Rocket.Chat checks room access](/how-abac-works-in-rocketchat/), for example, the agent could help us work through who should have access, who shouldn't, and what happens when membership changes. Those agreed rules would give us something concrete to connect to the implementation and its tests during review, and make missing cases easier to spot.
 
 {% embed https://fast-check.dev/docs/introduction/why-property-based/ %}

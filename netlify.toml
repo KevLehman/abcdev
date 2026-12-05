@@ -1,5 +1,8 @@
 [build]
-  command = "npm run build"
+  command = """
+    if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch --unshallow; fi &&
+    npm run build
+  """
   publish = "dist"
 
 [build.environment]

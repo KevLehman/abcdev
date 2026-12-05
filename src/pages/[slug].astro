@@ -1,4 +1,5 @@
 ---
+import { gitDate } from '../lib/git-date.mjs';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
@@ -40,6 +41,8 @@ const allArticles = await getCollection('articles');
 const translation = translationFor(article, allArticles);
 const variants = await Promise.all([article, ...(translation ? [translation] : [])].map(async (entry) => {
   const { Content, headings, remarkPluginFrontmatter } = await render(entry);
+  const revision = entry.filePath && gitDate([entry.filePath]);
+  const modifiedTime = revision ? new Date(Math.max(Date.parse(revision), entry.data.date.getTime())).toISOString() : undefined;
   const articles = allArticles.filter((a) => a.data.lang === entry.data.lang);
   const pick = pickRelatedArticle(entry, articles);
   let rec = null;
@@ -51,7 +54,7 @@ const variants = await Promise.all([article, ...(translation ? [translation] : [
     };
   }
   return {
-    article: entry, lang: entry.data.lang, Content, rec,
+    article: entry, lang: entry.data.lang, Content, rec, modifiedTime,
     rt: remarkPluginFrontmatter.minutesRead ?? '1 min read',
     toc: headings.filter((h) => h.depth === 2),
     iso: entry.data.date.toISOString().slice(0, 10),
@@ -60,15 +63,15 @@ const variants = await Promise.all([article, ...(translation ? [translation] : [
     oembed: entry.data.unlisted ? undefined : oembedHref(entry.id, Astro.site),
   };
 }));
-const { lang, ogImage, oembed } = variants[0];
+const { lang, ogImage, oembed, modifiedTime } = variants[0];
 ---
 <Base title={`${article.data.title} — Kev's logbook`} description={article.data.excerpt}
       canonical={`${articlePath(article)}${lang === 'es' ? '?lang=es' : ''}`}
       ogImage={ogImage} oembed={oembed} markdown={`/markdown/${article.id}.md`} lang={lang}
       alternate={translation ? `${articlePath(article)}${lang === 'en' ? '?lang=es' : ''}` : undefined}
-      article={{ title: article.data.title, publishedTime: article.data.date, tags: article.data.tags }} noindex={article.data.unlisted}>
-  {variants.map(({ article, lang, Content, rec, rt, toc, iso, series, ogImage, oembed }, index) => (
-  <article class="wrap post" lang={lang} data-language-article={lang} data-title={`${article.data.title} — Kev's logbook`} data-headline={article.data.title} data-description={article.data.excerpt} data-og-image={new URL(ogImage, Astro.site).href} data-oembed={oembed} data-markdown={new URL(`/markdown/${article.id}.md`, Astro.site).href} hidden={index !== 0}>
+      article={{ title: article.data.title, publishedTime: article.data.date, modifiedTime, tags: article.data.tags }} noindex={article.data.unlisted}>
+  {variants.map(({ article, lang, Content, rec, rt, toc, iso, series, ogImage, oembed, modifiedTime }, index) => (
+  <article class="wrap post" lang={lang} data-language-article={lang} data-title={`${article.data.title} — Kev's logbook`} data-headline={article.data.title} data-description={article.data.excerpt} data-modified={modifiedTime} data-og-image={new URL(ogImage, Astro.site).href} data-oembed={oembed} data-markdown={new URL(`/markdown/${article.id}.md`, Astro.site).href} hidden={index !== 0}>
     <a class="back" href={lang === 'es' ? '/es/' : '/'}>← {lang === 'es' ? 'bitácora' : 'logbook'} / {String(article.data.idx).padStart(3, '0')}</a>
     <h1>{article.data.title}</h1>
     <div class="readout">
@@ -139,7 +142,7 @@ const { lang, ogImage, oembed } = variants[0];
       if (structured) {
         const json = JSON.parse(structured.textContent);
         const post = json['@graph'].find((node) => node['@type'] === 'BlogPosting');
-        if (post) Object.assign(post, { headline: article.dataset.headline, description: article.dataset.description, image: article.dataset.ogImage, inLanguage: article.lang });
+        if (post) Object.assign(post, { headline: article.dataset.headline, description: article.dataset.description, dateModified: article.dataset.modified, image: article.dataset.ogImage, inLanguage: article.lang });
         structured.textContent = JSON.stringify(json).replace(/</g, '\\u003c');
       }
     });

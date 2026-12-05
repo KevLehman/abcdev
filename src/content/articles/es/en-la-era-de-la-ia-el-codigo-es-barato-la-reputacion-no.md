@@ -5,7 +5,7 @@ date: "2026-03-04T21:01:29Z"
 lang: es
 translationOf: "in-the-ai-era-code-is-cheap-reputation-isnt-3482"
 tags: ["ia", "código abierto", "programación", "software"]
-excerpt: "Con la IA es más fácil enviar contribuciones al código abierto, pero ganarse la confianza de los maintainers es más difícil. En una avalancha de PRs, tu reputación importa."
+excerpt: "La IA puede escribir tu próximo pull request. Ganarte la confianza de quien lo revisa depende de qué cambias, por qué y cómo lo pruebas."
 draft: false
 featured: false
 coverImage: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fm0b25t9rnk2hseb0o8qx.png"

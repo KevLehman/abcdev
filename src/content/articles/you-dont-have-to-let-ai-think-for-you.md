@@ -74,7 +74,7 @@ Then try another problem without looking at the conversation. If you can't expla
 
 Thinking isn't only producing an answer from memory. It can also mean asking what evidence would change your mind, comparing options, noticing what's missing, and deciding whether a result fits the situation.
 
-A model can help with that. Ask it for assumptions, alternatives, or ways an idea could fail. But don't treat a confident explanation as proof. An AI-generated citation needs to lead to a real source that supports the claim. A suggested fix needs a test that could actually fail. A plan for a conversation needs to account for the person you know, not just the description you typed into a prompt.
+A model can help with that. Ask it for assumptions, alternatives, or ways an idea could fail. But don't treat a confident explanation as proof. An AI-generated citation needs to lead to a real source that supports the claim. A suggested fix needs [a test that could actually fail](/evolution-of-qa/). A plan for a conversation needs to account for the person you know, not just the description you typed into a prompt.
 
 In [Proof Driven Development](/proof-driven-development/), I wrote about why a proof is only as useful as the property being checked. The same idea applies here: even when a model helps you evaluate an answer, you still need to ask whether you're checking the right thing, or if the model is actually answering what you need.
 

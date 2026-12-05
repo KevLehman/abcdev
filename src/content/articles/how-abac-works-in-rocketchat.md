@@ -4,13 +4,13 @@ title: "How ABAC works in Rocket.Chat"
 date: 2026-11-11
 slug: "how-abac-works-in-rocketchat"
 tags: ["rocketchat", "security", "authorization", "architecture"]
-excerpt: "How does attribute-based access control work in Rocket.Chat?"
+excerpt: "How Rocket.Chat uses attribute-based access control to decide who can join a private room, and how it checks who loses access when the room’s rules change."
 draft: false
 unlisted: false
 featured: false
 devtoUrl: "https://dev.to/kaleman15/how-abac-works-in-rocketchat-obp"
 coverImage: "https://kevinaleman.com/images/abac-cover.png"
-coverDimensions: { width: 1752, height: 897 }
+coverDimensions: { width: 1200, height: 614 }
 ---
 
 While working on attribute-based access control (ABAC) for Rocket.Chat, I had to deal with a question that sounds pretty simple: does this user have the attributes this room requires? That's the basis of ABAC: who can access the data, but letting the data itself being the judge.

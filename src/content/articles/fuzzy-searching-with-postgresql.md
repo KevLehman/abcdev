@@ -6,7 +6,7 @@ slug: "fuzzy-search-with-postgresql"
 canonicalUrl: "https://kevinaleman.com/fuzzy-search-with-postgresql"
 devtoUrl: "https://dev.to/kaleman15/fuzzy-searching-with-postgresql-97o"
 tags: ["postgresql", "databases", "search", "fuzzy", "sql"]
-excerpt: "A practical guide to pg_trgm: what trigrams are, how PostgreSQL uses them to measure similarity, and how to build a 'did you mean' engine with a single ORDER BY."
+excerpt: "How does PostgreSQL find a place name you spelled wrong? Use pg_trgm to compare trigrams and rank the closest matches in SQL."
 draft: false
 featured: true
 featuredImage: "../../assets/images/postgres.jpeg"

@@ -17,7 +17,7 @@ featuredImage: "../../assets/images/javascript-to-go-illustration.png"
 ---
 This article, based on the book [_Go for JavaScript developers_](https://www.pazams.com/Go-for-Javascript-Developers) aims to help you understand a little bit of the Golang ecosystem, and, why not, help you to start writing Go code!
 
-First, basic information.
+To compare the examples as you go, you can [split your Vim window](/develop-js-ts-with-vim/#the-shorcuts) and keep the JavaScript on one side and the Go on the other.
 
 ## What is Go?
 Per its own description, Go is _an open-source programming language that makes it easy to build simple, reliable, and efficient software._ This means, Go focuses on simplicity & efficiency. You will learn how Go does this.
@@ -143,7 +143,7 @@ For further reading, look at [this chapter](https://www.pazams.com/Go-for-Javasc
 
 ## Memory Management
 
-Both Go and JavaScript manage memory automatically. Their garbage collectors reclaim memory that is no longer reachable. Let's look at how they differ:
+Both Go and JavaScript manage memory automatically. Their garbage collectors reclaim memory that is no longer reachable. If your JavaScript code still holds a whole file in a buffer, the collector can’t help. That’s why I use [Node.js streams to compress a file in chunks](/the-beauty-of-node-streams/).
 
 ### Go GC vs JS GC
 

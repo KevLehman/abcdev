@@ -74,6 +74,9 @@ featuredImage: "../../assets/images/stream.jpg"   # local asset, optional
 ```
 
 `slug` preserves the article's public URL — do not change it for existing posts.
+The article schema keeps the frontmatter publication date and sets `dateModified`
+from the latest commit to that Markdown file (never before publication). Netlify
+builds with full Git history; files without a known revision omit the field.
 Use `draft: false` with `unlisted: true` to share a work in progress by its usual
 article URL. Unlisted articles are excluded from listings, search, stats, feeds,
 recommendations, series navigation, Markdown/oEmbed exports and the sitemap.

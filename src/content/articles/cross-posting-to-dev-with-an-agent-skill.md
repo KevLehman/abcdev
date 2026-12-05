@@ -4,7 +4,7 @@ title: "Cross-posting to DEV with an agent skill"
 date: 2026-11-12
 slug: "cross-posting-to-dev-with-an-agent-skill"
 tags: ["ai", "devto", "writing", "automation"]
-excerpt: "A small agent skill for publishing an article on DEV while keeping the original on your own site."
+excerpt: "How I cross-post articles to DEV with an agent skill that fixes relative links, checks for an existing post, and sets my blog as the canonical source."
 draft: false
 unlisted: false
 featured: false

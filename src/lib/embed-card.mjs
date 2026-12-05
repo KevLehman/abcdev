@@ -68,7 +68,7 @@ export function parseMeta(html) {
   return {
     title: m['og:title'] || m['twitter:title'] || (rawTitle && decodeEntities(rawTitle.trim())) || undefined,
     description: m['og:description'] || m['twitter:description'] || m['description'] || undefined,
-    image: m['og:image'] || m['og:image:url'] || m['twitter:image'] || m['twitter:image:src'] || undefined,
+    image: m['og:image:secure_url'] || m['og:image'] || m['og:image:url'] || m['twitter:image'] || m['twitter:image:src'] || undefined,
     provider: m['og:site_name'] || undefined,
   };
 }
@@ -90,16 +90,18 @@ export function normalizeCard(partial, url) {
     url,
     title: partial.title || host,
     description: partial.description || '',
-    image: partial.image ? absoluteUrl(partial.image, url) : '',
+    image: partial.image ? secureImageUrl(partial.image, url) : '',
     provider: partial.provider || host,
   };
 }
 
-function absoluteUrl(maybeRelative, baseUrl) {
+function secureImageUrl(maybeRelative, baseUrl) {
   try {
-    return new URL(maybeRelative, baseUrl).href;
+    const image = new URL(maybeRelative, baseUrl);
+    if (image.protocol === 'http:') image.protocol = 'https:';
+    return image.protocol === 'https:' ? image.href : '';
   } catch {
-    return maybeRelative;
+    return '';
   }
 }
 

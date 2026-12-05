@@ -6,7 +6,7 @@ slug: "getting-query-performance-stats-with-pg"
 canonicalUrl: "https://kevinaleman.com/getting-query-performance-stats-with-pg"
 devtoUrl: "https://dev.to/kaleman15/getting-query-performance-stats-with-postgresql-48po"
 tags: ["performance", "query", "sql", "postgresql"]
-excerpt: "Use PostgreSQL's built-in maintenance views — pg_stat_user_tables, pg_stat_user_indexes, and pg_stat_statements — to identify slow queries and missing indexes before users do."
+excerpt: "Use pg_stat_statements to find slow PostgreSQL queries, then check table and index statistics to see how often the database uses an index."
 draft: false
 featured: true
 featuredImage: "../../assets/images/postgres-monitoring.jpg"
@@ -71,7 +71,7 @@ As you can see, it is suggesting me to add an index to those tables since they w
 
 Even when adding indexes solves many problems, they are not the holy grail, and they come with a cost: space. Indexes are good, yes, we all concord in that. But something worse than not having an index is to have a useless one. Why? Well, first of all, it will take space from your DB server. Indexes on big tables can be very expensive, and get very very big. The second reason is that the index should be recalculated each time you write to the table. And of course, recalculating a useless index is like paying for food you won't eat!
 
-So, every time you add an index, make sure it makes sense. 
+Before dropping an index with few scans, check what it enforces. The GiST index in my [PostgreSQL scheduling example](/manage-scheduling-with-postgresql/) backs the constraint that keeps two people from booking the same room at the same time.
 
 But, what happens if you work on a codebase & DB schema that you didn't design? Is this the world's end? Absolutely! PostgreSQL views to the rescue again! The `pg_stat_user_indexes` table is capable of showing you the _frequency of use_ of your indexes, alongside with the space they are taking. 
 

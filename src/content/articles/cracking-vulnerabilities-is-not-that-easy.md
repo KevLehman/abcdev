@@ -5,7 +5,7 @@ date: 2026-10-30
 slug: cracking-vulnerabilities-is-not-that-easy
 devtoUrl: "https://dev.to/kaleman15/ai-found-the-vulnerability-are-we-done-yet-39ab"
 tags: ["ai", "security", "programming", "softwareengineering"]
-excerpt: "AI is finding serious vulnerabilities and writing increasingly capable code. PHP2Shell and Firefox show why proving, fixing and shipping those findings is still hard work."
+excerpt: "PHP2Shell and Firefox show where AI helps security researchers and what maintainers still have to verify before they can ship a fix."
 draft: false
 unlisted: false
 featured: false

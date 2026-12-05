@@ -100,7 +100,7 @@ But, be reasonable:
 - The cost of opening a PR is now near zero.
 - The cost of *reviewing* it is not.
 
-This asymmetry is the real tension of the AI era.
+If a maintainer spends an afternoon tracking down a case you missed, [thank them for that specific piece of work](/you-re-doing-great-and-you-need-to-hear-that-12ba/). It’s easy for that effort to disappear behind a merge button.
 
 If you:
 

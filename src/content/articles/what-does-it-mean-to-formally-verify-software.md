@@ -25,7 +25,7 @@ Before anything else, what's *correct*?. Well, as any experienced software devel
 For that, let me introduce you to some terms:
 
 1. A **specification** makes the behavior we care about precise enough for a tool to reason about it.
-2. A **property** is a particular claim we want to check against that specification or the implementation.
+2. A **property** is a particular claim we want to check against that specification or the implementation. For a [room reservation system](/manage-scheduling-with-postgresql/), one such claim is that no two bookings for the same room overlap.
 
 For example: "a user without access to a document must not be allowed to delete it". That contains both: the specification and the property. Now that we have this clear, we can start to verify stuff.
 
@@ -79,7 +79,7 @@ Formal methods are useful in critical systems, but the ideas aren't limited to t
 
 {% embed https://www.amazon.science/publications/how-amazon-web-services-uses-formal-methods %}
 
-Most of us aren't building DynamoDB. But we do write permission checks, payment flows and other logic where the consequences of a missed case can be significant. Those are places where making a property explicit—and deciding how strongly we need to check it—is worth the discussion.
+Most of us aren't building DynamoDB. But we do write [permission checks for things like private rooms](/how-abac-works-in-rocketchat/), payment flows and other logic where the consequences of a missed case can be significant. Those are places where making a property explicit—and deciding how strongly we need to check it—is worth the discussion.
 
 I don't think every feature needs a formal proof. But as agents make code easier to produce, we need to start thinking about stronger ways to prove the output. We cannot humanly verify everything the agent does, we weren't able to verify everything when we wrote it either, that's why bugs exists and will continue to exist.
 

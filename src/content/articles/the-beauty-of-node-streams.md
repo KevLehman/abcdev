@@ -6,7 +6,7 @@ slug: "the-beauty-of-node-streams"
 canonicalUrl: "https://kevinaleman.com/the-beauty-of-node-streams"
 devtoUrl: "https://dev.to/kaleman15/the-beauty-of-streams-in-node-28d"
 tags: ["nodejs", "javascript", "streams", "beginner"]
-excerpt: "Probably you have heard of them, probably you don't. But they have been around for a while. We're talking about streams, an interesting and often ignored functionality of Node.JS."
+excerpt: "Compress a file in Node.js without loading it all into memory. Follow the chunks from a read stream through gzip and back to disk."
 draft: false
 featured: false
 tweet: "An often ignored feature of Node. Why are streams beautiful?"

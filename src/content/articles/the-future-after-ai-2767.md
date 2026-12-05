@@ -97,7 +97,7 @@ No. That would be dumb. AI is probably one of the best learning tools we've ever
   
 Use it.  
   
-But there's a big difference between: “Build this for me” and “help me understand how to build this”.  
+But there's a big difference between: “Build this for me” and [“help me understand how to build this”](/you-dont-have-to-let-ai-think-for-you/).
   
 There's also a difference between accepting the first implementation and asking: “What can go wrong here?” Or  “Why did you choose this approach?” Or even closing the AI for an hour and trying to solve the damn thing yourself.  
   
