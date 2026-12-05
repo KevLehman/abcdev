@@ -1,6 +1,12 @@
 {
   "talks": [
     {
+      "title": "What makes an open-source contribution stand out?",
+      "date": "2026-12-05",
+      "url": "https://drive.google.com/file/d/1G_tQ5ZqQjfosZgMJayQEYzYV7wHWEeFN/view",
+      "preview": "/talks/open-source-contributions.jpg"
+    },
+    {
       "title": "Rocket.Chat API Best Practices",
       "date": "2026-10-12",
       "url": "https://docs.google.com/presentation/d/1XgalWu_T-gtzZFHMWTCk4oQSdIGJRDzd-7tl-txOVkc/view",
