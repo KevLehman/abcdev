@@ -7,6 +7,7 @@ tags: ["ai", "opensource", "programming"]
 excerpt: "Anthropic and OpenAI have good reasons to slow the AI race. They also have a financial stake in who gets to enter it."
 draft: false
 unlisted: false
+devtoUrl: "https://dev.to/kaleman15/who-gets-to-own-the-ai-we-build-on-40l7"
 featured: false
 featuredImage: "../../assets/images/ai-gatehouse.webp"
 ---
