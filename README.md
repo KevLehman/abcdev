@@ -143,8 +143,8 @@ emitted, so local dev and previews stay tracking-free. The script also skips
 
 ## Deploy
 
-Pushed to Netlify via CI. `netlify.toml` pins the build (`npm run build` → `dist/`)
-and Node 22.23.4.
+Netlify runs `npm run build -- --force` with Node 22.23.4 and publishes `dist/`.
+Rebuilding the Markdown on each deploy applies embed changes to existing articles.
 
 ## DEV canonical synchronization
 
