@@ -17,13 +17,14 @@ export default defineConfig({
       },
     } },
     sitemap({
-      // Use the rendered robots directive as the source of truth for indexing.
+      // List each indexable page at its public canonical URL, including ?lang=es rewrites.
       serialize: async (item) => {
         const path = new URL(item.url).pathname.replace(/\/?$/, '/');
-        if (path.startsWith('/translations/')) return undefined;
         try {
           const html = await readFile(new URL(`.${path}index.html`, buildDirectory), 'utf8');
-          return /<meta name="robots" content="noindex\b/.test(html) ? undefined : item;
+          if (/<meta name="robots" content="noindex\b/.test(html)) return undefined;
+          const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+          return canonical ? { ...item, url: canonical } : undefined;
         } catch (error) {
           if (error.code === 'ENOENT') return item;
           throw error;
