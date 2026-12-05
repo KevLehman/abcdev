@@ -6,7 +6,7 @@ slug: "who-gets-to-own-the-ai-we-build-on"
 tags: ["ai", "opensource", "programming"]
 excerpt: "Anthropic and OpenAI have good reasons to slow the AI race. They also have a financial stake in who gets to enter it."
 draft: false
-unlisted: true
+unlisted: false
 featured: false
 featuredImage: "../../assets/images/ai-gatehouse.webp"
 ---
