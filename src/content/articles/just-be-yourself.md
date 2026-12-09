@@ -6,7 +6,7 @@ slug: "just-be-yourself"
 tags: ["ai", "programming", "creativity", "career"]
 excerpt: "An AI could make the little bird on your screen hop. But what if figuring out the hop was the part you sat down for?"
 draft: false
-unlisted: true
+unlisted: false
 featuredImage: "../../assets/images/just-be-yourself.webp"
 ---
 
