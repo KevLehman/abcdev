@@ -3,6 +3,7 @@ idx: 33
 title: "Just be yourself"
 date: 2026-12-09
 slug: "just-be-yourself"
+devtoUrl: "https://dev.to/kaleman15/just-be-yourself-2cni"
 tags: ["ai", "programming", "creativity", "career"]
 excerpt: "An AI could make the little bird on your screen hop. But what if figuring out the hop was the part you sat down for?"
 draft: false
