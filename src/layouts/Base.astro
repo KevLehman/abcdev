@@ -18,6 +18,7 @@ const pageAlternates: Record<string, string> = {
   '/contact/sent/': '/es/contact/sent/', '/es/contact/sent/': '/contact/sent/',
 };
 const pageAlternate = alternate ?? pageAlternates[Astro.url.pathname.replace(/\/?$/, '/')];
+const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -27,6 +28,7 @@ const pageAlternate = alternate ?? pageAlternates[Astro.url.pathname.replace(/\/
       if (t === 'dark' || t === 'light' || t === 'grove') document.documentElement.dataset.theme = t;
     </script>
     <BaseHead title={title} description={description} canonical={canonical} ogImage={ogImage} oembed={oembed} markdown={markdown} article={article} collectionPage={collectionPage} noindex={noindex} lang={lang} alternate={pageAlternate} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
@@ -34,6 +36,18 @@ const pageAlternate = alternate ?? pageAlternates[Astro.url.pathname.replace(/\/
     <main id="main" tabindex="-1"><slot /></main>
     <SiteFooter lang={lang} />
     <SearchPalette lang={lang} />
+    {goatcounter && <>
+      <script is:inline>
+        // Include Markdown links and embed cards before GoatCounter binds its click handlers.
+        for (const link of document.querySelectorAll('a[href]:not([data-goatcounter-click])')) {
+          if (!['github.com', 'www.github.com', 'gist.github.com'].includes(link.hostname)) continue;
+          const target = link.pathname.split('/').filter(Boolean).slice(0, 2).join('/');
+          link.dataset.goatcounterClick = 'github/' + (link.hostname === 'gist.github.com' ? 'gist/' : '') + (target || 'home');
+          link.dataset.goatcounterTitle = 'GitHub ' + target;
+        }
+      </script>
+      <script is:inline async fetchpriority="low" src="//gc.zgo.at/count.js" data-goatcounter={goatcounter}></script>
+    </>}
   </body>
 </html>
 <style>

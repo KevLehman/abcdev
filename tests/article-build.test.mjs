@@ -4,7 +4,33 @@ import { beforeAll, expect, it } from 'vitest';
 
 beforeAll(() => {
   execFileSync('npm', ['run', 'build'], { stdio: 'pipe' });
-}, 30000);
+}, 60000);
+
+it.each([['', 'en'], ['es/', 'es']])('uses the right RSS feed and tracks marketplace clicks in %s', (prefix, lang) => {
+  const html = readFileSync(`dist/${prefix}skills/index.html`, 'utf8');
+  const feeds = html.match(/<a [^>]*href="[^"]*feed\.xml"[^>]*>/g);
+  expect(feeds).toHaveLength(2);
+  for (const link of feeds) {
+    expect(link).toContain(`href="/${prefix}feed.xml"`);
+    expect(link).toContain(`data-goatcounter-click="rss/${lang}"`);
+  }
+  expect(html.match(/data-goatcounter-click="github\/skills\/[^"]+"/g)).toHaveLength(
+    html.match(/class="skill"/g).length + 1
+  );
+});
+
+it('preloads the responsive cover and defers the Rocket.Chat diagrams', () => {
+  const page = readFileSync('dist/how-abac-works-in-rocketchat/index.html', 'utf8');
+  const diagrams = page.match(/<img [^>]*src="\/images\/abac-[^>]+>/g);
+  expect(diagrams).toHaveLength(3);
+  for (const img of diagrams) expect(img).toContain('loading="lazy"');
+  const source = page.match(/<source [^>]*type="image\/avif"[^>]*>/)?.[0];
+  const preload = page.match(/<link [^>]*as="image"[^>]*>/g);
+  expect(preload).toHaveLength(1);
+  for (const key of ['srcset', 'sizes']) {
+    expect(preload[0]).toContain('image' + source.match(new RegExp(key + '="[^"]+"'))[0]);
+  }
+});
 
 it.each([['', 'menu'], ['es/', 'menú']])('offers a collapsed mobile menu on /%s', (path, label) => {
   const header = readFileSync(`dist/${path}index.html`, 'utf8').match(/<header\b.*?<\/header>/s)[0];
@@ -27,6 +53,9 @@ it('links both talk indexes to local slide decks and keeps talks out of RSS', ()
     expect(page).toContain(`<link rel="canonical" href="https://kevinaleman.com${path}"`);
     expect(sitemap).toContain(`<loc>https://kevinaleman.com${path}</loc>`);
     expect(page.includes(`href="${assets}.pdf" download`), slug).toBe(true);
+    for (const action of ['open', 'download']) {
+      expect(page.includes(`data-goatcounter-click="slides/${action}/${slug}"`), slug).toBe(true);
+    }
     expect(page).toContain(summary);
     expect(readFileSync(`dist${assets}.pdf`).subarray(0, 5).toString()).toBe('%PDF-');
     const files = readdirSync(`dist${assets}`);

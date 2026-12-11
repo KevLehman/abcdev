@@ -7,6 +7,14 @@ import { copyFile, readFile } from 'node:fs/promises';
 
 let buildDirectory;
 
+// Article covers are rendered separately. Body images can wait until the reader approaches them.
+function lazyBodyImages() {
+  return function visit(node) {
+    if (node.tagName === 'img') node.properties.loading ??= 'lazy';
+    node.children?.forEach(visit);
+  };
+}
+
 export default defineConfig({
   site: 'https://kevinaleman.com',
   integrations: [
@@ -40,5 +48,6 @@ export default defineConfig({
     },
     // readingTime first so its word count ignores the injected card markup.
     remarkPlugins: [readingTime, remarkFigures, remarkEmbed],
+    rehypePlugins: [lazyBodyImages],
   },
 });

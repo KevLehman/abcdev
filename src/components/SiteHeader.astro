@@ -10,7 +10,7 @@ const items = [
   { href: lang === 'es' ? '/es/skills/' : '/skills/', en: 'skills', es: 'skills', key: 'skills' },
   { href: lang === 'es' ? '/es/stats/' : '/stats/', en: 'stats', es: 'estadísticas', key: 'stats' },
   { href: lang === 'es' ? '/es/contact/' : '/contact/', en: 'contact', es: 'contacto', key: 'contact' },
-  { href: '/feed.xml', en: 'RSS', es: 'RSS', key: 'feed' },
+  { href: lang === 'es' ? '/es/feed.xml' : '/feed.xml', en: 'RSS', es: 'RSS', key: 'feed' },
 ];
 ---
 <header>
@@ -25,7 +25,9 @@ const items = [
     <nav id="site-nav" aria-label={lang === 'es' ? 'Sitio' : 'Site'}>
       <div class="nav-links">
         {items.map((i) => (
-          <a href={i.href} class={active === i.key ? 'active' : ''} aria-current={currentPath === i.href ? 'page' : undefined} data-en={i.en} data-es={i.es}>{i[lang]}</a>
+          <a href={i.href} class={active === i.key ? 'active' : ''} aria-current={currentPath === i.href ? 'page' : undefined}
+             data-rss-link={i.key === 'feed' ? '' : undefined} data-goatcounter-click={i.key === 'feed' ? `rss/${lang}` : undefined}
+             data-en={i.en} data-es={i.es}>{i[lang]}</a>
         ))}
       </div>
       <div class="nav-tools">

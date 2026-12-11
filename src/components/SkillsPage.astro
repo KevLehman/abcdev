@@ -17,11 +17,11 @@ const collectionPage = {
     <p class="eyebrow">// skills</p>
     <h1>{collectionPage.name}</h1>
     <p class="intro">{es ? 'Instrucciones reutilizables para agentes que leen archivos SKILL.md. Cada skill incluye su propósito y cómo usarlo.' : 'Reusable instructions for agents that read SKILL.md files. Each skill includes its purpose and how to use it.'}</p>
-    <p class="repo"><a href={repo}>{es ? 'Ver el repositorio e instrucciones de instalación' : 'View the repository and installation instructions'} ↗</a></p>
+    <p class="repo"><a href={repo} data-goatcounter-click="github/skills/repository">{es ? 'Ver el repositorio e instrucciones de instalación' : 'View the repository and installation instructions'} ↗</a></p>
     <ul class="list">
       {skills.map((skill) => (
         <li>
-          <a class="skill" href={`${repo}/tree/main/${skill.name}`}>
+          <a class="skill" href={`${repo}/tree/main/${skill.name}`} data-goatcounter-click={`github/skills/${skill.name}`} data-goatcounter-title={skill.name}>
             <h2>{skill.name}</h2>
             <p>{es ? skill.descriptionEs : skill.description}</p>
             <span>{es ? 'Ver skill' : 'View skill'} ↗</span>

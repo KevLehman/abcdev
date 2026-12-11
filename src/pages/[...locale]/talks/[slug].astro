@@ -27,8 +27,8 @@ const pdf = `/talks/${slug}.pdf`;
     <h1>{title}</h1>
     <p>{summary}</p>
     <div class="links">
-      <a href={pdf}>{es ? 'Abrir diapositivas' : 'Open slides'} (PDF)</a>
-      <a href={pdf} download>{es ? 'Descargar PDF' : 'Download PDF'}</a>
+      <a href={pdf} data-goatcounter-click={`slides/open/${slug}`}>{es ? 'Abrir diapositivas' : 'Open slides'} (PDF)</a>
+      <a href={pdf} download data-goatcounter-click={`slides/download/${slug}`}>{es ? 'Descargar PDF' : 'Download PDF'}</a>
     </div>
     {slug === 'fuzzy-search-adc' && (
       <section>

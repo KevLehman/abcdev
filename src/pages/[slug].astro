@@ -2,7 +2,7 @@
 import { gitDate } from '../lib/git-date.mjs';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import KeepReading from '../components/KeepReading.astro';
 import SeriesNavigation from '../components/SeriesNavigation.astro';
@@ -39,6 +39,8 @@ interface Props { article: CollectionEntry<'articles'>; }
 const { article } = Astro.props;
 const allArticles = await getCollection('articles');
 const translation = translationFor(article, allArticles);
+const widths = [400, 640, 800, 1200];
+const sizes = '(max-width: 640px) calc(100vw - 40px), 620px';
 const variants = await Promise.all([article, ...(translation ? [translation] : [])].map(async (entry) => {
   const { Content, headings, remarkPluginFrontmatter } = await render(entry);
   const revision = entry.filePath && gitDate([entry.filePath]);
@@ -55,6 +57,7 @@ const variants = await Promise.all([article, ...(translation ? [translation] : [
   }
   return {
     article: entry, lang: entry.data.lang, Content, rec, modifiedTime,
+    cover: entry.data.featuredImage && await getImage({ src: entry.data.featuredImage, widths, format: 'avif', quality: 52 }),
     rt: remarkPluginFrontmatter.minutesRead ?? '1 min read',
     toc: headings.filter((h) => h.depth === 2),
     iso: entry.data.date.toISOString().slice(0, 10),
@@ -70,7 +73,11 @@ const { lang, ogImage, oembed, modifiedTime } = variants[0];
       ogImage={ogImage} oembed={oembed} markdown={`/markdown/${article.id}.md`} lang={lang}
       alternate={translation ? `${articlePath(article)}${lang === 'en' ? '?lang=es' : ''}` : undefined}
       article={{ title: article.data.title, publishedTime: article.data.date, modifiedTime, tags: article.data.tags }} noindex={article.data.unlisted}>
-  {variants.map(({ article, lang, Content, rec, rt, toc, iso, series, ogImage, oembed, modifiedTime }, index) => (
+  <Fragment slot="head">
+    {variants[0].cover && <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+      imagesrcset={variants[0].cover.srcSet.attribute} imagesizes={sizes} />}
+  </Fragment>
+  {variants.map(({ article, lang, Content, rec, rt, toc, iso, series, cover, ogImage, oembed, modifiedTime }, index) => (
   <article class="wrap post" lang={lang} data-language-article={lang} data-title={`${article.data.title} — Kev's logbook`} data-headline={article.data.title} data-description={article.data.excerpt} data-modified={modifiedTime} data-og-image={new URL(ogImage, Astro.site).href} data-oembed={oembed} data-markdown={new URL(`/markdown/${article.id}.md`, Astro.site).href} hidden={index !== 0}>
     <a class="back" href={lang === 'es' ? '/es/' : '/'}>← {lang === 'es' ? 'bitácora' : 'logbook'} / {String(article.data.idx).padStart(3, '0')}</a>
     <h1>{article.data.title}</h1>
@@ -83,9 +90,12 @@ const { lang, ogImage, oembed, modifiedTime } = variants[0];
     {series && (
       <p class="series-note">{lang === 'es' ? 'Parte' : 'Part'} {series.position} {lang === 'es' ? 'de' : 'of'} {series.articles.length} {lang === 'es' ? 'en' : 'in'} <a href="#article-series">{series.title}</a>.</p>
     )}
-    {article.data.featuredImage
-      ? <Image class="hero-img" src={article.data.featuredImage} alt={article.data.title} widths={[400, 800, 1200]}
-          sizes="(max-width: 680px) calc(100vw - 40px), 620px" loading="eager" fetchpriority="high" />
+    {article.data.featuredImage && cover
+      ? <picture>
+          <source type="image/avif" srcset={cover.srcSet.attribute} sizes={sizes} />
+          <Image class="hero-img" src={article.data.featuredImage} alt={article.data.title} widths={widths}
+            sizes={sizes} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} />
+        </picture>
       : article.data.coverImage && <img class="hero-img" src={article.data.coverImage} alt={article.data.title} loading="eager" fetchpriority="high" decoding="async" />}
     {toc.length >= 3 && (
       <nav class="toc" aria-label={lang === 'es' ? 'Contenido' : 'Contents'}>
@@ -115,7 +125,10 @@ const { lang, ogImage, oembed, modifiedTime } = variants[0];
       });
       document.documentElement.lang = article.lang;
       document.querySelectorAll('[data-en][data-es]').forEach((node) => { node.textContent = node.dataset[article.lang]; });
-      document.querySelector('[data-rss-link]').href = article.lang === 'es' ? '/es/feed.xml' : '/feed.xml';
+      document.querySelectorAll('[data-rss-link]').forEach((link) => {
+        link.href = article.lang === 'es' ? '/es/feed.xml' : '/feed.xml';
+        link.dataset.goatcounterClick = 'rss/' + article.lang;
+      });
       document.querySelector('link[type="application/rss+xml"]').href = article.lang === 'es' ? '/es/feed.xml' : '/feed.xml';
       const switcher = document.querySelector('[data-language-switch]');
       switcher.href = article.lang === 'es' ? '?lang=en' : '?lang=es';
