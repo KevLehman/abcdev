@@ -27,6 +27,8 @@ The [9.0 release](https://github.com/RocketChat/Rocket.Chat/releases/tag/9.0.0) 
 
 ## Ok, what are we checking?
 
+I cover JWT signatures and expiration in [API Security fundamentals](/talks/api-security-fundamentals/) ([diapositivas en español](/es/talks/api-security-fundamentals-es/)). Your token can pass both checks and you can still get turned away from a private room.
+
 Imagine we have a private room for security work. Everyone in it needs to belong to the security department and have restricted clearance. As you see, the room publishes *who* can access implicitly, any user who happens to possess these attributes is then able to access the room.
 
 For this example, the user's department and clearance come from LDAP. The default settings of Rocket.Chat reads attributes from this store and adds them to the users via an admin defined mapping, [`addSubjectAttributes`](https://github.com/RocketChat/Rocket.Chat/blob/756135f4a99535b1bbc1f7e3779a1035dbd20450/ee/packages/abac/src/index.ts#L347-L393) reads those mappings and saves the values in the Rocket.Chat user. Once we have both, the room attributes and the user attributes, we can make a decision.

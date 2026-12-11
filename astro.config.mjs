@@ -4,14 +4,26 @@ import readingTime from './src/lib/reading-time.mjs';
 import remarkEmbed from './src/lib/remark-embed.mjs';
 import remarkFigures from './src/lib/remark-figures.mjs';
 import { copyFile, readFile } from 'node:fs/promises';
+import { relative } from 'node:path';
 
 let buildDirectory;
 
-// Article covers are rendered separately. Body images can wait until the reader approaches them.
-function lazyBodyImages() {
-  return function visit(node) {
-    if (node.tagName === 'img') node.properties.loading ??= 'lazy';
-    node.children?.forEach(visit);
+// Resolve public URLs as imports so Astro can measure and optimize them without changing the Markdown.
+function articleImages() {
+  return function visit(node, file) {
+    node.children?.forEach(child => visit(child, file));
+    if (node.type !== 'image' && node.type !== 'imageReference') return;
+
+    node.data ??= {};
+    const props = node.data.hProperties ??= {};
+    props.loading ??= 'lazy';
+    const path = node.url?.replace(/^https:\/\/kevinaleman\.com\//, '/');
+    if (!/^\/(images|apple-books)\//.test(path)) return;
+
+    node.url = relative(file.dirname, 'public' + path);
+    if (path.endsWith('.svg')) return;
+    props.widths = [400, 800, 1240];
+    props.sizes = '(max-width: 640px) calc(100vw - 40px), 620px';
   };
 }
 
@@ -47,7 +59,6 @@ export default defineConfig({
       wrap: true,
     },
     // readingTime first so its word count ignores the injected card markup.
-    remarkPlugins: [readingTime, remarkFigures, remarkEmbed],
-    rehypePlugins: [lazyBodyImages],
+    remarkPlugins: [readingTime, remarkFigures, remarkEmbed, articleImages],
   },
 });

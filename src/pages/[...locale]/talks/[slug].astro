@@ -42,6 +42,30 @@ ORDER BY puntaje DESC;`}</code></pre>
     )}
     {slug === 'from-javascript-to-go' && <p>Leé la serie <a href="/from-js-to-go-i/?lang=es">De JavaScript a Go</a>.</p>}
     {slug === 'open-source-contributions' && <p>Starting your first project? Read <a href="/you-got-selected-for-gsoc-2026-now-what-1bdc/">You got selected for GSoC 2026, now what?</a></p>}
+    {slug === 'api-primer' && (
+      <p>Say you can invite people to a private room. Can you invite anyone? Here’s what <a href="/how-abac-works-in-rocketchat/#adding-someone-to-a-room">Rocket.Chat checks before adding someone</a>.</p>
+    )}
+    {slug === 'api-security-fundamentals' && (
+      <p>You’re signed in and you work in Security. The team’s private room also requires restricted clearance, which you don’t have. Your login succeeds, but you can’t join. See <a href="/how-abac-works-in-rocketchat/#ok-what-are-we-checking">how Rocket.Chat checks both requirements</a>.</p>
+    )}
+    {slug === 'api-security-fundamentals-es' && (
+      <p>Iniciás sesión y trabajás en Seguridad. Para entrar a la sala privada del equipo también necesitás autorización para ver información restringida. Sin ese permiso, te quedás fuera de la sala. Mirá <a href="/how-abac-works-in-rocketchat/#ok-what-are-we-checking" hreflang="en">cómo verifica Rocket.Chat ambos requisitos</a> (en inglés).</p>
+    )}
+    {slug === 'services-at-rocket' && (
+      <p>What if a permission change affects hundreds of people at once? Here’s why <a href="/how-abac-works-in-rocketchat/#youre-no-longer-topsecret">we limit concurrent calls to the room service</a> when removing members.</p>
+    )}
+    {slug === 'public-speaking-for-introverts' && (
+      <p>Want to share your slides after the talk? I used the first slide of each deck to <a href="/creation-of-a-feature-showoff-my-talks/">build a talks page with Gatsby and Google Drive</a> for an earlier version of this site.</p>
+    )}
+    {slug === 'how-to-be-human-in-the-ai-era' && (
+      <p>If your agent finds ten typos in a repo, how many pull requests should you open? Here’s <a href="/in-the-ai-era-code-is-cheap-reputation-isnt-3482/#4-bundle-trivial-changes">when I’d group the fixes</a>.</p>
+    )}
+    {slug === 'testing-your-apis-with-postman' && (
+      <p>Try adding a revoked session to your Postman collection. It’s <a href="/evolution-of-qa/#test-count-is-not-the-same-as-confidence">one case you can miss</a> even if you already test expired sessions and invalid signatures.</p>
+    )}
+    {slug === 'dialogflow-go' && (
+      <p>How would you check whether the bot has seen a name before? You can <a href="/from-js-to-go-ii/#sets">use a Go map as a set</a> and look up each name as a key.</p>
+    )}
     {slides.map((alt, i) => {
       const src = `/talks/${slug}/${i + 1}.webp`;
       return (

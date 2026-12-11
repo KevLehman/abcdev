@@ -39,9 +39,13 @@ it.each([['', 'en'], ['es/', 'es']])('uses the right RSS feed and tracks marketp
 
 it('preloads the responsive cover and defers the Rocket.Chat diagrams', () => {
   const page = readFileSync('dist/how-abac-works-in-rocketchat/index.html', 'utf8');
-  const diagrams = page.match(/<img [^>]*src="\/images\/abac-[^>]+>/g);
+  const diagrams = page.match(/<img [^>]*src="\/(?:images|_astro)\/abac-(?:attribute|cached|membership)[^>]+>/g);
   expect(diagrams).toHaveLength(3);
-  for (const img of diagrams) expect(img).toContain('loading="lazy"');
+  for (const img of diagrams) {
+    expect(img).toContain('loading="lazy"');
+    expect(img).toMatch(/ width="[1-9]\d*"/);
+    expect(img).toMatch(/ height="[1-9]\d*"/);
+  }
   const source = page.match(/<source [^>]*type="image\/avif"[^>]*>/)?.[0];
   const preload = page.match(/<link [^>]*as="image"[^>]*>/g);
   expect(preload).toHaveLength(1);
@@ -75,6 +79,12 @@ it('links both talk indexes to local slide decks and keeps talks out of RSS', ()
       expect(page.includes(`data-goatcounter-click="slides/${action}/${slug}"`), slug).toBe(true);
     }
     expect(page).toContain(summary);
+    const reading = page.match(/<p\b[^>]*>[^<]*<a href="(\/[^"]+)"/)?.[1];
+    expect(reading, slug).toBeDefined();
+    const { pathname, hash } = new URL(reading, 'https://kevinaleman.com');
+    const article = readFileSync(`dist${pathname}index.html`, 'utf8');
+    expect(article.includes('data-language-article='), slug).toBe(true);
+    if (hash) expect(article.includes(`id="${hash.slice(1)}"`), slug).toBe(true);
     expect(readFileSync(`dist${assets}.pdf`).subarray(0, 5).toString()).toBe('%PDF-');
     const files = readdirSync(`dist${assets}`);
     for (const i of slides.keys()) {
@@ -84,11 +94,22 @@ it('links both talk indexes to local slide decks and keeps talks out of RSS', ()
   }
 });
 
-it('pairs the API security translations', () => {
+it('offers a responsive WebP version of the Chrome extension screenshot', () => {
+  const page = readFileSync('dist/how-to-make-a-chrome-extension/index.html', 'utf8');
+  const screenshot = page.match(/<img [^>]*src="[^"]*how-to-make-a-js-ext-1[.][^>]*>/)?.[0];
+  expect(screenshot).toMatch(/srcset="[^"]*\.webp 400w/);
+  expect(screenshot).toContain('sizes="');
+});
+
+it('pairs the API security translations and links both to the Rocket.Chat example and back', () => {
   const en = '/talks/api-security-fundamentals/';
   const es = '/es/talks/api-security-fundamentals-es/';
+  const rocket = '/how-abac-works-in-rocketchat/';
+  const article = readFileSync(`dist${rocket}index.html`, 'utf8');
   for (const path of [en, es]) {
     const page = readFileSync(`dist${path}index.html`, 'utf8');
+    expect(page.includes(`href="${rocket}#`)).toBe(true);
+    expect(article.includes(`href="${path}"`)).toBe(true);
     expect(page.includes(`hreflang="es" href="https://kevinaleman.com${es}"`)).toBe(true);
     expect(page.includes(`hreflang="en" href="https://kevinaleman.com${en}"`)).toBe(true);
   }
