@@ -25,10 +25,10 @@ styled with a custom "Engineering Logbook" editorial design, and deployed to Net
 - Client-side ⌘K search palette (`SearchPalette.astro`); a static full-text index
   loads on first use, with an inlined metadata index as a fallback — no backend
 - `/stats` — the log in numbers (entries, words, read time, per-year and tag breakdowns)
-- Home highlights four entries curated by route in `src/pages/index.astro`, with
+- Home highlights three entries curated by route in `src/pages/index.astro`, with
   metadata from the content collection, plus curated reading paths and a random
   entry button. Article tags link to the filtered logbook; article recommendations
-  prefer shared tags, then publication date.
+  prefer a listed `related` article in the same language, then shared tags and publication date.
 - Public pages identify Kevin Aleman and his site through JSON-LD; published
   articles include `BlogPosting` data using their canonical URL and share image.
   No modification date is emitted without a recorded editorial update date.
@@ -58,6 +58,8 @@ Articles live in `src/content/articles/*.md`. Frontmatter:
 idx: 1                       # stable publication number (ascending by date)
 title: "…"
 date: 2020-10-02T00:00:00Z
+# rssUpdated: 2026-12-11T20:43:00Z  # bump only to reissue a post with a fresh RSS ID and feed date
+# related: "the-apple-books-data-model-1f8h"  # optional collection ID for Keep reading
 slug: "the-beauty-of-node-streams"   # the URL path (overrides the filename)
 tags: ["nodejs", "streams"]
 excerpt: "…"

@@ -1,7 +1,9 @@
 ---
 idx: 23
-title: "What it takes to prove binary search works"
+title: "Proving binary search with Dafny and compiling it to JavaScript"
 date: 2026-10-27
+rssUpdated: 2026-12-11T20:43:07Z
+related: what-does-it-mean-to-formally-verify-software
 slug: "proving-binary-search-with-dafny"
 devtoUrl: "https://dev.to/kaleman15/what-it-takes-to-prove-binary-search-works-118f"
 tags: ["javascript", "programming", "algorithms", "formalverification"]
@@ -154,6 +156,8 @@ We also need to check how the JavaScript adapter converts values. Dafny integers
 The proof also doesn't establish that we picked the right behavior. If the product needs the *first* occurrence of a duplicate, our current contract allows a different matching index. Dafny can verify exactly what we asked for and still leave the product team asking why the result isn't the one they expected.
 
 ## How is this different from TDD?
+
+For a second example of the difference between a test case and a property, the [formal verification guide](/formal-verification/) links this search to a room booking problem.
 
 With TDD, I could start with a failing test for searching `[5]` for `6`, then write the search until that test passes. That case would expose the broken `low := mid` update, although the test runner would need a timeout because the function gets stuck. I'd also add tests for an empty array, a value at either end, a missing value and duplicates.
 

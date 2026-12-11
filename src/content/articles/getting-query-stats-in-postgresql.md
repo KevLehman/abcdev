@@ -1,7 +1,9 @@
 ---
 idx: 6
-title: "Getting query performance stats with PostgreSQL"
+title: "Finding slow PostgreSQL queries with pg_stat_statements"
 date: 2020-04-28T17:12:33.962Z
+rssUpdated: 2026-12-11T20:43:04Z
+related: manage-scheduling-with-postgresql
 slug: "getting-query-performance-stats-with-pg"
 canonicalUrl: "https://kevinaleman.com/getting-query-performance-stats-with-pg"
 devtoUrl: "https://dev.to/kaleman15/getting-query-performance-stats-with-postgresql-48po"
@@ -95,6 +97,10 @@ The result of this query shows you indexes that hadn't been used in a while alon
 > As a note, the result of this query doesn't mean that you should drop all of those indexes that hadn't been used. You should always investigate why the index isn't being used before deleting it!
 
 ### `pg_stat_statements`
+
+> [!NOTE] PostgreSQL versions
+>
+> The Docker example and screenshots use PostgreSQL 10. In [current PostgreSQL versions](https://www.postgresql.org/docs/current/pgstatstatements.html), use `total_exec_time`, `mean_exec_time` and `stddev_exec_time` in place of `total_time`, `mean_time` and `stddev_time` in the last query.
 
 This is probably the most useful one. It's hard for me to understand why this view isn't enabled by default! This view should be _enabled_ in the PostgreSQL conf to be used by you.
 

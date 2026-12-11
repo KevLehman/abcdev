@@ -2,6 +2,7 @@
 idx: 2
 title: "De JavaScript a Go II"
 date: 2019-11-02T17:12:33.962Z
+rssUpdated: 2026-12-11T20:43:00Z
 lang: es
 translationOf: "from-js-to-go-ii"
 tags: ["golang", "javascript", "tutorial", "opinión"]
@@ -16,7 +17,7 @@ series:
 featuredImage: "../../../assets/images/node-vs-go.png"
 ---
 
-En el [artículo anterior](https://dev.to/kaleman15/from-javascript-to-go-50ef) vimos algunas diferencias entre JS y Go y empezamos a familiarizarnos con el código de Go.
+En el [artículo anterior](/from-js-to-go-i/?lang=es) vimos algunas diferencias entre JS y Go y empezamos a familiarizarnos con el código de Go.
 
 Esta vez vamos a comparar cómo trabajan ambos lenguajes con:
 

@@ -1,14 +1,16 @@
 /**
- * Prefer shared topics, then recent posts, with a stable tie breaker.
- * @template {{ id: string, data: { tags: string[], date: Date, draft?: boolean, unlisted?: boolean } }} T
+ * Prefer the author's pick, then shared topics and recency.
+ * @template {{ id: string, data: { tags: string[], date: Date, related?: string, draft?: boolean, unlisted?: boolean } }} T
  * @param {T} current
  * @param {T[]} articles
  * @returns {T | null}
  */
 export function pickRelatedArticle(current, articles) {
+  const eligible = articles.filter((a) => a.id !== current.id && !a.data.draft && !a.data.unlisted);
+  const pick = eligible.find((a) => a.id === current.data.related);
+  if (pick) return pick;
   const tags = new Set(current.data.tags);
-  return articles
-    .filter((article) => article.id !== current.id && !article.data.draft && !article.data.unlisted)
+  return eligible
     .map((article) => ({
       article,
       shared: [...new Set(article.data.tags)].filter((tag) => tags.has(tag)).length,

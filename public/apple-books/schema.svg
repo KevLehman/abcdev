@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 490" role="img" aria-labelledby="title desc">
+  <title id="title">Apple Books SQLite relationships</title>
+  <desc id="desc">Annotations use the asset ID. Collection membership links the asset ID to a shelf primary key. Series use the series ID of a type 5 row in the library.</desc>
+  <rect width="680" height="490" fill="#f2f2ed"/>
+  <g fill="none" stroke="#2347ff" stroke-width="2">
+    <path d="M290 146H372M290 146H331V276H372M170 212V365M510 298V365"/>
+  </g>
+  <g fill="#fff" stroke="#c1c4cd">
+    <rect x="26" y="80" width="264" height="132"/>
+    <rect x="372" y="80" width="282" height="90"/>
+    <rect x="372" y="210" width="282" height="108"/>
+    <rect x="26" y="365" width="288" height="100"/>
+    <rect x="372" y="365" width="282" height="100"/>
+  </g>
+  <g font-family="system-ui,sans-serif" fill="#15181b" font-size="18" font-weight="600">
+    <text x="26" y="46" font-size="25">Apple Books · SQLite join keys</text>
+    <text x="44" y="108">Library</text>
+    <text x="390" y="108">Highlights · attached DB</text>
+    <text x="390" y="238">Shelf membership</text>
+    <text x="44" y="393">Series · same table</text>
+    <text x="390" y="393">Shelf</text>
+  </g>
+  <g font-family="monospace" font-size="17" fill="#2347ff">
+    <text x="44" y="135" fill="#565c63">ZBKLIBRARYASSET</text>
+    <text x="44" y="162">ZASSETID</text>
+    <text x="44" y="190">ZSERIESID</text>
+    <text x="390" y="132" fill="#565c63">ZAEANNOTATION</text>
+    <text x="390" y="155">ZANNOTATIONASSETID</text>
+    <text x="390" y="261" fill="#565c63">ZBKCOLLECTIONMEMBER</text>
+    <text x="390" y="284">ZASSETID</text>
+    <text x="390" y="307">ZCOLLECTION</text>
+    <text x="44" y="420" fill="#565c63">ZBKLIBRARYASSET</text>
+    <text x="44" y="447">ZSERIESID · ZCONTENTTYPE=5</text>
+    <text x="390" y="420" fill="#565c63">ZBKCOLLECTION</text>
+    <text x="390" y="447">Z_PK</text>
+  </g>
+</svg>

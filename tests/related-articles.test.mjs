@@ -6,6 +6,16 @@ const article = (id, tags, date = '2026-01-01', draft = false) => ({
 });
 
 describe('pickRelatedArticle', () => {
+  it('prefers an editorial pick when it is available to readers', () => {
+    const current = article('dafny', ['javascript', 'programming']);
+    const pick = article('verification', ['programming']);
+    const fallback = article('other', current.data.tags);
+    current.data.related = pick.id;
+    expect(pickRelatedArticle(current, [fallback, pick])).toBe(pick);
+    pick.data.unlisted = true;
+    expect(pickRelatedArticle(current, [fallback, pick])).toBe(fallback);
+  });
+
   it('never recommends an unlisted article, even when it is the best match', () => {
     const current = article('current', ['go']);
     const unlisted = article('unlisted', ['go'], '2026-10-12');

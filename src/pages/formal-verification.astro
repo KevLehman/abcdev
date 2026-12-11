@@ -1,0 +1,14 @@
+---
+import TopicGuide from '../components/TopicGuide.astro';
+---
+<TopicGuide title="Formal verification for programmers"
+  description="How do you check that a function always returns the right answer? Start with a smaller question. Does it always return?"
+  steps={[
+    ['what-does-it-mean-to-formally-verify-software', 'Start with a room reservation. Decide what counts as a conflict and which assumptions a proof would depend on.'],
+    ['proving-binary-search-with-dafny', 'Run the binary search example in Dafny, change the lower bound and see which proof fails. Then compile the working version to JavaScript.'],
+    ['proof-driven-development', 'Give a coding agent a rule about administrator access. Check what happens when the rule forgets to say which organization the administrator belongs to.'],
+  ]}>
+  <h2>One element left, forever</h2>
+  <p>Search for 6 in <code>[1, 3, 5]</code>. Once only 5 remains, the lower bound and the middle index are both 2. Setting <code>low = mid</code> leaves the search exactly where it started that iteration.</p>
+  <p>We already ruled out 5. With <code>low = mid + 1</code>, the interval shrinks from one element to zero. That change gives <a href="https://dafny.org/dafny/OnlineTutorial/Termination">Dafny a way to check termination</a>. We still owe it an explanation for why skipping that element is safe.</p>
+</TopicGuide>

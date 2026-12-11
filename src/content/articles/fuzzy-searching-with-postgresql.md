@@ -1,7 +1,9 @@
 ---
 idx: 7
-title: "Fuzzy Search with PostgreSQL"
+title: "Fuzzy search with PostgreSQL and pg_trgm"
 date: 2020-05-10T17:12:33.962Z
+rssUpdated: 2026-12-11T20:43:05Z
+related: getting-query-performance-stats-with-pg
 slug: "fuzzy-search-with-postgresql"
 canonicalUrl: "https://kevinaleman.com/fuzzy-search-with-postgresql"
 devtoUrl: "https://dev.to/kaleman15/fuzzy-searching-with-postgresql-97o"
@@ -12,14 +14,14 @@ featured: true
 featuredImage: "../../assets/images/postgres.jpeg"
 ---
 
-# What's fuzzy search?
+## What's fuzzy search?
 A fuzzy search is a type of search where the items are returned even when they are not an exact match. A fuzzy search is performed by a `fuzzy` algorithm that evaluates the likeliness between the search query and the values, even when the search query is misspelled or the order of the words changed.
 
 For example, let's assume that we're using Google to find information about `washin machines`. As you can see, the word `washing` is misspelled. But even when Google knows that it'll return results that are somewhat similar to what you typed. Sometimes it even tries to correct you!
 
 Well, that's a `fuzzy search`. Returning elements that are just `similar` one to another. 
 
-# How's searching occasionally implemented?
+## How's searching occasionally implemented?
 Let's take a typical requirement: allow a user to search other users by its name. To accomplish that, you may end up building a query like this one:
 
 ```sql
@@ -35,10 +37,10 @@ Apart from that, what happens if now the user (yes, always the user, ugh) types 
 
 Let's introduce `pg_trgm`. A PostgreSQL extension based on something called a `trigram` that will be very useful for this! But, first of all, what's a `trigram`?
 
-# PostgreSQL trigrams. What are they?
+## PostgreSQL trigrams. What are they?
 The basic definition of trigram is: _"A group of 3 consecutive written units, such as words, letters, etc"_. The `pg_trgm` extension allows us to divide a word in such.
 
-## How does a trigram look like? 
+## How does a trigram look like?
 To see how a trigram look like, let's enable the PostgreSQL extension first!
 
 ```sql

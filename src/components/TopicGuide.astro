@@ -1,0 +1,44 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  steps: [string, string][];
+}
+const { title, description, steps } = Astro.props;
+const readings = await Promise.all(steps.map(async ([slug, note]) => {
+  const post = await getEntry('articles', slug);
+  if (!post || post.data.draft || post.data.unlisted) throw new Error(`Unavailable guide article: ${slug}`);
+  return { slug, title: post.data.title, note };
+}));
+---
+<Base title={`${title} — Kev's logbook`} description={description} collectionPage={{ name: title }} active="logbook">
+  <article class="wrap">
+    <a class="eyebrow" href="/">← logbook</a>
+    <h1>{title}</h1>
+    <p>{description}</p>
+    <section class="example"><slot /></section>
+    <h2>Reading order</h2>
+    <ol>
+      {readings.map(({ slug, title, note }) => (
+        <li><a href={`/${slug}/`}>{title}</a><p>{note}</p></li>
+      ))}
+    </ol>
+  </article>
+</Base>
+<style>
+  article { padding-top: 48px; max-width: 780px; font-size: 1.12rem; line-height: 1.55; }
+  h1, h2, li a, .example :global(h2) { font-family: var(--font-display); font-weight: 500; line-height: 1.2; }
+  h1 { margin: 16px 0; font-size: clamp(2rem, 6vw, 2.7rem); }
+  h2, .example :global(h2) { font-size: 1.35rem; }
+  .example { background: var(--surface); border-left: 3px solid var(--signal); padding: 22px; margin: 32px 0; }
+  .example :global(p) { margin-top: 12px; }
+  .example :global(code) { font: .85em var(--font-mono); }
+  ol { padding-left: 1.5em; }
+  li { margin-top: 20px; padding-left: 6px; }
+  li::marker { font: .85em var(--font-mono); color: var(--slate); }
+  li a { overflow-wrap: anywhere; }
+  li p { color: var(--slate); margin-top: 6px; }
+</style>

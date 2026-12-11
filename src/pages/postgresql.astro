@@ -1,0 +1,14 @@
+---
+import TopicGuide from '../components/TopicGuide.astro';
+---
+<TopicGuide title="PostgreSQL for backend developers"
+  description="Two requests check the same room at the same time. Both see an empty calendar. What stops them from booking it twice?"
+  steps={[
+    ['manage-scheduling-with-postgresql', 'Start with the room calendar. Combine a room ID and a time range in one constraint so two requests can’t reserve the same slot.'],
+    ['fuzzy-search-with-postgresql', 'Now let someone misspell a place name. Break the search into groups of three characters and rank the closest matches.'],
+    ['getting-query-performance-stats-with-pg', 'Once people use the search, check which queries take the most time in total and which indexes see any use.'],
+  ]}>
+  <h2>Can the next meeting start at ten?</h2>
+  <p>Room 3 is booked from 9 to 10. Store that as a range with an inclusive start and an exclusive end, <code>[09:00, 10:00)</code>. The room is free at exactly 10.</p>
+  <p>A 9:45 booking that runs until 10:15 overlaps. A 10 to 11 booking fits. With a <a href="https://www.postgresql.org/docs/current/rangetypes.html#RANGETYPES-CONSTRAINT">PostgreSQL exclusion constraint</a>, the database checks both the room and the overlap when it accepts a reservation.</p>
+</TopicGuide>

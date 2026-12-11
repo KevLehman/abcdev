@@ -17,6 +17,8 @@ const articles = defineCollection({
     idx: z.number().int(),
     title: z.string(),
     date: z.coerce.date(),
+    rssUpdated: z.coerce.date().optional(),
+    related: z.string().trim().min(1).optional(),
     tags: z.array(z.string()).default([]),
     excerpt: z.string(),
     lang: z.enum(['en', 'es']).default('en'),

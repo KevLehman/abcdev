@@ -2,6 +2,8 @@
 idx: 20
 title: "I used AI to cheat my way to a 156-day reading streak"
 date: "2026-10-13T20:16:10Z"
+rssUpdated: 2026-12-11T20:43:02Z
+related: the-apple-books-data-model-1f8h
 slug: "i-used-ai-to-cheat-my-way-to-a-156-day-reading-streak"
 tags: ["ai", "swift", "macos", "programming"]
 excerpt: "I asked Codex to recover my Apple Books reading streak. Here is how a C bridge called private Swift APIs to turn two days into 156. Yes, this is cheating."
@@ -46,7 +48,7 @@ for day in requested_range:
 
 The dates also needed the correct timezone. The edits used `America/El_Salvador` and local noon, keeping each increment inside its intended calendar day. It would be a pretty annoying way to discover a timezone bug, after going through all this to change a number. A big part of this was possible (within the 5 hour window of my $20 codex subscription) thanks to the work previously done to understand the Apple books data model. Give it a read if you want to read about sqlite databases.
 
-{% embed https://dev.to/kaleman15/the-apple-books-data-model-1f8h %}
+{% embed https://kevinaleman.com/the-apple-books-data-model-1f8h/ %}
 
 Now, let's start.
 
@@ -359,7 +361,7 @@ The checks covered both the file and the app. The serialized output was decoded 
 
 There's an awkward connection to my last article about AI. I wrote about how much easier it is becoming to produce a result, and how we still need to pay attention to the work and understanding behind it:
 
-{% embed https://dev.to/kaleman15/the-future-after-ai-2767 %}
+{% embed https://kevinaleman.com/the-future-after-ai-2767/ %}
 
 Here I was, asking an agent to produce a very impressive number in a book app. It did the software work. It inspected the state, made the edits, and checked the result. My reading habit still needs me to open a book tomorrow, but I'll start from 156 rather than 2 ;)
 

@@ -1,7 +1,8 @@
 ---
 idx: 2
-title: "From Javascript to Go II"
+title: "From JavaScript to Go II: slices, maps, sets and functions"
 date: 2019-11-02T17:12:33.962Z
+rssUpdated: 2026-12-11T20:43:01Z
 slug: "from-js-to-go-ii"
 canonicalUrl: "https://kevinaleman.com/from-js-to-go-ii"
 devtoUrl: "https://dev.to/kaleman15/from-javascript-to-go-ii-4cmo"
@@ -15,7 +16,7 @@ series:
   order: 2
 featuredImage: "../../assets/images/node-vs-go.png"
 ---
-Hey! In my last [blog post](https://dev.to/kaleman15/from-javascript-to-go-50ef), you read some key differences between JS and Go, and how you can start to familiarize yourself with reading Go code. 
+Hey! In my last [article on JavaScript and Go](/from-js-to-go-i/), you read some key differences between JS and Go, and how you can start to familiarize yourself with reading Go code.
 
 In this article, let's see some key differences between types & functions. Specifically, we will see:
 

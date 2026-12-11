@@ -1,7 +1,9 @@
 ---
 idx: 5
-title: "Manage scheduling with PostgreSQL"
+title: "Preventing overlapping reservations with PostgreSQL exclusion constraints"
 date: 2020-04-03T17:12:33.962Z
+rssUpdated: 2026-12-11T20:43:03Z
+related: fuzzy-search-with-postgresql
 slug: "manage-scheduling-with-postgresql"
 canonicalUrl: "https://kevinaleman.com/manage-scheduling-with-postgresql"
 devtoUrl: "https://dev.to/kaleman15/how-to-handle-schedules-with-postgresql-ga2"
@@ -106,4 +108,4 @@ I hope you learned something new! And, if you already knew about those features 
 
 Hope you liked the post, bye! 
 
-Disclaimer: this may not work for all the scenarios.
+One detail matters if you allow back-to-back meetings. The examples above include both endpoints. Use an exclusive upper bound to let one booking start exactly when another ends. The [PostgreSQL guide](/postgresql/) walks through that case.

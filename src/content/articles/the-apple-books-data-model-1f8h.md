@@ -1,10 +1,12 @@
 ---
 idx: 16
-title: "The Apple Books data model"
+title: "Inside the Apple Books SQLite database on macOS"
 date: "2026-06-22T19:54:21Z"
+rssUpdated: 2026-12-11T20:43:08Z
+related: i-used-ai-to-cheat-my-way-to-a-156-day-reading-streak
 slug: "the-apple-books-data-model-1f8h"
 tags: ["macos", "sqlite", "programming", "database"]
-excerpt: "Apple Books keeps your books, highlights, and shelves in plain SQLite on disk. A reference for that data model — where it lives and how the tables connect."
+excerpt: "Find your Apple Books highlights, shelves and finished books in SQLite. Download a sample schema and run the queries without touching your library."
 draft: false
 featured: false
 canonicalUrl: "https://kevinaleman.com/the-apple-books-data-model-1f8h"
@@ -12,15 +14,25 @@ devtoUrl: "https://dev.to/kaleman15/the-apple-books-data-model-1f8h"
 coverImage: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzdsd2dackdju15su4pik.png"
 ---
 
-Apple Books stores everything about your reading on disk, in plain SQLite. Your books, your highlights, your shelves, your ratings, the dates you finished things, all of it sits in a handful of databases you can open and query right now. The app surfaces only a fraction of it.
+Two books can have the same title. If you group your Apple Books highlights by title, SQLite will happily add both counts together. The column you want is `ZASSETID`. It's also the key that connects a book to its shelves.
 
-This is a reference for that data model: where it lives, the conventions it follows, the entities that matter, and, most importantly, how those entities connect. The relationships are the interesting part. A single table is just a list; the model is the set of links between tables, and Apple Books has three distinct relationship patterns worth understanding.
+I ran into these relationships building ReadStats, a Mac menu bar app that shows me what I've read. Here's how to get from the files on disk to the numbers in the app.
 
-Everything below is observable on any Mac with Books installed. No private APIs, no entitlements, just SQLite.
+## Try the queries on a sample library
+
+Download the [sample schema and data](/apple-books/schema.sql) and the [read-only queries](/apple-books/queries.sql). Save both files in the same folder, open a terminal there and run this command.
+
+```bash
+sqlite3 -bail -header -column :memory: '.read schema.sql' '.read queries.sql'
+```
+
+The sample has two books called *Go*. Ada's book is finished. Ben's is on the *Want to Read* shelf. Each has one highlight. There's also a deleted highlight and a series entry to trip up a careless count.
+
+The downloads were tested with SQLite 3.54.0 on macOS 27.3 using synthetic data. The schema is a subset of the columns used here. Check the table names and columns against your copy of Books before relying on the results.
 
 ## Storage layout
 
-Sandboxed macOS apps keep their data under `~/Library/Containers`. Apple Books spreads its across a few SQLite files in two containers:
+Sandboxed macOS apps keep their data under `~/Library/Containers`. Apple Books uses several SQLite files. Here are the paths from the library I examined.
 
 ```plaintext
 ~/Library/Containers/com.apple.iBooksX/Data/Documents/
@@ -45,7 +57,7 @@ Every table and column is uppercase and prefixed with `Z`: `ZBKLIBRARYASSET`, `Z
 
 Two quirks follow from this that affect almost every query:
 
-**Booleans are nullable.** Flags like `ZISFINISHED` are `1` or `NULL`, not `1` or `0`. `WHERE ZISFINISHED = 0` matches nothing. Use `IS NULL` / `!= 1` for the negative case.
+**Booleans are nullable.** Flags like `ZISFINISHED` are `1` or `NULL`, not `1` or `0`. `WHERE ZISFINISHED = 0` matches nothing. Use `ZISFINISHED IS NOT 1` to include unfinished books. A comparison like `!= 1` skips nulls.
 
 **Timestamps use a 2001 epoch.** Core Data counts seconds from `2001-01-01`, not the Unix `1970-01-01`. The two differ by exactly `978307200` seconds. To read any date column as a real date:
 
@@ -58,17 +70,16 @@ Every date column in every one of these databases uses the same offset.
 
 ## Reading the files safely
 
-Books keeps these databases open in **WAL mode** (Write-Ahead Logging). Recent changes live in `-wal` and `-shm` sidecar files next to the main `.sqlite` and have not yet been checkpointed into it. Opening the main file directly while Books is running yields stale reads or lock errors.
+In [write-ahead logging mode](https://www.sqlite.org/wal.html), recent changes can still be in the `-wal` file. Copying just the main file can leave them behind. Copying several files while Books is writing to them can also give you an inconsistent set.
 
-The safe approach for read-only analysis is to copy the database **and its sidecars** to a scratch location, then open the copy read-only:
+Quit Books and use SQLite's [backup command](https://www.sqlite.org/backup.html) to take a snapshot of each database. Start in an empty folder. Replace the two paths with the exact filenames you found above.
 
-```plaintext
-BKLibrary-1-...sqlite      →  copy
-BKLibrary-1-...sqlite-wal  →  copy   (must travel together)
-BKLibrary-1-...sqlite-shm  →  copy
+```bash
+sqlite3 -readonly "/path/to/BKLibrary-1-….sqlite" ".backup library.sqlite"
+sqlite3 -readonly "/path/to/AEAnnotation_….sqlite" ".backup annotations.sqlite"
 ```
 
-SQLite reconstructs the current state from the copied set, and the originals are never touched.
+Each backup captures one database at a time. Keep the copies private. They can include your notes and highlighted passages.
 
 ## The central entity: ZBKLIBRARYASSET
 
@@ -119,14 +130,14 @@ ZBKLIBRARYASSET.ZASSETID  ──1:N──  ZAEANNOTATION.ZANNOTATIONASSETID
 Because the two tables live in different files, the join requires attaching one database to the other first. SQLite's `ATTACH` makes them queryable as one:
 
 ```sql
-ATTACH DATABASE 'annotations.sqlite' AS ann;
+ATTACH DATABASE 'file:annotations.sqlite?mode=ro' AS ann;
 
 SELECT b.ZTITLE, count(*) AS highlights
 FROM ann.ZAEANNOTATION a
 JOIN ZBKLIBRARYASSET b ON b.ZASSETID = a.ZANNOTATIONASSETID
 WHERE a.ZANNOTATIONDELETED = 0
   AND a.ZANNOTATIONSELECTEDTEXT IS NOT NULL
-GROUP BY b.ZTITLE
+GROUP BY b.ZASSETID, b.ZTITLE
 ORDER BY highlights DESC;
 ```
 
@@ -182,21 +193,9 @@ The `ZCONTENTTYPE != 5` predicate matters beyond this query. The container row c
 
 ## The model at a glance
 
-The three relationships form one compact graph, all anchored on `ZASSETID`:
+![Apple Books schema. Highlights and shelf memberships join to books by asset ID. Series rows join by series ID.](/apple-books/schema.svg)
 
-```plaintext
-                    ┌─────────────────────┐
-   highlights ──────┤                     ├────── shelves
-ZAEANNOTATION       │   ZBKLIBRARYASSET   │   ZBKCOLLECTION
-(separate DB,       │      (ZASSETID)     │   via junction table
- ATTACH + JOIN)     │                     │   ZBKCOLLECTIONMEMBER
-                    └──────────┬──────────┘
-                               │ self-join on ZSERIESID
-                               │ (container row, ZCONTENTTYPE = 5)
-                            series
-```
-
-One central entity, three patterns: a cross-database join for annotations, a junction table for collections, a self-join for series. Most questions about a reading library reduce to one of these traversals.
+[Open the schema diagram (SVG)](/apple-books/schema.svg) or [download the sample tables (SQL)](/apple-books/schema.sql).
 
 ## A documented limitation: reading sessions
 
@@ -212,14 +211,15 @@ Each session spans a few seconds (an open event, not a reading span), `ZTIMEUPDA
 
 ## Querying your own library
 
-None of this requires special tooling. On any Mac with Books:
+Save [queries.sql](/apple-books/queries.sql) next to the two backups. The sample schema stays out of this step. Open both copies [read-only](https://www.sqlite.org/uri.html) and run the same reports.
 
 ```bash
-sqlite3 ~/Library/Containers/com.apple.iBooksX/Data/Documents/BKLibrary/BKLibrary-1-*.sqlite \
-  "SELECT ZTITLE, ZAUTHOR FROM ZBKLIBRARYASSET WHERE ZISFINISHED = 1;"
+sqlite3 -bail -readonly -header -column library.sqlite \
+  "ATTACH DATABASE 'file:annotations.sqlite?mode=ro' AS ann;" \
+  '.read queries.sql'
 ```
 
-From there, the rest of the model is reachable by following `ZASSETID`: attach the annotation database for highlights, walk `ZBKCOLLECTIONMEMBER` for shelves, self-join on `ZSERIESID` for series. The recurring practicalities are the same throughout: recognize the Core Data prefix, add `978307200` to every timestamp, treat boolean flags as nullable, and exclude `ZCONTENTTYPE = 5`.
+The first report groups completions by year in UTC. The second includes the author and asset ID so you can tell the two copies of *Go* apart. The third uses the shelf name exactly as stored. If your library uses another name, change `'Want to Read'` in the last query.
 
 ## Appendix: a reference implementation
 

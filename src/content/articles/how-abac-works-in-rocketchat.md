@@ -1,7 +1,9 @@
 ---
 idx: 29
-title: "How ABAC works in Rocket.Chat"
+title: "How Rocket.Chat checks room access with ABAC and MongoDB"
 date: 2026-11-11
+rssUpdated: 2026-12-11T20:43:06Z
+related: proof-driven-development
 slug: "how-abac-works-in-rocketchat"
 tags: ["rocketchat", "security", "authorization", "architecture"]
 excerpt: "How Rocket.Chat uses attribute-based access control to decide who can join a private room, and how it checks who loses access when the room’s rules change."
