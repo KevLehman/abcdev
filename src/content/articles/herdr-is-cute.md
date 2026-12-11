@@ -7,7 +7,7 @@ tags: ["ai", "codingagents", "devtools"]
 excerpt: "How many forks of the applications you use every day are you willing to maintain just because you wanted an extra button?"
 featuredImage: "../../assets/images/herdr-is-cute.webp"
 draft: false
-unlisted: true
+unlisted: false
 ---
 
 I wanted to add a button to [Herdr](https://herdr.dev/), the application I use to run my coding agents, so I asked Codex to help me implement it.
