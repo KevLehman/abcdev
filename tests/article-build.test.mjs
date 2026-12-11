@@ -6,6 +6,13 @@ beforeAll(() => {
   execFileSync('npm', ['run', 'build'], { stdio: 'pipe' });
 }, 30000);
 
+it.each([['', 'menu'], ['es/', 'menú']])('offers a collapsed mobile menu on /%s', (path, label) => {
+  const header = readFileSync(`dist/${path}index.html`, 'utf8').match(/<header\b.*?<\/header>/s)[0];
+  expect(header).toMatch(/<button [^>]*aria-controls="site-nav"[^>]*aria-expanded="false"/);
+  expect(header).toContain('>' + label + '</span>');
+  expect(header).toMatch(/<nav id="site-nav".*id="search-open".*data-language-switch.*id="theme-toggle"/s);
+});
+
 it('reserves space for article covers and serves DEV images locally', () => {
   const pages = readdirSync('dist', { recursive: true }).filter(path => path.endsWith('index.html'));
   const articles = pages.map(path => readFileSync('dist/' + path, 'utf8')).filter(html => html.includes('data-language-article='));

@@ -16,7 +16,13 @@ const items = [
 <header>
   <div class="wrap masthead">
     <a class="wordmark" href={lang === 'es' ? '/es/' : '/'}>KEVIN&nbsp;ALEMAN <span>— LOGBOOK</span></a>
-    <nav aria-label={lang === 'es' ? 'Sitio' : 'Site'}>
+    <button type="button" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>
+      <span data-en="menu" data-es="menú">{lang === 'es' ? 'menú' : 'menu'}</span>
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M1 6h16M1 12h16" />
+      </svg>
+    </button>
+    <nav id="site-nav" aria-label={lang === 'es' ? 'Sitio' : 'Site'}>
       <div class="nav-links">
         {items.map((i) => (
           <a href={i.href} class={active === i.key ? 'active' : ''} aria-current={currentPath === i.href ? 'page' : undefined} data-en={i.en} data-es={i.es}>{i[lang]}</a>
@@ -30,7 +36,23 @@ const items = [
     </nav>
   </div>
 </header>
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('menu-toggle');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    });
+    toggle.closest('header').addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.offsetWidth && toggle.getAttribute('aria-expanded') === 'true') {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  })();
+</script>
 <style>
+  #menu-toggle { display: none; }
   header { border-bottom: 1px solid var(--hairline); }
   .masthead { max-width: 1280px; display: flex; align-items: center; justify-content: space-between;
     gap: 12px 20px; padding-block: 22px; }
@@ -57,9 +79,19 @@ const items = [
     .nav-links, .nav-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
   }
   @media (max-width: 640px) {
-    nav { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .masthead { flex-flow: row wrap; align-items: center; gap: 0 8px; padding-block: 8px; }
+    .wordmark { font-size: .9rem; }
+    #menu-toggle:not([hidden]) { display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
+      font: .85rem var(--font-mono); background: none; border: 0; color: var(--graphite); cursor: pointer; }
+    #menu-toggle:not([hidden])[aria-expanded="false"] + nav { display: none; }
+    #menu-toggle[aria-expanded="true"] { color: var(--signal); }
+    nav { flex-basis: 100%; gap: 6px; padding-block: 8px; border-top: 1px solid var(--hairline); }
+    .nav-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; width: 100%; }
+    .nav-links a { justify-content: flex-start; }
+    .nav-tools { width: 100%; border-top: 1px solid var(--hairline); padding-top: 6px; }
     #search-open kbd { display: none; }
   }
+  @media (max-width: 350px) { .wordmark span { display: none; } }
   @media (pointer: coarse), (max-width: 640px) {
     nav a, #search-open { min-width: 44px; min-height: 44px; }
     nav a { display: inline-flex; align-items: center; justify-content: center; }

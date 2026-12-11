@@ -349,5 +349,8 @@ const { lang, ogImage, oembed, modifiedTime } = variants[0];
     .prose :global(.embed-card__thumb) { flex-basis: 160px; max-width: 100%; width: 100%;
       border-left: 0; border-bottom: 1px solid var(--hairline); }
   }
-  @media (max-width: 640px) { h1 { font-size: 1.9rem; } }
+  @media (max-width: 640px) {
+    .post { padding-top: 24px; }
+    h1 { font-size: 1.9rem; }
+  }
 </style>
