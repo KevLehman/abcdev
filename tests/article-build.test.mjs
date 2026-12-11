@@ -13,6 +13,23 @@ it.each([['', 'menu'], ['es/', 'menú']])('offers a collapsed mobile menu on /%s
   expect(header).toMatch(/<nav id="site-nav".*id="search-open".*data-language-switch.*id="theme-toggle"/s);
 });
 
+it('links both talk indexes to local slide decks and keeps talks out of RSS', () => {
+  const { talks } = JSON.parse(readFileSync('src/content/talks/talks.json', 'utf8'));
+  const indexes = ['talks/', 'es/talks/'].map(path => readFileSync(`dist/${path}index.html`, 'utf8'));
+  const feeds = ['feed.xml', 'es/feed.xml'].map(path => readFileSync(`dist/${path}`, 'utf8'));
+  for (const { slug, slides } of talks) {
+    const path = `/talks/${slug}/`;
+    for (const index of indexes) expect(index).toContain(`href="${path}"`);
+    for (const feed of feeds) expect(feed).not.toContain(path);
+    const page = readFileSync(`dist${path}index.html`, 'utf8');
+    const files = readdirSync(`dist${path}`);
+    for (const i of slides.keys()) {
+      expect(files).toContain(`${i + 1}.webp`);
+      expect(page).toContain(`src="${path}${i + 1}.webp"`);
+    }
+  }
+});
+
 it('reserves space for article covers and serves DEV images locally', () => {
   const pages = readdirSync('dist', { recursive: true }).filter(path => path.endsWith('index.html'));
   const articles = pages.map(path => readFileSync('dist/' + path, 'utf8')).filter(html => html.includes('data-language-article='));

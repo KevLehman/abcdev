@@ -53,8 +53,10 @@ const talks = defineCollection({
       title: z.string(),
       date: z.coerce.date(),
       event: z.string().optional(),
-      url: z.string().url().optional(),
-      preview: z.string().optional(),
+      slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+      lang: z.enum(['en', 'es']),
+      preview: z.string(),
+      slides: z.array(z.string().min(1)).min(1),
     })),
   }),
 });

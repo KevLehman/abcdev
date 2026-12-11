@@ -14,14 +14,14 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
       ? <p class="empty">Todavía no hay charlas registradas. Vuelve pronto.</p>
       : <ul class="list">{talks.map((t) => (
           <li>
-            <a class="talk" href={t.url}>
-              {t.preview && <img src={t.preview} alt={`Primera diapositiva de ${t.title}`} width="1280" height="720" loading="lazy" decoding="async" />}
+            <a class="talk" href={`/talks/${t.slug}/`}>
+              <img src={t.preview} alt="" width="1280" height="720" loading="lazy" decoding="async" />
               <div class="details">
                 <h2>{t.title}</h2>
                 {t.event && <p class="event">{t.event}</p>}
                 <div class="meta">
                   <time datetime={iso(t.date)}>Actualizada {iso(t.date)}</time>
-                  {t.url && <span class="slides">diapositivas ↗</span>}
+                  <span class="slides">{t.slides.length} diapositivas →</span>
                 </div>
               </div>
             </a>

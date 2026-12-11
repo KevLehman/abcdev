@@ -115,10 +115,10 @@ accuracy; these are results for one fictional case, not a general benchmark.
 Results for an older version of the case are hidden until re-recorded.
 
 Talks are listed in `src/content/talks/talks.json`.
-Each talk's `preview` points to a first-slide image in `public/talks/`, and `url`
-links to the original deck. Dates are Drive modification dates, displayed as
-"Updated"; `event` is optional. The source decks are in the public
-[Talks folder](https://drive.google.com/drive/folders/11fbg6fvhSwYbPbLAnqp2eaj2ZYxA0raN).
+Both indexes link to `/talks/<slug>/` in the deck's language (`lang`).
+Store slides in `public/talks/<slug>/` as `1.webp`, `2.webp` and so on.
+Each entry in `slides` supplies the alt text for the corresponding image.
+`preview` points to the cover image. Dates show the last update. Talks stay out of RSS.
 
 ## Importing dev.to articles
 
