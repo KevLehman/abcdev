@@ -15,11 +15,11 @@ featuredImage: "../../assets/images/covers/you-re-doing-great-and-you-need-to-he
 I'm not the kind of person that likes to be "thanked" for something. I like to do the things, and that's it. And later I realized it was not only me who felt this way. But, is receiving recognition something reserved for super special situations?
 
 ## Everyone needs to be "praised" for doing a great work
-Being praised releases dopamine, that's why you feel happy when someone recognizes your work and says that it's good. Everyone likes that feeling of "doing something amazing" by receiving a simple "thanks for helping me". But, it doesn't stop there.
+I think there's a difference between hearing "good job" and hearing "your test caught a bug we would've shipped." The second one tells me exactly how my work helped.
 
-Your motivation is also increased. It's important to note that everyone has a different set of motivators, so what may work for someone probably won't have the same effect for others. But there are some common motivators in a workplace, like the compensation. Receiving a considerable wage and a good compensation plan on your company may motivate you to work better. Same as having a clean workstation, or having a good team composed of capable people. Recognition is also a [key motivator](https://www.thesuccessfactory.co.uk/blog/motivators-in-the-workplace-that-improve-employee-experience), that means, surprisingly, that [people feel good](https://www.trainingjournal.com/articles/feature/power-praise-and-recognition) when they're recognized :)
+In [a field experiment on employee recognition](https://www.iza.org/en/publications/dp/8311/employee-recognition-and-performance-a-field-experiment), researchers hired more than 300 people for three hours of data entry. Two hours in, they publicly recognized workers in some groups. Those groups performed better in the last hour. The surprising part? Most of the improvement came from people who hadn't received any recognition themselves.
 
-However, as any other dopamine-releaser, the effect of recognition is transient, and, it may decrese the effect over time when it's done _too much_. So, recognition should be given timely.
+Three hours of data entry can't tell me how often to thank a teammate. If their test saved me from shipping that bug, though, why wait until the next performance review?
 
 ![Syndrome's line](https://c.tenor.com/WkY7myRWVIkAAAAC/syndrome-incredibles.gif)
 
@@ -33,8 +33,6 @@ But, let's return to the frequency. From this [BI Article](https://www.businessi
 The same article says that this type of recognition helps the employee to be engaged, and trying to get that recognition again, because people like that. Try to avoid recognizing your employees just with the normal performance review cycle, because that may be too late.
 
 Again, if your colleague did something _really_ good for you or the team, don't wait to say thanks. Recognition has a "shelf life", that means, it can expire if not used at the right moment!
-
-![Apu getting expired item from the shelves](https://thumbs.gfycat.com/EnchantingSafeArizonaalligatorlizard-max-1mb.gif)
 
 So, key points for timely recognition:
 

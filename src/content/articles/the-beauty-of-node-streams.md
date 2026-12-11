@@ -17,7 +17,10 @@ featuredImage: "../../assets/images/stream.jpg"
 Probably you have heard of them, probably you don't. But they have been around for a while. We're talking about `streams`, an interesting and often ignored functionality of Node.JS.
 
 ## What are streams?
-![a river, or stream?](https://extension.unh.edu/sites/default/files/styles/2x_blog_main/public/2MountainStream_MCarp.jpg?itok=DW1-tkGH&timestamp=1516995141)
+
+> [!FLOW] Compressing a log file
+>
+> Read a chunk from access.log → Compress it with gzip → Write to access.log.gz
 
 To make things easier, we will define a stream as a `sequence of data that flows freely`. Think of streams like rivers. Rivers flow from one point to another in a constant way. The receiver doesn't know when the river will stop flowing but it's always there for receiving more water.
 

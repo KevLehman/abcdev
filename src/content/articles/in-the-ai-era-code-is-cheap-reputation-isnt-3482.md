@@ -181,6 +181,8 @@ Does it deserve a PR? Not by itself, maybe if you combine a few more. Think if y
 
 Every PR has overhead: CI runs, notifications, review time, merge time, mental context switch, etc. Reduce the overhead by batching trivial work.
 
+Ten typos can go in one PR. Ten refactors? I'd start with the one that makes the next change easier. I wrote about [how I pick which technical debt to tackle first](/a-tale-of-candy-crush-technical-debt-143h/) after getting stuck on a Candy Crush level.
+
 AI can find an enormous list of fixes like this in a codebase, and if you use an agent like Claude or Clawd you can tell "Hey for each issue create a PR" and then become the most hated contributor on the project :(
 
 Don't do that. Please. Be mindful. *Be human*.

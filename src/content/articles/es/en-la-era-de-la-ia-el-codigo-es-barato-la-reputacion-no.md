@@ -201,6 +201,8 @@ Después:
 
 Cada PR tiene un costo adicional: ejecución de CI, notificaciones, tiempo de revisión, tiempo para integrarlo, cambio de contexto mental, etc. Reduce ese costo agrupando el trabajo trivial.
 
+Diez errores de ortografía caben en un PR. ¿Diez refactorizaciones? Yo empezaría por la que facilite el próximo cambio. Después de atascarme en un nivel de Candy Crush, escribí sobre [cómo decidir qué deuda técnica atacar primero](/a-tale-of-candy-crush-technical-debt-143h/?lang=es).
+
 La IA puede encontrar una enorme lista de arreglos como este en un repositorio. Y si usas un agente como Claude o Codex, puedes decirle «crea un PR por cada problema» y convertirte en el contribuyente más odiado del proyecto :(
 
 No hagas eso. Por favor. Sé considerado. *Sé humano*.

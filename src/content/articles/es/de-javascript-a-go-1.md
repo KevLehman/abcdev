@@ -27,7 +27,7 @@ Según su propia descripción, Go es _un lenguaje de programación de código ab
 
 ## ¿Quién usa Go?
 
-En 2019, empresas como Uber, Google, Dailymotion, Twitch, SendGrid y Medium usaban Go en sus sistemas. El equipo de ingeniería de Uber incluso escribió sobre [cómo lo usan para consultas de geocercas en tiempo real](https://eng.uber.com/go-geofence/).
+En 2019, empresas como Uber, Google, Dailymotion, Twitch, SendGrid y Medium usaban Go en sus sistemas. El equipo de ingeniería de Uber explicó [cómo desarrolló en Go su servicio de consultas de geocercas](https://www.uber.com/us/en/blog/go-geofence-highest-query-per-second-service/).
 
 ## ¿Por qué Go?
 

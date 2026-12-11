@@ -6,6 +6,24 @@ beforeAll(() => {
   execFileSync('npm', ['run', 'build'], { stdio: 'pipe' });
 }, 60000);
 
+it('keeps código abierto as one tag in the Spanish logbook', () => {
+  const html = readFileSync('dist/es/index.html', 'utf8');
+  const rows = [...html.matchAll(/<a class="row" [^>]*data-tags="([^"]+)"/g)];
+  const tags = rows.find(([, value]) => value.includes('código abierto'))[1];
+  const values = tags.replaceAll('&quot;', '"');
+  expect(values).toContain('"código abierto"');
+  expect(JSON.parse(values)).toContain('código abierto');
+});
+
+it.each([
+  ['from-js-to-go-i', /eng\.uber\.com\/go-geofence/g],
+  ['translations/from-js-to-go-i', /eng\.uber\.com\/go-geofence/g],
+  ['the-beauty-of-node-streams', /2MountainStream_MCarp\.jpg/g],
+  ['you-re-doing-great-and-you-need-to-hear-that-12ba', /thesuccessfactory\.co\.uk|trainingjournal\.com|thumbs\.gfycat\.com/g],
+])('excludes broken references from %s', (path, broken) => {
+  expect(readFileSync(`dist/${path}/index.html`, 'utf8').match(broken)).toBeNull();
+});
+
 it.each([['', 'en'], ['es/', 'es']])('uses the right RSS feed and tracks marketplace clicks in %s', (prefix, lang) => {
   const html = readFileSync(`dist/${prefix}skills/index.html`, 'utf8');
   const feeds = html.match(/<a [^>]*href="[^"]*feed\.xml"[^>]*>/g);

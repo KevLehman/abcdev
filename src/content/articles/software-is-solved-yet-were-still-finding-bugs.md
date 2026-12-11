@@ -20,6 +20,8 @@ On a separate occasion, [Materialize](https://materialize.com/blog/finding-bugs-
 
 {% embed https://materialize.com/blog/finding-bugs-using-llms/ %}
 
+What happens once you find the bug? The PHP team had several ways to fix the same problem, each with its own drawbacks. I wrote about [what it took to ship a fix for PHP2Shell](/cracking-vulnerabilities-is-not-that-easy/).
+
 Carlini created something new, with bugs. Materialize tried to find bugs on existing code and found some. However, we keep hearing every now and then that "software has been solved" and that we're gonna lose our jobs in a few months, right?
 
 ## Is software _really_ solved?

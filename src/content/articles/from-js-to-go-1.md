@@ -24,7 +24,7 @@ Per its own description, Go is _an open-source programming language that makes i
 
 ## Who is using Go?
 In 2019, companies like Uber, Google, Dailymotion, Twitch, SendGrid and Medium used Go for their systems.
-Uber Eng even wrote a blog post explaining [how they use Go for their real-time geofence lookups](https://eng.uber.com/go-geofence/). 
+Uber Engineering wrote about [how they built their geofence lookup service in Go](https://www.uber.com/us/en/blog/go-geofence-highest-query-per-second-service/).
 
 ## Why Go?
 Well, I hope you find your own answer to this at the end of the article :) 
