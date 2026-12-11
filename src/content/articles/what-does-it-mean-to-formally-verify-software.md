@@ -9,7 +9,7 @@ excerpt: "Formal verification checks software against precise properties. Here's
 draft: false
 unlisted: false
 featured: false
-coverImage: "https://kevinaleman.com/images/formal-verification-cover-illustrated.webp"
+featuredImage: "../../../public/images/formal-verification-cover-illustrated.webp"
 ---
 
 You ask an agent to implement a feature. It changes the code, adds tests, runs them and gives you a nice summary. Everything is green. Then you open the pull request and realize you still have to answer a question: **how do I know this actually works?**

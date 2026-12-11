@@ -1,10 +1,27 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { beforeAll, expect, it } from 'vitest';
 
 beforeAll(() => {
   execFileSync('npm', ['run', 'build'], { stdio: 'pipe' });
 }, 30000);
+
+it('reserves space for article covers and serves DEV images locally', () => {
+  const pages = readdirSync('dist', { recursive: true }).filter(path => path.endsWith('index.html'));
+  const articles = pages.map(path => readFileSync('dist/' + path, 'utf8')).filter(html => html.includes('data-language-article='));
+  const covers = articles.flatMap(html => html.match(/<img [^>]*class="hero-img"[^>]*>/g) ?? []);
+  expect(covers.length).toBeGreaterThan(0);
+  expect(covers.filter(img => !/width="[1-9]\d*"/.test(img) || !/height="[1-9]\d*"/.test(img))).toHaveLength(0);
+  expect(articles.filter(html => /<img [^>]*src="https:\/\/(media2\.dev\.to|dev-to-uploads\.)/.test(html))).toHaveLength(0);
+});
+
+it('sends each Markdown export to its own HTML canonical, including translations', () => {
+  const headers = readFileSync('dist/_headers', 'utf8');
+  for (const file of readdirSync('dist/markdown', { recursive: true }).filter(path => path.endsWith('.md'))) {
+    const original = readFileSync('dist/markdown/' + file, 'utf8').match(/^Original: (.+)$/m)[1];
+    expect(headers).toContain(`/markdown/${file}\n  Link: <${original}>; rel="canonical"`);
+  }
+});
 
 it.each([
   ['feed.xml', '/the-apple-books-data-model-1f8h/'],

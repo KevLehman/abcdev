@@ -13,7 +13,7 @@ series:
   order: 2
 canonicalUrl: "https://kevinaleman.com/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-2-5a11"
 devtoUrl: "https://dev.to/kaleman15/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-2-5a11"
-coverImage: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fy0qtcf1i8pnaxof99enq.webp"
+featuredImage: "../../assets/images/covers/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-2-cover.webp"
 ---
 
 Last time we earned four badges: bedrock, context, scoped speed, and the patience to garden instead of shaking a vending machine. If you missed it, it's linked above. The guard at the gate hasn't moved. But you did.
@@ -24,7 +24,7 @@ The first four gyms give you the basics. Useful! But nobody becomes Champion by 
 
 Let's finish this.
 
-![Nintendo Pokemon Fire Red Koga Battle](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/fncif7hc2wi0gcfa8jz2.png)
+![Nintendo Pokemon Fire Red Koga Battle](/images/articles/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-2-1.png)
 
 ## Badge 5: Soul Badge: learn to taste poison
 
@@ -57,7 +57,7 @@ And you can't outsource the taste test: asking an LLM "is this slop?" can produc
 If you can't tell legit from slightly-off, the agent is driving and you're asleep in the passenger seat. Don't offload your life to the agents. Control them. You are the human in charge.
 
 
-![Nintendo Pokemon Fire Red Sabrina Battle](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/ka4e4viterojmwimjfeg.png)
+![Nintendo Pokemon Fire Red Sabrina Battle](/images/articles/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-2-2.png)
 
 
 ## Badge 6: Marsh Badge: it's not telepathy
@@ -93,7 +93,7 @@ https://github.com/multica-ai/andrej-karpathy-skills
 Use them. They're not magic, they're frameworks. You can still produce bad things with them. But they'll help you not to shoot yourself in the foot too frequently.
 
 
-![Nintendo Pokemon Fire Red Blaine Battle](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/35pns2oorr8xhll7ol6c.png)
+![Nintendo Pokemon Fire Red Blaine Battle](/images/articles/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-2-3.png)
 
 
 ## Badge 7: Volcano Badge: the fire doesn't care who wrote the code
@@ -112,7 +112,7 @@ Unlike the other badges, this one has a concrete training regime:
 This also means you should *know your product* even if you vibe coded it. If you don't, then when the fire happens and Claude is down (and that happens very often, recently) you will be alone with your thoughts, and with some code that you've never seen in your life...
 
 
-![Nintendo Pokemon Fire Red Giovanni Battle](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/nqbj6yalhevc4jx83y9n.png)
+![Nintendo Pokemon Fire Red Giovanni Battle](/images/articles/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-2-4.png)
 
 
 ## Badge 8: Earth Badge: it's your name on the commit

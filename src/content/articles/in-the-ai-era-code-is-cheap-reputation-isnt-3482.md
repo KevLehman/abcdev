@@ -9,7 +9,7 @@ draft: false
 featured: false
 canonicalUrl: "https://kevinaleman.com/in-the-ai-era-code-is-cheap-reputation-isnt-3482"
 devtoUrl: "https://dev.to/kaleman15/in-the-ai-era-code-is-cheap-reputation-isnt-3482"
-coverImage: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fm0b25t9rnk2hseb0o8qx.png"
+featuredImage: "../../assets/images/covers/code-is-cheap-reputation-cover.webp"
 ---
 
 In the era of AI it's easier than ever to be an Open Source contributor!

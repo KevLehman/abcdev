@@ -1,16 +1,20 @@
 ---
 idx: 10
-title: "Building a new feature: showoff my talks!"
+title: "How I built a talks page with Gatsby and Google Drive"
 date: 2020-09-11T17:12:33.962Z
 slug: "creation-of-a-feature-showoff-my-talks"
 canonicalUrl: "https://kevinaleman.com/creation-of-a-feature-showoff-my-talks"
 devtoUrl: "https://dev.to/kaleman15/building-a-new-feature-talks-preview-4mp0"
 tags: ["gatsby", "frontend", "pdf", "react", "webdev", "showdev"]
-excerpt: "I'm a backend developer, so most of the time I'm doing backend things. I feel stressed most of the time when I need to do something at the front."
+excerpt: "How I downloaded slides from Google Drive at build time and used PDF.js to turn the first page of each talk into a Gatsby preview."
 draft: false
 featured: false
 featuredImage: "../../assets/images/feature.jpg"
 ---
+
+> [!NOTE] Updated December 11, 2026
+>
+> This is how the Gatsby version worked in 2020. The [current talks page](/talks/) uses Astro and local preview images. The PDF.js snippet below assumes an existing `PDFJS` object. For current imports and worker setup, see [Mozilla's PDF.js examples](https://mozilla.github.io/pdf.js/examples/).
 
 I'm a backend developer, so most of the time I'm doing backend things. I feel stressed most of the time when I need to do something at the front. 
 
@@ -119,6 +123,6 @@ The full code was linked in this [StackOverflow's answer](https://stackoverflow.
 
 With all of that in place, the final result: 
 
-![My site, with the talks page populated](https://dev-to-uploads.s3.amazonaws.com/i/s0f8n6jf00jerp5mu57f.png)
+![My site, with the talks page populated](/images/articles/creating-a-feature-my-talks-1.png)
 
 Hope you liked the article, feel free to read my other posts here!

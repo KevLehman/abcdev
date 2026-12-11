@@ -9,7 +9,7 @@ excerpt: "Así publico mis artículos en DEV con una skill que corrige los enlac
 draft: false
 unlisted: false
 featured: false
-coverImage: "https://kevinaleman.com/images/dev-cross-posting-skill.webp"
+featuredImage: "../../../../public/images/dev-cross-posting-skill.webp"
 coverDimensions: { width: 1672, height: 941 }
 ---
 

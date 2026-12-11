@@ -9,7 +9,7 @@ draft: false
 unlisted: false
 featured: false
 canonicalUrl: "https://kevinaleman.com/ai-has-a-problem-with-functional-programming"
-coverImage: "https://kevinaleman.com/images/functional-programming-header.png"
+featuredImage: "../../../public/images/functional-programming-header.png"
 devtoUrl: "https://dev.to/kaleman15/ai-has-a-problem-with-functional-programming-kpm"
 ---
 

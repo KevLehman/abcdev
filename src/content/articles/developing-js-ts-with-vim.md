@@ -27,7 +27,7 @@ Then, the illumination came to me.
 I took a course, and one of the instructors was using VIM, but it was like an IDE. It was perfect. He moved so quickly between tabs (buffers) and commands were intuitive. The color scheme was great, the speed was really impressive. He had autocompletion and listing... everything was perfect.
 
 Motivated by this, I went to my laptop and installed VIM. But...
-![first vim opening](https://dev-to-uploads.s3.amazonaws.com/i/w4ehqeleysrz2ubtxo2j.png)
+![first vim opening](/images/articles/developing-js-ts-with-vim-1.png)
 
 IT WAS NOT LIKE THE VIDEO. WHY? I didn't have the autocomplete, neither the status bar nor the file explorer... it was just an empty console. Like Emacs was. And also I wasn't able to get out of it.
 
@@ -90,10 +90,10 @@ Now that I had a plugin manager, I needed plugins. Where did I find them? I used
   ![vim airline look and feel](https://github.com/vim-airline/vim-airline/wiki/screenshots/demo.gif)
 
 - [Vim Fugitive](https://vimawesome.com/plugin/fugitive-vim) (this plugin is so awesome that it should be illegal)
-  ![example git log ran from fugitive.vim](https://dev-to-uploads.s3.amazonaws.com/i/tropsiz4uvt87h9uz7bu.png)
+  ![example git log ran from fugitive.vim](/images/articles/developing-js-ts-with-vim-2.png)
 
 - [Vim Polyglot](https://vimawesome.com/plugin/vim-polyglot) (for really good syntax highlight)
-  ![Typescript syntax highlight with Polyglot](https://dev-to-uploads.s3.amazonaws.com/i/qzirhss8oiiea53zi9oj.png)
+  ![Typescript syntax highlight with Polyglot](/images/articles/developing-js-ts-with-vim-3.png)
 
 - [ALE](https://vimawesome.com/plugin/ale) (An asynchronous linting engine. This is very useful to configure `ESLint` and `Prettier` in Vim)
   ![example ale linting js code](https://user-images.githubusercontent.com/3518142/59195938-3a81b100-8b85-11e9-8e8d-6a601b1db908.gif)
@@ -105,6 +105,6 @@ These aren't all the plugins I use. I just wrote there the most important ones. 
 
 The final product, using the plugins and one theme that I found (it's called `onehalfdark`) was this:
 
-![my vim after the time investment on it](https://dev-to-uploads.s3.amazonaws.com/i/mnpha41bz41n3sjhxrlq.png)
+![my vim after the time investment on it](/images/articles/developing-js-ts-with-vim-4.png)
 
 Hope you liked my intro to the Vim world, and maybe this motivates you to start getting into Vim!

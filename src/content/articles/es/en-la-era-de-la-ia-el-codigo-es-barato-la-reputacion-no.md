@@ -8,7 +8,7 @@ tags: ["ia", "código abierto", "programación", "software"]
 excerpt: "La IA puede escribir tu próximo pull request. Ganarte la confianza de quien lo revisa depende de qué cambias, por qué y cómo lo pruebas."
 draft: false
 featured: false
-coverImage: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fm0b25t9rnk2hseb0o8qx.png"
+featuredImage: "../../../assets/images/covers/code-is-cheap-reputation-cover.webp"
 ---
 
 En la era de la IA, ¡contribuir al código abierto es más fácil que nunca!

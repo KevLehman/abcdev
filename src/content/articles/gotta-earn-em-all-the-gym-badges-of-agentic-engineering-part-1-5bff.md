@@ -13,7 +13,7 @@ series:
   order: 1
 canonicalUrl: "https://kevinaleman.com/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-1-5bff"
 devtoUrl: "https://dev.to/kaleman15/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-1-5bff"
-coverImage: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8dbl7p43l6racd5q6joi.png"
+featuredImage: "../../assets/images/covers/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-1-cover.webp"
 ---
 
 There's a guy who stands at the entrance to the Indigo Plateau and will not let you through. Level 80 Charizard? Doesn't care. Seven gym badges pinned to your jacket? Come back when it's eight. No matter what you do, he won't let you pass until you meet the prerequisites.
@@ -27,7 +27,7 @@ Everybody wants to fight the Elite Four on day one. "I'll let the agent build th
 So here's the case, the way a Game Boy made it to me: before you're actually good with agents, there are badges to earn. Not tools to install, *things you have to know.* Let's go gym by gym.
 
 
-![Nintendo Pokemon Fire Red Brock Battle](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/kof97yqrvc9dgr53ha0s.png)
+![Nintendo Pokemon Fire Red Brock Battle](/images/articles/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-1-1.png)
 
 ## Badge 1: Boulder Badge: rock before copilot
 
@@ -40,7 +40,7 @@ I've said this before and I'll keep saying it until they revoke my keyboard: **y
 You don't need to know *everything*. You need bedrock. Otherwise every badge after this one is built on sand and you're gonna have a bad time.
 
 
-![Nintendo Pokemon Fire Red Misty Battle](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/f6xzkd46wcpk757aj1jk.png)
+![Nintendo Pokemon Fire Red Misty Battle](/images/articles/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-1-2.png)
 
 ## Badge 2: Cascade Badge: the agent only knows what you pour in
 
@@ -69,7 +69,7 @@ Don't make your agent drink from a puddle.
 There's some cool skills that can make your agent "think" this way, but you have to think that way too, so both agent & you can work together on solving & creating.
 
 
-![Nintendo Pokemon Fire Red LT Surge Battle](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/94wqmxb7jd54nkdgp4xp.png)
+![Nintendo Pokemon Fire Red LT Surge Battle](/images/articles/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-1-3.png)
 
 ## Badge 3: Thunder Badge: fast is a trap
 
@@ -80,7 +80,7 @@ I've ranted about this in open-source land: opening a PR now costs basically not
 The badge here is learning to *not grab the lightning with both hands.* Small tasks. Bounded scope. One thing at a time. A fast wrong answer isn't a head start, it just got to being wrong sooner. :(
 
 
-![Nintendo Pokemon Fire Red Erika Battle](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/j333vj5pfhqhhb6jx8ce.png)
+![Nintendo Pokemon Fire Red Erika Battle](/images/articles/gotta-earn-em-all-the-gym-badges-of-agentic-engineering-part-1-4.png)
 
 ## Badge 4: Rainbow Badge: it's gardening, not a vending machine
 

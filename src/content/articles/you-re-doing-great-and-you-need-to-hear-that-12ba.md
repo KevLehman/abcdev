@@ -9,7 +9,7 @@ draft: false
 featured: false
 canonicalUrl: "https://kevinaleman.com/you-re-doing-great-and-you-need-to-hear-that-12ba"
 devtoUrl: "https://dev.to/kaleman15/you-re-doing-great-and-you-need-to-hear-that-12ba"
-coverImage: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fjio29p6f9pphp5sobbeo.jpg"
+featuredImage: "../../assets/images/covers/you-re-doing-great-and-you-need-to-hear-that-cover.webp"
 ---
 
 I'm not the kind of person that likes to be "thanked" for something. I like to do the things, and that's it. And later I realized it was not only me who felt this way. But, is receiving recognition something reserved for super special situations?

@@ -2,7 +2,7 @@
 idx: 6
 title: "Finding slow PostgreSQL queries with pg_stat_statements"
 date: 2020-04-28T17:12:33.962Z
-rssUpdated: 2026-12-11T20:43:04Z
+rssUpdated: 2026-12-11T21:00:01Z
 related: manage-scheduling-with-postgresql
 slug: "getting-query-performance-stats-with-pg"
 canonicalUrl: "https://kevinaleman.com/getting-query-performance-stats-with-pg"
@@ -44,7 +44,7 @@ PostgreSQL has a lot of views for this purpose. Some of them give us stats about
 
 This view shows you statistics about each table per schema (there's one row per table) and gives you information like the number of `sequential scans` that PG has performed in the table, how much `select/insert` operations are done in it and so on
 
-![pg_stat_user_tables example](https://dev-to-uploads.s3.amazonaws.com/i/e9xc3njxfpt1v3l1ythv.png)
+![pg_stat_user_tables example](/images/articles/getting-query-stats-in-postgresql-1.png)
 
 As you can see here, for the first row, it has performed 1 `sequential scan` and that scan returned 939 rows. There were 2 index scans and they returned 2 rows. Numbers are low because I'm using a local database, but these numbers should be larger in a production database.
 
@@ -65,7 +65,7 @@ order by seq_tup_read desc limit 25;
 
 Running that query will return us the following
 
-![pg_stat_user_tables query result](https://dev-to-uploads.s3.amazonaws.com/i/f2vpvg9pkog0m0j67621.png)
+![pg_stat_user_tables query result](/images/articles/getting-query-stats-in-postgresql-2.png)
 
 As you can see, it is suggesting me to add an index to those tables since they were used recently in sequential scans. With more data and more runtime, this query will give you a good insight on how your tables are behaving.
 
@@ -77,7 +77,7 @@ Before dropping an index with few scans, check what it enforces. The GiST index 
 
 But, what happens if you work on a codebase & DB schema that you didn't design? Is this the world's end? Absolutely! PostgreSQL views to the rescue again! The `pg_stat_user_indexes` table is capable of showing you the _frequency of use_ of your indexes, alongside with the space they are taking. 
 
-![pg_stat_user_indexes view](https://dev-to-uploads.s3.amazonaws.com/i/9n48rzosg10ohstrjjfr.png)
+![pg_stat_user_indexes view](/images/articles/getting-query-stats-in-postgresql-3.png)
 
 As you can see from the image above, some of my primary keys weren't used yet. But, this doesn't give us too much detail yet. Because we don't know what's the space in disk our index is using! We can get that information by using the `pg_relation_size` function with the `indexrelid` from our results. 
 
@@ -90,7 +90,7 @@ from pg_stat_user_indexes
 order by 6;
 ```
 
-![pg_stat_user_indexes query result](https://dev-to-uploads.s3.amazonaws.com/i/2qx9yf0v759pe1t9wrtc.png)
+![pg_stat_user_indexes query result](/images/articles/getting-query-stats-in-postgresql-4.png)
 
 The result of this query shows you indexes that hadn't been used in a while alongside with its space consumption. This can give you an idea of which indexes to take care of.
 
@@ -98,40 +98,26 @@ The result of this query shows you indexes that hadn't been used in a while alon
 
 ### `pg_stat_statements`
 
-> [!NOTE] PostgreSQL versions
+> [!NOTE] Updated December 11, 2026
 >
-> The Docker example and screenshots use PostgreSQL 10. In [current PostgreSQL versions](https://www.postgresql.org/docs/current/pgstatstatements.html), use `total_exec_time`, `mean_exec_time` and `stddev_exec_time` in place of `total_time`, `mean_time` and `stddev_time` in the last query.
+> The screenshots came from PostgreSQL 10. I checked the queries below with PostgreSQL 19.0 in PGlite. The [current view](https://www.postgresql.org/docs/current/pgstatstatements.html) reports planning and execution times separately.
 
-This is probably the most useful one. It's hard for me to understand why this view isn't enabled by default! This view should be _enabled_ in the PostgreSQL conf to be used by you.
+#### Load the extension
 
-#### Activate
+On a self-managed server, check what PostgreSQL already loads at startup.
 
-To enable this view, we should include it into the `shared_preload_libraries` list. Since I'm using Docker & Docker Compose to manage my database, I can easily add an option to the start command to be like this:
-
-```yaml
-  postgres:
-    container_name: postgres
-    image: postgres:10
-    restart: always
-    ports:
-      - "5432:5432"
-    environment:
-      - POSTGRES_PASSWORD=${PG_PASSWORD:-postgres}
-      - PGDATA='/var/lib/postgresql/data'
-    command:
-      - "postgres"
-      - "-c"
-      - "shared_preload_libraries=pg_stat_statements"
+```sql
+SHOW shared_preload_libraries;
 ```
 
-After this, when you start PostgreSQL again the library will be loaded with the DBMS
+If the list doesn't include `pg_stat_statements`, add it to the existing list in your PostgreSQL configuration and restart the server. Keep any libraries already there. On a managed database, check the provider's settings first.
 
 #### Create extension
 
 After enabling the library, you should enable it as an extension. You can do this by running the following query
 
 ```sql
-create extension pg_stat_statements;
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
 ```
 
 If that query doesn't give you an error, you are good go! Let's confirm this by running:
@@ -140,27 +126,26 @@ If that query doesn't give you an error, you are good go! Let's confirm this by 
 select * from pg_stat_statements;
 ```
 
-![pg_stat_statements view](https://dev-to-uploads.s3.amazonaws.com/i/2ebch61i8b5zibznzsdt.png)
+![pg_stat_statements view](/images/articles/getting-query-stats-in-postgresql-5.png)
 
-From this view, we can get very good information about how our queries perform. For example, we have the number of `calls` a given query had. The `mean_time` of execution between all the calls and even the `stddev_time` (Standard Deviation) of the calls, to see if the queries have a consistent runtime or they vary and how much they do. 
+A query that takes 5 ms and runs a million times costs 5,000 seconds. A query that takes a full second and runs ten times costs ten seconds. Which one would you work on first?
 
-From this view, you can even know how many rows a query returned if those rows came from the cache or from disk and so on!
-
-With all of this information, it's easy to get a list of the most expensive queries and get to know why
+For total time spent executing queries, I sort by `total_exec_time`. To investigate a slow individual request, I'd look at the mean and the variation between calls too.
 
 ```sql
-select round(( 100 * total_time / sum(total_time) over ())::numeric, 2) percent,
-             round(total_time::numeric, 2) as total,
-             calls,
-             round(mean_time::numeric, 2) as mean,
-             stddev_time,
-             substring(query, 1, 40) as query
-from pg_stat_statements
-order by total_time DESC
-limit 10;
+SELECT round((100 * total_exec_time /
+              NULLIF(sum(total_exec_time) OVER (), 0))::numeric, 2) AS percent,
+       round(total_exec_time::numeric, 2) AS total_ms,
+       calls,
+       round(mean_exec_time::numeric, 2) AS mean_ms,
+       stddev_exec_time AS stddev_ms,
+       substring(query, 1, 40) AS query
+FROM pg_stat_statements
+ORDER BY total_exec_time DESC
+LIMIT 10;
 ```
 
-![pg_stat_statements query result](https://dev-to-uploads.s3.amazonaws.com/i/32t84yfy8zmeg72u86rw.png)
+![pg_stat_statements query result](/images/articles/getting-query-stats-in-postgresql-6.png)
 
 With that query, you now have a list of the 10 most expensive queries, how much time they used, how many times they have been called and the deviation from the mean-time those queries have. 
 

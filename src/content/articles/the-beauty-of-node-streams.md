@@ -1,7 +1,8 @@
 ---
 idx: 11
-title: "The beauty of Node.JS streams"
+title: "Compressing a file with Node.js streams"
 date: 2020-10-02T17:12:33.962Z
+rssUpdated: 2026-12-11T21:00:04Z
 slug: "the-beauty-of-node-streams"
 canonicalUrl: "https://kevinaleman.com/the-beauty-of-node-streams"
 devtoUrl: "https://dev.to/kaleman15/the-beauty-of-streams-in-node-28d"
@@ -30,44 +31,46 @@ This is a really good question. If you have lived without streams your whole lif
 But the reality is that we need to use streams for some operations that otherwise will kill us. Let's put an example
 
 ### Dealing with files
-Let's say we want to create a compressed copy of a file on our disk with a Node application. Usually, we will end up with something like this:
+Suppose I need a gzip copy of a log file. I can read the file, compress the buffer and write the result. Here's the whole-file version for a small input.
 
 ```js
-fs.readFile(file, (err, buffer) => {
-  zlib.gzip(buffer, (err, buffer) => {
-    fs.writeFile(file + '.gz', buffer, err => {
-      console.log('Done!!');
-    });
-  });
-});
+import { readFile, writeFile } from 'node:fs/promises';
+import { gzip } from 'node:zlib';
+import { promisify } from 'node:util';
+
+const file = process.argv[2];
+const compressed = await promisify(gzip)(await readFile(file));
+await writeFile(file + '.gz', compressed, { flag: 'wx' });
 ```
 
-> Imports removed for brevity
+The first `await` has to finish before gzip gets a single byte. The input buffer alone needs enough memory for the entire file. That gets expensive when the log is several gigabytes.
 
-Here, we're doing 4 things:
-1. We're reading the _entire_ file and saving the data to a variable called `buffer`
-2. We're using the `zlib.gzip` to compress the file into a `gzip`. We're passing the buffer to the function call. This will return a new compressed buffer
-3. We write the compressed buffer to a new location
-4. A `console.log` indicating that the operation finished
+### Compress the file as it arrives
 
-Well, this works. What's the problem with this approach? You may be wondering. Well, look again at the first 2 steps. In this approach, we're reading the _whole file_ before starting to process it. Additionally, we're storing the contents of that file in memory. This is not a problem if the file size is in MB. But, if the file size is in the order of GB? Hundreds of GB? Will your computer have all that RAM available to hold the file in it? Probably no. 
-
-So, this approach, even when enough for more simple tasks, represents a problem when we're looking for performance and scalability, or simply we want to support larger files.
-
-The problem can be solved by using `streams`. Let's see how:
+Save this version as `compress.mjs` and run `node compress.mjs access.log` with an existing log file.
 
 ```js
-fs.createReadStream(file)
-  .pipe(zlib.createGzip())
-  .pipe(fs.createWriteStream(file + '.gz'))
-  .on('finish', () => console.log('wooh!'));
+import { createReadStream, createWriteStream } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
+import { createGzip } from 'node:zlib';
+
+const file = process.argv[2];
+if (!file) throw new Error('Usage: node compress.mjs <file>');
+await pipeline(
+  createReadStream(file),
+  createGzip(),
+  createWriteStream(file + '.gz', { flags: 'wx' }),
+);
+console.log('Done!');
 ```
 
-We're doing some things different here:
-1. We're creating a `read stream`. This will return us `chunks` of the file until it reaches the end.
-2. We're `piping` the chunks to `zlib` for compression. What's important here is that we are not waiting for the whole file to be read before starting the compression.
-3. We're creating a `write stream` in which we're passing `chunks` of data so Node can write them to the file.
-4. After all, we listen for the `finish` event, which will be triggered when there's nothing more to do.
+The first chunk can reach gzip while the rest of the file is still on disk. If the destination falls behind, backpressure slows the flow of input. That's what keeps the pipeline from building up an entire file's worth of pending writes.
+
+I used to listen for `finish` on the last stream. If the read failed, that handler couldn't tell me why. [The promise returned by pipeline](https://nodejs.org/docs/latest-v22.x/api/stream.html#streampipelinesource-transforms-destination-options) rejects on a stream error. An interrupted write can leave a partial file, so check it before retrying.
+
+> [!NOTE] Updated December 11, 2026
+>
+> Tested with Node.js 22.22.2. I decompressed the output and compared it with the input. A second run failed as intended because `wx` refuses to replace the existing file.
 
 There's a vast set of details & quirks & functions related to streams which will be covered in other blog posts.
 

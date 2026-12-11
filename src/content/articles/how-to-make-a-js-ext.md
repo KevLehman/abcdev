@@ -1,16 +1,21 @@
 ---
 idx: 3
-title: "How to: make a Chrome extension"
+title: "How I built VisibleAds with Chrome Manifest V2"
 date: 2020-01-12T17:12:33.962Z
 slug: "how-to-make-a-chrome-extension"
 canonicalUrl: "https://kevinaleman.com/how-to-make-a-chrome-extension"
 devtoUrl: "https://dev.to/kaleman15/how-to-make-a-chrome-extension-17g2"
 tags: ["chrome", "extension", "how-to", "tutorial", "javascript"]
-excerpt: "A step-by-step walkthrough of building a Chrome extension that highlights Google ads on search results — manifest, background scripts, content scripts, and all."
+excerpt: "A 2020 walkthrough of VisibleAds, a Chrome extension that highlighted search ads. See how the original Manifest V2 background page and content script worked."
 draft: false
 featured: true
 featuredImage: "../../assets/images/chrome-banner.png"
 ---
+
+> [!WARNING] Archived example · December 11, 2026
+>
+> The screenshots and repo use Manifest V2. [Chrome 139 removed support for it](https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline), so the unpacked extension below won't load in current Chrome. For a new project, start with [Manifest V3](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3). The background page in this example is one of the parts you'd need to replace with a service worker.
+
 Well, this wasn't born as a blog post at first, but, I wanted to let the world now that I was able to build a Chrome extension! (I didn't publish it, tho)
 
 TL;DR: Here's the GitHub repo: https://github.com/KevLehman/visible-ads
@@ -30,13 +35,13 @@ Now that you have the folder, `cd` into it and create a `manifest.json` file (ev
 
 On that file, we will add the following information (for now):
 
-![manifest.json's source code](https://dev-to-uploads.s3.amazonaws.com/i/ze015p9rd7lx5klykjgu.png)
+![manifest.json's source code](/images/articles/how-to-make-a-js-ext-1.png)
 
 With that, we're telling Chrome our extension's information. We'll add more information here as we write our extension.
 
 Now, let's create our first JS file. We'll name it `background.js`. This file will contain some logic that will run in the background when our extension starts. As before, here's the content and we'll talk about it after:
 
-![background.js' contents](https://dev-to-uploads.s3.amazonaws.com/i/3k9gua1yipoecchz6iai.png)
+![background.js' contents](/images/articles/how-to-make-a-js-ext-2.png)
 
 Let's see some details of it:
 - First of all, we are using a global variable provided to all extensions: `chrome`. This global contains an API that allows us to interact with the browser. Elements such as `storage` or `runtime` are only available through this variable. 
@@ -46,11 +51,11 @@ Let's see some details of it:
 
 How does the browser know this file should be run in the background? `manifest.json` to the rescue! Add the following lines to your `manifest.json` file:
 
-![background.js on manifest.json!](https://dev-to-uploads.s3.amazonaws.com/i/db4q1jgrfsur6lby58l4.png)
+![background.js on manifest.json!](/images/articles/how-to-make-a-js-ext-3.png)
 
 Per Google's Developer Docs, to use the `declarativeContent` or `storage` APIs, we should `request` them. Let's do this by setting up which permissions our extension needs. Where can we do this? In the `manifest.json` file!. Go ahead to it again, and add the following lines:
 
-![Our extension permissions set](https://dev-to-uploads.s3.amazonaws.com/i/x2ra9e017wtwu527pyzy.png)
+![Our extension permissions set](/images/articles/how-to-make-a-js-ext-4.png)
 
 > _(Note: for simplicity, we're adding the `activeTab` permission here, but we'll use it later)_
 
@@ -59,15 +64,15 @@ Now, let's start building our application logic!
 ## Extension's Landing page (well, not really)
 Our extension needs something a user can see and interact with! So, let's create a new file called `action.html` (no CSS, I promise) and let's add some code to it:
 
-![action.html's file contents](https://dev-to-uploads.s3.amazonaws.com/i/yvkgvjplcbmeqeu46m97.png)
+![action.html's file contents](/images/articles/how-to-make-a-js-ext-5.png)
 
 This file will produce something like this (so you know how ugly it is):
 
-![action.html result](https://dev-to-uploads.s3.amazonaws.com/i/b0mld7n9uqbl6kkzbsxk.png)
+![action.html result](/images/articles/how-to-make-a-js-ext-6.png)
 
 Let's add some lines to `manifest.json` file so the browser knows this is our "landing page" (well, a popup is what it'll be):
 
-![Add action.html as our default popup](https://dev-to-uploads.s3.amazonaws.com/i/1hj2owox3lsk39knux6l.png)
+![Add action.html as our default popup](/images/articles/how-to-make-a-js-ext-7.png)
 
 - We are using the same config to set the default title & icon for the page, as well as the popup that will show every time a user clicks on the icon (on chrome's extensions zone)
 
@@ -75,7 +80,7 @@ As you may notice, we are including a `script` called `action.js`, but we haven'
 
 At the first line, we'll wrap our code in `document.addEventListener('DOMContentLoaded...` to make sure our script only runs when everything's ready (to avoid some `undefined`s there, ugh). Let's see the first half of the file's content:
 
-![action.js's file contents (1)](https://dev-to-uploads.s3.amazonaws.com/i/8uz3t65rtp9z1zajgyl3.png)
+![action.js's file contents (1)](/images/articles/how-to-make-a-js-ext-8.png)
 
 - We are getting the button that we created on our HTML file and the status `span` item we created.
 - Using the `storage` API, we retrieve the value for the `hide` variable we defined there. We don't care for this to be synchronous, so let it be.
@@ -83,7 +88,7 @@ At the first line, we'll wrap our code in `document.addEventListener('DOMContent
 
 The second part of the file is this:
 
-![action.js's file contents (2)](https://dev-to-uploads.s3.amazonaws.com/i/hffeka42oev342uq94qp.png)
+![action.js's file contents (2)](/images/articles/how-to-make-a-js-ext-9.png)
 
 - We added an `onclick` listener to our button, which will perform the real work!
 - Inside this, the handler is updating the value saved on `storage` to be the inverse of the one there's now (effectively, _toggling_ it).
@@ -97,7 +102,7 @@ WAIT A MINUTE! We don't have any content script!!!
 
 Keep calm. Let's create one! Create the `content.js` file and add the following code:
 
-![content.js' contents](https://dev-to-uploads.s3.amazonaws.com/i/0iimd5e1ew6mapdm20cl.png)
+![content.js' contents](/images/articles/how-to-make-a-js-ext-10.png)
 
 - Our function `addStyles` will create a new CSS class within the tab's DOM with the border we want to add.
 - Our function `showAdBorder` will map over every ad (by the time of this blog post being written, ads contained the `ads-ad` class) and add the style we've created
@@ -108,13 +113,13 @@ Keep calm. Let's create one! Create the `content.js` file and add the following 
 
 Now we have our `content` script! Wooo! Yay! But, wait, again, how does the browser know that this is a content script? Let's go again to `manifest.json` file and add the following lines:
 
-![adding content.js as a content script on the manifest.json](https://dev-to-uploads.s3.amazonaws.com/i/e9oa1fu795b3o50fdgff.png)
+![adding content.js as a content script on the manifest.json](/images/articles/how-to-make-a-js-ext-11.png)
 
 Now we have a working extension! Woo!
 
 Now, let's add one last thing. We really want this behavior to be enabled by default, isn't it? So, let's do that by setting up an `onload` event listener on our `content.js` file! Add the following lines:
 
-![adding our bordering by default on every google.com page load](https://dev-to-uploads.s3.amazonaws.com/i/j3i09hx95oteonl1ijjk.png)
+![adding our bordering by default on every google.com page load](/images/articles/how-to-make-a-js-ext-12.png)
 
 Save all the files (in case you haven't done it yet), because we're going to upload our extension!
 
@@ -122,12 +127,12 @@ Save all the files (in case you haven't done it yet), because we're going to upl
 - Click on `Load Unpacked` button, and locate the folder you were working on (in my case, it was on `~/Documents/visible-ads`
 - Wait for a second until it loads. If everything is OK, you should see something like this on your dashboard:
 
-![extension successfully loaded on Chrome](https://dev-to-uploads.s3.amazonaws.com/i/7ix6xmol84ivddea9sdo.png)
+![extension successfully loaded on Chrome](/images/articles/how-to-make-a-js-ext-13.png)
 - If you are able to see it, it means it's running!
 
 Let's try it. Go to `www.google.com`, and look for something that will contain ads, like, `basecamp` or `amazon`
 
-![basecamp ads...](https://dev-to-uploads.s3.amazonaws.com/i/0uydqjry8lnaa1r6ovc4.png)
+![basecamp ads...](/images/articles/how-to-make-a-js-ext-14.png)
 
 As you can see, there's an ad. How do we know it is an ad? By the blue border around it. Now, you can share this extension with others so they don't confuse ads with organic results anymore!
 

@@ -9,14 +9,14 @@ draft: false
 featured: false
 canonicalUrl: "https://kevinaleman.com/a-tale-of-candy-crush-technical-debt-143h"
 devtoUrl: "https://dev.to/kaleman15/a-tale-of-candy-crush-technical-debt-143h"
-coverImage: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fi%2Faaqq9bag9dkshcx7pq5b.jpeg"
+featuredImage: "../../assets/images/covers/a-tale-of-candy-crush-technical-debt-cover.webp"
 ---
 
 One day I was playing Candy Crush — Soda Saga, specifically — and came across an interesting but difficult level. I hate the chocolate levels, but if you want to keep playing, you have to get through them.
 
 If you've never played, this is what I'm talking about:
 
-![A Candy Crush level with chocolate blocks](https://dev-to-uploads.s3.amazonaws.com/i/ax28z62367a253mn3tth.jpg)
+![A Candy Crush level with chocolate blocks](/images/articles/a-tale-of-candy-crush-technical-debt-1.jpg)
 
 The goal is to destroy all the chocolate on the screen with the moves you have. That doesn't seem too hard until you discover that, if you make a move without destroying any chocolate, it multiplies and leaves you less room. A peaceful level turns into a race: keep clearing chocolate or end up buried in it.
 
@@ -30,7 +30,7 @@ Think about the chocolate. You start a level with a set amount. If you don't cle
 
 Technical debt can work the same way. Without a plan to reduce it, it can spread until rebuilding the project from scratch starts to look easier than fixing the existing code.
 
-![A screen almost full of chocolate blocks](https://dev-to-uploads.s3.amazonaws.com/i/9s3fbvh9881z9yga483s.png)
+![A screen almost full of chocolate blocks](/images/articles/a-tale-of-candy-crush-technical-debt-2.png)
 
 ## If you don't have a strategy, you will lose.
 
@@ -40,7 +40,7 @@ Someone might tell you to refactor every piece of code to reduce the debt. That 
 
 If the problem isn't in the code itself but in the project's architecture, changing it blindly can create more problems than it solves. You need a plan, or you could end up worse off than when you started.
 
-![Game over screen](https://dev-to-uploads.s3.amazonaws.com/i/xqpro3anpibs5a3ms1og.jpg)
+![Game over screen](/images/articles/a-tale-of-candy-crush-technical-debt-3.jpg)
 
 This [DZone article](https://dzone.com/articles/how-to-reduce-tech-debt-a-practical-experience-gui-1) describes some strategies for reducing technical debt in a project.
 
@@ -72,5 +72,5 @@ That's why it's worth documenting your technical debt, keeping that record up to
 
 If I could beat that level, you can pay down your technical debt.
 
-![You won! Screen](https://dev-to-uploads.s3.amazonaws.com/i/gqa0s5oaa2adfgjw90qu.png)
+![You won! Screen](/images/articles/a-tale-of-candy-crush-technical-debt-4.png)
 

@@ -2,6 +2,7 @@
 idx: 9
 title: "Algos in real life: Binary Search"
 date: 2020-09-03T17:12:33.962Z
+rssUpdated: 2026-12-11T21:00:05Z
 slug: "algorithms-in-real-life-binary-search"
 canonicalUrl: "https://kevinaleman.com/algorithms-in-real-life-binary-search"
 devtoUrl: "https://dev.to/kaleman15/algos-in-real-life-binary-search-18jf"
@@ -71,7 +72,7 @@ To use a binary search, you just have to follow some rules:
 Ok. You got this, the list must be sorted. Let's continue with the solution!
 
 ### The solution (part 2)
-Since our commit history is sorted (by the date of the commit) we can perform a binary search on the commit history!
+For this to work, I need a commit where the feature worked and a descendant where it broke. I'm assuming that once the bug appeared, it stayed broken through the end of that range. Sorting by timestamp alone won't tell me that, especially with merges.
 
 I selected some old commit (like 20 days before) as my start point and my current commit as the last item. 
 I, then, selected the middle one (this was made visually) and `checkout`ed to that commit.
@@ -80,6 +81,18 @@ Was functionality working? Yes? Select a more recent one! Else, use an older one
 
 You know how the story ends. I was able to verify the whole commit history in like 20 minutes, when it may have taken 2 hours due to the number of commits in the pool.
 
-Moral: if you know how to do something fast, do it! And, algos are also useful in real life!
+## Let Git pick the next commit
 
-Hope you liked this history, and let me know if it helped you! Thanks for reading #:tada:
+If I were doing this today, I'd use [git bisect](https://git-scm.com/docs/git-bisect). Start with a clean working tree at the broken revision. In this example, I already know the feature worked five commits back on a linear branch.
+
+```sh
+git bisect start HEAD HEAD~5
+```
+
+Git checks out a candidate. Run the same test each time. Use `git bisect good` if it passes and `git bisect bad` if the bug appears. If a commit won't build for an unrelated reason, use `git bisect skip`. Skipping a commit next to the regression can leave more than one suspect.
+
+Once Git identifies the first bad commit, inspect the change and run `git bisect reset` to return to your starting point.
+
+> [!NOTE] Updated December 11, 2026
+>
+> Tested with Git 2.54.0 on a six-commit history with a known regression.

@@ -10,7 +10,7 @@ tags: ["javascript", "programming", "algorithms", "formalverification"]
 excerpt: "I used Dafny to verify binary search, broke its termination, and compiled the working version to JavaScript."
 draft: false
 featured: false
-coverImage: "https://kevinaleman.com/images/dafny-binary-search-header.webp"
+featuredImage: "../../../public/images/dafny-binary-search-header.webp"
 ---
 
 In my [previous article about Proof Driven Development](/proof-driven-development/), I wrote about using formal specifications to check whether code does what we agreed it should do. Microsoft Research's PDD Kit uses Verus for Rust, though, and most of my work is in JavaScript. So I was left with a question: what can I actually try without rewriting my whole application in Rust?

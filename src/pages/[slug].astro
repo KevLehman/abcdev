@@ -265,8 +265,9 @@ const { lang, ogImage, oembed, modifiedTime } = variants[0];
   /* Loading placeholder: a soft shimmer while the bitmap streams in. The static
      background-color is the fallback when motion is reduced (animations are
      globally disabled there), so it degrades to a calm neutral block. */
+  .prose :global(img.is-loading:not([width][height])) { min-height: 180px; }
   .hero-img.is-loading, .prose :global(img.is-loading) {
-    min-height: 180px; background-color: var(--hairline); background-repeat: no-repeat;
+    background-color: var(--hairline); background-repeat: no-repeat;
     background-size: 200% 100%;
     background-image: linear-gradient(100deg, var(--hairline) 25%, var(--surface) 50%, var(--hairline) 75%);
     animation: img-shimmer 1.3s ease-in-out infinite;

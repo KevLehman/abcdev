@@ -9,7 +9,7 @@ excerpt: "Microsoft’s PDD Kit checks Rust code against a formal specification.
 draft: false
 unlisted: false
 featured: false
-coverImage: "https://kevinaleman.com/images/pdd-header.webp"
+featuredImage: "../../../public/images/pdd-header.webp"
 ---
 
 One of the problems with using agents is that you can ask them to implement something, add tests, run everything and explain why it works, and still end up with a bug. You can ask another agent to review the result, which helps, but then you have to check whether the review makes sense too. We've made producing code incredibly easy, and now we're trying to figure out how to keep up with checking all of it. Asking the same LLM “are you sure?” a few more times doesn't give us much of a guarantee.

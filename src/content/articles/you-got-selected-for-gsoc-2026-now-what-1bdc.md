@@ -9,7 +9,7 @@ draft: false
 featured: false
 canonicalUrl: "https://kevinaleman.com/you-got-selected-for-gsoc-2026-now-what-1bdc"
 devtoUrl: "https://dev.to/kaleman15/you-got-selected-for-gsoc-2026-now-what-1bdc"
-coverImage: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fzcem945ddycp6hv28ln0.png"
+featuredImage: "../../assets/images/covers/you-got-selected-for-gsoc-2026-now-what-cover.webp"
 ---
 
 So your inbox lit up yesterday with the email. The proposal worked, the interviews worked, the late-night drafts worked. Take a moment, breathe, tell your family, post the screenshot. You earned it 🎉
@@ -67,7 +67,7 @@ AI is genuinely great for getting your bearings in a new codebase: "what does th
 
 ### Don't let AI eat your learning. 
 
-![distracted boyfriend meme](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/i78w9b46kc1qu3x8xstf.png)
+![distracted boyfriend meme](/images/articles/you-got-selected-for-gsoc-2026-now-what-1.png)
 
 This is the part I want you to take most seriously. GSoC is one of the safest spaces you'll ever get to make mistakes: you have a mentor, a stipend, and explicit permission to be a beginner. If you outsource the thinking to an LLM, you're trading the most valuable thing about the program for some saved keystrokes. Especially when it comes to understanding issues: sit with the problem first. Read the code. [Form your own theory before asking AI for help](/you-dont-have-to-let-ai-think-for-you/). Then maybe ask the AI for a second opinion. **AI already "knows" a lot of stuff. The whole point of the summer is: what do you know?**
 
@@ -77,7 +77,7 @@ This is the part I want you to take most seriously. GSoC is one of the safest sp
 
 I've reviewed enough PRs to tell you this isn't a cute claim: it's true. Code that's 100% AI and 0% human reads differently. The variable names are too generic, the comments explain things nobody would explain, you get [three helper functions where one expression would do](/ai-has-a-problem-with-functional-programming/), the PR title and/or the code make no sense. Mentors will spot it. And we, the mentors, want you to learn, that's the whole point of GSoC. We want more maintainers for the future. You can be one of them if you use this opportunity.
 
-![bro think he slick meme](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/w2n0h7w190dphxhl9pv6.png)
+![bro think he slick meme](/images/articles/you-got-selected-for-gsoc-2026-now-what-2.png)
 
 ## Wrapping up
 

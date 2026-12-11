@@ -11,7 +11,7 @@ draft: false
 featured: false
 canonicalUrl: "https://kevinaleman.com/the-apple-books-data-model-1f8h"
 devtoUrl: "https://dev.to/kaleman15/the-apple-books-data-model-1f8h"
-coverImage: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzdsd2dackdju15su4pik.png"
+featuredImage: "../../assets/images/covers/the-apple-books-data-model-cover.webp"
 ---
 
 Two books can have the same title. If you group your Apple Books highlights by title, SQLite will happily add both counts together. The column you want is `ZASSETID`. It's also the key that connects a book to its shelves.
@@ -226,10 +226,10 @@ The first report groups completions by year in UTC. The second includes the auth
 To exercise the model end to end, I built **ReadStats**, a small macOS menu-bar app that reads these databases (read-only, via the copy-with-sidecars approach above) and renders the stats they imply: finished-per-year, currently-reading progress, the want-to-read backlog, stalled books, highlight counts and colors, series progress, and a searchable browser over every highlight.
 
 
-![ReadStats main view](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/497os8zlmrct2i3e5yg7.png)
+![ReadStats main view](/images/articles/the-apple-books-data-model-1.png)
 
 
-![ReadStats library view](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/gl2hcen42ibr6p684xh4.png)
+![ReadStats library view](/images/articles/the-apple-books-data-model-2.png)
 
 
 Each view in it is, underneath, one of the queries from this document. The library catalog is `ZBKLIBRARYASSET`; the "most highlighted" list is the cross-database join; the backlog is the junction-table traversal; the series card is the self-join. The data model did the hard part. The app is mostly presentation on top of these relationships.

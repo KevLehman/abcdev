@@ -8,14 +8,14 @@ tags: ["programación", "deuda-técnica", "scrum", "ágil"]
 excerpt: "El chocolate de Candy Crush se multiplica cuando lo ignoras. La deuda técnica también. Esto fue lo que el juego me enseñó sobre cómo enfrentarla."
 draft: false
 featured: false
-coverImage: "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fi%2Faaqq9bag9dkshcx7pq5b.jpeg"
+featuredImage: "../../../assets/images/covers/a-tale-of-candy-crush-technical-debt-cover.webp"
 ---
 
 Un día estaba jugando Candy Crush —Soda Saga, para ser más específico— y me encontré con un nivel interesante, pero difícil. Personalmente, odio todos los niveles con chocolate. Pero bueno, si uno quiere seguir jugando, toca pasarlos.
 
 Si nunca has jugado Candy Crush, hablo de algo así:
 
-![Un nivel de Candy Crush con bloques de chocolate](https://dev-to-uploads.s3.amazonaws.com/i/ax28z62367a253mn3tth.jpg)
+![Un nivel de Candy Crush con bloques de chocolate](/images/articles/a-tale-of-candy-crush-technical-debt-1.jpg)
 
 El objetivo es destruir todo el chocolate de la pantalla con los movimientos disponibles. No parece tan difícil hasta que descubres que, si haces un movimiento sin destruir chocolate, este se multiplica y te deja menos espacio. Lo que parecía un nivel tranquilo se convierte en una carrera: sigues destruyendo chocolate o terminas enterrado en él.
 
@@ -29,7 +29,7 @@ Ahora pensemos en el chocolate. Empiezas el nivel con una cantidad determinada. 
 
 Con la deuda técnica pasa algo parecido. Si tu proyecto no tiene un plan para reducirla, puede crecer hasta ocuparlo todo. Y entonces puedes llegar a un punto en el que parezca más fácil reconstruir el proyecto desde cero que arreglar el código existente.
 
-![Una pantalla casi llena de bloques de chocolate](https://dev-to-uploads.s3.amazonaws.com/i/9s3fbvh9881z9yga483s.png)
+![Una pantalla casi llena de bloques de chocolate](/images/articles/a-tale-of-candy-crush-technical-debt-2.png)
 
 ## Sin estrategia, pierdes
 
@@ -39,7 +39,7 @@ Por ejemplo, alguien podría decirte que refactorices todo el código para reduc
 
 Por otro lado, si el problema no está en el código en sí, sino en la arquitectura del proyecto, cambiarla a ciegas puede traerte más problemas que soluciones. Necesitas un plan; si no, podrías terminar peor que cuando empezaste.
 
-![Pantalla de fin del juego](https://dev-to-uploads.s3.amazonaws.com/i/xqpro3anpibs5a3ms1og.jpg)
+![Pantalla de fin del juego](/images/articles/a-tale-of-candy-crush-technical-debt-3.jpg)
 
 En [este artículo de DZone](https://dzone.com/articles/how-to-reduce-tech-debt-a-practical-experience-gui-1) se describen algunas estrategias para reducir la deuda técnica de un proyecto.
 
@@ -71,4 +71,4 @@ Por eso conviene documentar la deuda técnica, mantener esa información actuali
 
 Si yo pude pasar ese nivel, ustedes pueden pagar su deuda técnica.
 
-![Pantalla de victoria](https://dev-to-uploads.s3.amazonaws.com/i/gqa0s5oaa2adfgjw90qu.png)
+![Pantalla de victoria](/images/articles/a-tale-of-candy-crush-technical-debt-4.png)

@@ -14,6 +14,7 @@ export default defineConfig({
       'astro:build:done': async ({ dir }) => {
         buildDirectory = dir;
         await copyFile(new URL('redirects.txt', dir), new URL('_redirects', dir));
+        await copyFile(new URL('headers.txt', dir), new URL('_headers', dir));
       },
     } },
     sitemap({

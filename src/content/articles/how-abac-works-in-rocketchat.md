@@ -11,7 +11,7 @@ draft: false
 unlisted: false
 featured: false
 devtoUrl: "https://dev.to/kaleman15/how-abac-works-in-rocketchat-obp"
-coverImage: "https://kevinaleman.com/images/abac-cover.png"
+featuredImage: "../../../public/images/abac-cover.png"
 coverDimensions: { width: 1200, height: 614 }
 ---
 

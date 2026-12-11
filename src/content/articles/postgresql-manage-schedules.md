@@ -2,7 +2,7 @@
 idx: 5
 title: "Preventing overlapping reservations with PostgreSQL exclusion constraints"
 date: 2020-04-03T17:12:33.962Z
-rssUpdated: 2026-12-11T20:43:03Z
+rssUpdated: 2026-12-11T21:00:03Z
 related: fuzzy-search-with-postgresql
 slug: "manage-scheduling-with-postgresql"
 canonicalUrl: "https://kevinaleman.com/manage-scheduling-with-postgresql"
@@ -24,16 +24,11 @@ In this article, we'll talk about 3 of those powerful features: GiST indexes, Ex
 Let's talk about them a little to have context:
 
 ### GiST indexes
-A GiST index, or a `Generalized Search Tree` is a very important type of index. They are a "balanced, tree-structured access method that acts as a base template in which to implement arbitrary indexing schemes" according to the [Postgres documentation](https://www.postgresql.org/docs/9.5/gist-intro.html) about them. They are like the "b-trees" that you may have heard of. The difference between them is the operations they support. For example, a "b-tree" supports the standard comparisons between elements in the tree (<,>,=), but, for some types of data (geospatial, text, images) this kind of comparisons doesn't make sense!
-This is when GiST saves the day. They allow us to customize the way the data is stored & balanced in the tree so we can perform another kind of operation over the indexed data, for example, calculate overlapping between the data, intersections, containment, etc.
-
-However, they are not enabled by default (at least in my compilation) so, you have to enable them by "creating an extension". Create an extension is basically install it from a predefined source. You can create your own extensions but for this example, we'll be using a predefined one:
+The rule has two parts. The room IDs have to match, and the times have to overlap. PostgreSQL already supports GiST indexes on ranges. The [btree_gist extension](https://www.postgresql.org/docs/current/btree-gist.html) lets the same index compare integer room IDs for equality.
 
 ```sql
-CREATE EXTENSION btree_gist;
+CREATE EXTENSION IF NOT EXISTS btree_gist;
 ```
-
-You can delve into how they work in [this blog post](https://medium.com/postgres-professional/indexes-in-postgresql-5-gist-86e19781b5db) that explains the topic really well!
 
 ### TS-Ranges
 A `ts-range` or Timestamp Range is a kind of Range datatype in Postgres. This datatype will create a "range" (surprise!) between the 2 dates passed.
@@ -47,35 +42,22 @@ SELECT tsrange('2020-01-01', '2020-01-02');
 (1 row)
 ```
 
-If curious about what the `[ )` on the range means, you can look at Postgres' [official documentation](https://www.postgresql.org/docs/9.3/rangetypes.html) about ranges.
-
-`tsranges` doesn't have a timezone by default. If you want to include the timezone in your ranges you can use the `tszrange` datatype. 
+The default `[)` includes the start and excludes the end. A reservation can start the instant the previous one ends. Use `tsrange` for timestamps without a time zone and [`tstzrange`](https://www.postgresql.org/docs/current/rangetypes.html) for timestamps with a time zone.
 
 ### Exclusion operators
-Indexes are widely used to speed things up and for uniqueness. However, do you know that you can use indexes to define additional constraints? For example, scheduling constraints. As I mentioned earlier, you can determine if 2 pieces of data overlap using GiST indexes. What we'll be doing is to use that in our favor!
-Exclusion operators are easy to define, you just state you want to use them:
+> [!NOTE] Updated December 11, 2026
+>
+> I tested this constraint on PostgreSQL 19.0 in PGlite. Two consecutive half-open bookings for one room succeeded. An overlapping booking for that room failed.
 
 ```sql
 CREATE TABLE reservations (
-  room_id int,
-  from_to tsrange,
-  EXCLUDE USING GiST (room_id with =, from_to with &&)
+  room_id int NOT NULL,
+  from_to tsrange NOT NULL CHECK (NOT isempty(from_to)),
+  EXCLUDE USING GiST (room_id WITH =, from_to WITH &&)
 );
 ```
 
-Basically, what we're saying is: "hey Postgres, create an exclusion rule for this table. And, _when adding new elements_ use the `=` operator to compare `room_id`s and use `&&` (overlap) operator to compare the `from_to` tsrange."
-
-Now that we have the table created, It's time to test!!
-
-- Create the test table we're going to use (in case you didn't)
-
-```sql
-CREATE TABLE reservations (
-  room_id int,
-  from_to tsrange,
-  EXCLUDE USING GiST (room_id with =, from_to with &&)
-);
-```
+The exclusion constraint rejects a pair of rows when both comparisons are true. We also require a room and a nonempty time range. Otherwise we could insert a booking that never conflicts with anything.
 
 - Let's book some rooms!
 
@@ -87,7 +69,7 @@ INSERT INTO reservations VALUES (3, '["2020-01-06", "2020-01-12"]');
 
 - Test our exclusion rule by inserting a reservation on a scheduled period.
 Visually, this is what we're trying to do when inserting the new schedule:
-![Current schedule](https://dev-to-uploads.s3.amazonaws.com/i/ltfzki4bblvillv4va95.png)
+![Current schedule](/images/articles/postgresql-manage-schedules-1.png)
 As you can see, the period in red `overlaps` with the current booked period, so it should fail. Let's try it!
 
 ```sql
