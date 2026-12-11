@@ -3,6 +3,7 @@ idx: 34
 title: "Modded software is cute"
 date: 2026-12-10
 slug: "herdr-is-cute"
+devtoUrl: "https://dev.to/kaleman15/modded-software-is-cute-57df"
 tags: ["ai", "codingagents", "devtools"]
 excerpt: "How many forks of the applications you use every day are you willing to maintain just because you wanted an extra button?"
 featuredImage: "../../assets/images/herdr-is-cute.webp"
