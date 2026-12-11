@@ -183,4 +183,6 @@ postgres=# select * from ( select unnest(array['jonh doe', 'jane doe', 'mark twa
 ```
 _Ignore Mark Twain..._
 
+You can also try the [misspelled city example from my fuzzy search talk](/es/talks/fuzzy-search-adc/) (in Spanish).
+
 I hope you liked the article, and if you are curious and want to delve more, you can read the [whole documentation](https://www.postgresql.org/docs/current/pgtrgm.html) for trigrams and all the operators you can. In my next blog post, I'll share how to index this kind of data so the queries are faster!

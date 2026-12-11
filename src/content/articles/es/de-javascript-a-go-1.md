@@ -17,6 +17,8 @@ featuredImage: "../../../assets/images/javascript-to-go-illustration.png"
 
 Este artículo, basado en el libro [_Go for JavaScript developers_](https://www.pazams.com/Go-for-Javascript-Developers), busca ayudarte a conocer un poco el ecosistema de Go y, por qué no, ¡a empezar a escribir código en este lenguaje!
 
+En las [diapositivas de la charla](/es/talks/from-javascript-to-go/) podés comparar cómo se declaran variables y se manejan errores en ambos lenguajes.
+
 Primero, algunos datos básicos.
 
 ## ¿Qué es Go?

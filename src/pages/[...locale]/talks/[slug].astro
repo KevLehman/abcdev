@@ -1,0 +1,69 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { talkPath } from '../../../lib/talk-path.mjs';
+
+export async function getStaticPaths() {
+  const entry = await getEntry('talks', 'talks');
+  const talks = entry?.data.talks ?? [];
+  return talks.map(talk => {
+    const other = talks.find(t => t.lang !== talk.lang &&
+      (t.translationOf === talk.slug || t.slug === talk.translationOf));
+    return {
+      params: { locale: talk.lang === 'es' ? 'es' : undefined, slug: talk.slug },
+      props: { talk, alternate: other && talkPath(other) },
+    };
+  });
+}
+
+const { talk, alternate } = Astro.props;
+const { title, lang, preview, slides, slug, summary } = talk;
+const es = lang === 'es';
+const pdf = `/talks/${slug}.pdf`;
+---
+<Base title={`${title} — Kev's logbook`} description={summary} ogImage={preview} active="talks" lang={lang} alternate={alternate}>
+  <article class="wrap">
+    <a class="eyebrow" href={es ? '/es/talks/' : '/talks/'}>← {es ? 'Charlas' : 'Talks'}</a>
+    <h1>{title}</h1>
+    <p>{summary}</p>
+    <div class="links">
+      <a href={pdf}>{es ? 'Abrir diapositivas' : 'Open slides'} (PDF)</a>
+      <a href={pdf} download>{es ? 'Descargar PDF' : 'Download PDF'}</a>
+    </div>
+    {slug === 'fuzzy-search-adc' && (
+      <section>
+        <p>Probá esta consulta en una base de datos de PostgreSQL con la extensión <code>pg_trgm</code>.</p>
+        <pre><code>{`SELECT ciudad,
+       similarity(ciudad, 'Sn Salvador') AS puntaje
+FROM (VALUES ('San Miguel'), ('San Salvador')) AS lugares(ciudad)
+ORDER BY puntaje DESC;`}</code></pre>
+        <p>San Salvador queda primero con 0.69. San Miguel apenas llega a 0.10. En el <a href="/fuzzy-search-with-postgresql/" hreflang="en">tutorial de búsqueda aproximada en PostgreSQL</a> (en inglés) explico cómo ver los trigramas de cada palabra.</p>
+      </section>
+    )}
+    {slug === 'from-javascript-to-go' && <p>Leé la serie <a href="/from-js-to-go-i/?lang=es">De JavaScript a Go</a>.</p>}
+    {slug === 'open-source-contributions' && <p>Starting your first project? Read <a href="/you-got-selected-for-gsoc-2026-now-what-1bdc/">You got selected for GSoC 2026, now what?</a></p>}
+    {slides.map((alt, i) => {
+      const src = `/talks/${slug}/${i + 1}.webp`;
+      return (
+        <figure id={`slide-${i + 1}`}>
+          <a href={src}>
+            <img src={src} alt={alt} width="1600" height="900" loading={i === 0 ? 'eager' : 'lazy'} />
+          </a>
+          <figcaption>
+            {es ? `Diapositiva ${i + 1} de ${slides.length}` : `Slide ${i + 1} of ${slides.length}`}
+          </figcaption>
+        </figure>
+      );
+    })}
+  </article>
+</Base>
+<style>
+  article { padding-top: 48px; }
+  h1 { font: 700 clamp(1.7rem, 5vw, 2.4rem)/1.2 var(--font-display); margin: 14px 0 28px; }
+  p { max-width: var(--measure); font-size: 1.125rem; line-height: 1.55; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 20px 0; font: .875rem/1.6 var(--font-mono); }
+  pre { margin: 16px 0; font: .875rem/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  figure { margin: 32px 0; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); }
+  figcaption { margin-top: 8px; font: .75rem var(--font-mono); color: var(--slate); text-align: right; }
+</style>

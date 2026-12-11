@@ -115,8 +115,12 @@ accuracy; these are results for one fictional case, not a general benchmark.
 Results for an older version of the case are hidden until re-recorded.
 
 Talks are listed in `src/content/talks/talks.json`.
-Both indexes link to `/talks/<slug>/` in the deck's language (`lang`).
-Store slides in `public/talks/<slug>/` as `1.webp`, `2.webp` and so on.
+Both indexes link to `/talks/<slug>/` for English and `/es/talks/<slug>/` for Spanish.
+Set `lang` and write a short `summary` in the deck's language. For a translated deck,
+set `translationOf` to the original deck's slug to link the two pages.
+Save the public PDF as `public/talks/<slug>.pdf` and render its pages into
+`public/talks/<slug>/` as `1.webp`, `2.webp` and so on. Check slide order, links
+and any demos that need a static example. Keep private notes out of the export.
 Each entry in `slides` supplies the alt text for the corresponding image.
 `preview` points to the cover image. Dates show the last update. Talks stay out of RSS.
 

@@ -37,6 +37,8 @@ LLMs are great at giving you _an answer_. They're not great at giving you the an
 
 In a lot of open source repos, the git history is the real diary of the project. Match the style: if they squash, you squash; if they write essays in commit messages, you do too. **Use commits as a steady drumbeat of progress, and save your mentor's inbox for the moments that actually need a human**. Adding a translation? That's a commit. Untangling a nasty bug and finding a creative fix? That's worth a "hey, look at this" message.
 
+In [What makes an open-source contribution stand out?](/talks/open-source-contributions/) I walk through a double submission bug and what a reviewer needs to check the fix.
+
 ## What you can ask from your mentor
 
 ### Treat them like human documentation.

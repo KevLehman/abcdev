@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { talkPath } from '../../lib/talk-path.mjs';
 const entry = await getEntry('talks', 'talks');
 const talks = (entry?.data.talks ?? []).sort((a, b) => b.date.getTime() - a.date.getTime());
 const iso = (d: Date) => d.toISOString().slice(0, 10);
@@ -14,14 +15,14 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
       ? <p class="empty">Todavía no hay charlas registradas. Vuelve pronto.</p>
       : <ul class="list">{talks.map((t) => (
           <li>
-            <a class="talk" href={`/talks/${t.slug}/`}>
+            <a class="talk" href={talkPath(t)} hreflang={t.lang}>
               <img src={t.preview} alt="" width="1280" height="720" loading="lazy" decoding="async" />
               <div class="details">
                 <h2>{t.title}</h2>
                 {t.event && <p class="event">{t.event}</p>}
                 <div class="meta">
                   <time datetime={iso(t.date)}>Actualizada {iso(t.date)}</time>
-                  <span class="slides">{t.slides.length} diapositivas →</span>
+                  <span class="slides">{t.lang === 'es' ? 'Español' : 'Inglés'} · {t.slides.length} diapositivas →</span>
                 </div>
               </div>
             </a>

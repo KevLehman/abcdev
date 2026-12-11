@@ -17,17 +17,39 @@ it('links both talk indexes to local slide decks and keeps talks out of RSS', ()
   const { talks } = JSON.parse(readFileSync('src/content/talks/talks.json', 'utf8'));
   const indexes = ['talks/', 'es/talks/'].map(path => readFileSync(`dist/${path}index.html`, 'utf8'));
   const feeds = ['feed.xml', 'es/feed.xml'].map(path => readFileSync(`dist/${path}`, 'utf8'));
-  for (const { slug, slides } of talks) {
-    const path = `/talks/${slug}/`;
-    for (const index of indexes) expect(index).toContain(`href="${path}"`);
+  const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
+  for (const { slug, slides, lang, summary } of talks) {
+    const assets = `/talks/${slug}`;
+    const path = (lang === 'es' ? '/es' : '') + assets + '/';
+    for (const index of indexes) expect(index.includes(`href="${path}"`), path).toBe(true);
     for (const feed of feeds) expect(feed).not.toContain(path);
     const page = readFileSync(`dist${path}index.html`, 'utf8');
-    const files = readdirSync(`dist${path}`);
+    expect(page).toContain(`<link rel="canonical" href="https://kevinaleman.com${path}"`);
+    expect(sitemap).toContain(`<loc>https://kevinaleman.com${path}</loc>`);
+    expect(page.includes(`href="${assets}.pdf" download`), slug).toBe(true);
+    expect(page).toContain(summary);
+    expect(readFileSync(`dist${assets}.pdf`).subarray(0, 5).toString()).toBe('%PDF-');
+    const files = readdirSync(`dist${assets}`);
     for (const i of slides.keys()) {
       expect(files).toContain(`${i + 1}.webp`);
-      expect(page).toContain(`src="${path}${i + 1}.webp"`);
+      expect(page).toContain(`src="${assets}/${i + 1}.webp"`);
     }
   }
+});
+
+it('pairs the API security translations', () => {
+  const en = '/talks/api-security-fundamentals/';
+  const es = '/es/talks/api-security-fundamentals-es/';
+  for (const path of [en, es]) {
+    const page = readFileSync(`dist${path}index.html`, 'utf8');
+    expect(page.includes(`hreflang="es" href="https://kevinaleman.com${es}"`)).toBe(true);
+    expect(page.includes(`hreflang="en" href="https://kevinaleman.com${en}"`)).toBe(true);
+  }
+});
+
+it('includes the local webhook example in place of the missing Dialogflow video', () => {
+  const demo = readFileSync('dist/talks/dialogflow-go/index.html', 'utf8');
+  expect(demo.includes('localhost:8080')).toBe(true);
 });
 
 it('reserves space for article covers and serves DEV images locally', () => {

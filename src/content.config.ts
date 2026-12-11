@@ -56,6 +56,8 @@ const talks = defineCollection({
       slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
       lang: z.enum(['en', 'es']),
       preview: z.string(),
+      summary: z.string().trim().min(1),
+      translationOf: z.string().optional(),
       slides: z.array(z.string().min(1)).min(1),
     })),
   }),

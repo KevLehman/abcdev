@@ -6,6 +6,7 @@
       "slug": "open-source-contributions",
       "lang": "en",
       "preview": "/talks/open-source-contributions.jpg",
+      "summary": "What does a reviewer need to merge your first pull request? A double submission bug shows how to narrow the fix and prove it works.",
       "slides": [
         "What makes an open-source contribution stand out? Kevin Alemán Google Summer of Code mentor",
         "About me Kevin Alemán kevinaleman.com Backend developer at Rocket.Chat Google Summer of Code mentor Writer on software and open source",
@@ -28,6 +29,7 @@
       "slug": "api-primer",
       "lang": "en",
       "preview": "/talks/api-primer.jpg",
+      "summary": "Before adding a Rocket.Chat endpoint, decide which HTTP verb fits, who can call it and how to test the permission check.",
       "slides": [
         "Rocket.Chat API best practices",
         "Development basics. Use ESLint, Prettier, TypeScript, type augmentation, tests and Git.",
@@ -43,6 +45,7 @@
       "slug": "public-speaking-for-introverts",
       "lang": "en",
       "preview": "/talks/public-speaking-for-introverts.jpg",
+      "summary": "What if you freeze halfway through a talk? Here’s how to rehearse, settle your nerves and give the audience room to ask questions.",
       "slides": [
         "Public speaking tips For introverts (and not-so-introverts) A guide by Chip Heath & Dan Heath",
         "So, you wanna do public speaking but you don’t know how to?",
@@ -65,6 +68,7 @@
       "slug": "services-at-rocket",
       "lang": "en",
       "preview": "/talks/services-at-rocket.jpg",
+      "summary": "Follow a service call through Rocket.Chat’s local and network brokers to see where Moleculer comes in and what changes across processes.",
       "slides": [
         "Services @Rocket.Chat",
         "What is a service? In base terms, a Class containing code Services can be internal or external Services can be dened inside Rocket.Chat or as Packages (see: Microservices) Services can communicate through something called “Brokers”",
@@ -86,6 +90,7 @@
       "slug": "how-to-be-human-in-the-ai-era",
       "lang": "en",
       "preview": "/talks/how-to-be-human-in-the-ai-era.jpg",
+      "summary": "AI can help you write ten pull requests in an afternoon. Who has time to review them? A maintainer’s take on making each contribution worth reading.",
       "slides": [
         "How to Be Human in the AI Era Kevin Alemán · Backend Dev · Open Source Maintainer",
         "ABOUT ME Kevin Alemán Backend Developer Open Source maintainer at Rocket.Chat GSoC Mentor Guiding the next generation of contributors San Salvador, El Salvador 󰐿 dev.to/kaleman15 · github.com/kaleman15 · kevinaleman.com · @kaleman15",
@@ -105,6 +110,8 @@
       "slug": "api-security-fundamentals-es",
       "lang": "es",
       "preview": "/talks/api-security-fundamentals-copy.jpg",
+      "summary": "¿Qué protege HTTPS y qué pasa después de que la petición llega al servidor? Veamos cómo guardar contraseñas y comprobar la firma y la vigencia de un JWT.",
+      "translationOf": "api-security-fundamentals",
       "slides": [
         "API Security fundamentals Un vistazo de convenciones básicas de seguridad que las APIs deben seguir",
         "Agenda 1. ¿Importa la seguridad? 2. Seguridad vs Rendimiento 3. Medidas fundamentales 4. Que sigue",
@@ -132,6 +139,7 @@
       "slug": "fuzzy-search-adc",
       "lang": "es",
       "preview": "/talks/fuzzy-search-adc.jpg",
+      "summary": "¿Cómo encuentra PostgreSQL «San Salvador» si alguien escribe «Sn Salvador»? Con pg_trgm podemos ordenar los resultados según la proporción de trigramas que comparten con la búsqueda.",
       "slides": [
         "What did you say? Making sense of user input with PostgreSQL",
         "Kevin Aleman Tecnologías @kaleman15 @kevin-alemán @KevLehman @kaleman15",
@@ -171,6 +179,7 @@
       "slug": "api-security-fundamentals",
       "lang": "en",
       "preview": "/talks/api-security-fundamentals.jpg",
+      "summary": "What does HTTPS protect, and what happens once a request reaches the server? We look at password hashing, JWT signatures and token expiration.",
       "slides": [
         "API Security fundamentals A basic walkthrough common security measures APIs should apply",
         "Agenda 1. Why security matters? 2. Security over performance 3. Basic security measurements 4. Next steps",
@@ -198,6 +207,7 @@
       "slug": "from-javascript-to-go",
       "lang": "es",
       "preview": "/talks/from-javascript-to-go.jpg",
+      "summary": "¿Cómo cambia el manejo de errores cuando pasás de JavaScript a Go? Comparemos ejemplos de ambos lenguajes, desde los tipos de datos hasta la gestión de dependencias.",
       "slides": [
         "Similitudes y diferencias entre ambos lenguajes De JavaScript a Go Kevin Alemán Applaudo Studios @kaleman15",
         "Las (gloriosas) tonterías de hoy Qué es Go? 01 Quiénes usan Go? 02 JS vs Go: Tipos 03 JS vs Go: Manejo de memoria 04 JS vs Go: Manejo de errores 05 JS vs Go: Sistema de modulos 06",
@@ -245,6 +255,7 @@
       "slug": "testing-your-apis-with-postman",
       "lang": "en",
       "preview": "/talks/testing-your-apis-with-postman.jpg",
+      "summary": "Run the same API request against two environments in Postman, then group requests into a collection and share the documentation.",
       "slides": [
         "TEST YOUR WEB API WITH POSTMAN",
         "Postman organizes requests into collections, shares environments and runs tests on responses.",
@@ -269,6 +280,7 @@
       "slug": "dialogflow-go",
       "lang": "en",
       "preview": "/talks/dialogflow-go.jpg",
+      "summary": "Follow a Messenger bot from a Dialogflow intent to a Go webhook. The example collects a name and location and checks for duplicate names.",
       "slides": [
         "How to: Create a Messenger Bot with DialogFlow & Golang Kevin Aleman Applaudo Studios @kaleman",
         "Today’s (glorious) blather. What’s DialogFlow? 01 Golang syntax primer 02 DialogFlow: Start Building! 03 Integrate with Messenger 04 Build our Golang API 05 Bot, assemble 06",
@@ -283,7 +295,7 @@
         "Go types include integers, strings, booleans, arrays, structs, slices, bytes, runes and functions.",
         "Golang: types & methods You can define methods on any type: type MyFloat float64 func (m MyFloat) Abs() float64 { f := float64(m) if f < 0 { return -f } return f } f := MyFloat(-42) f.Abs() // == 42.0 02. A SIMPLE TYPE SYSTEM Each language feature should be easy to understand.",
         "Golang: GIN + Gin framework is simple & fast + Think of it as a relative of Node.JS’ Express framework 03. GIN FRAMEWORK",
-        "Ngrok exposes a local server through an HTTPS tunnel.",
+        "Dialogflow sends POST /webhook through an ngrok HTTPS tunnel to a Go server on localhost:8080.",
         "Golang | Gin: define routes You can define methods on any type: func main() { router := gin.Default() router.POST(\"/post\", func(c *gin.Context) { ids := c.QueryMap(\"ids\") names := c.PostFormMap(\"names\") fmt.Printf(\"ids: %v; names: %v\", ids, names) }) router.Run(\":8080\") } 05. GIN FRAMEWORK: EXAMPLE Express similar Syntax",
         "Hands On! Build an API! (Well, not really...)",
         "SECTION THREE Build a Real Intent!",

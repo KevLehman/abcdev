@@ -55,6 +55,22 @@
   to = "/cross-posting-to-dev-with-an-agent-skill/?lang=es"
   status = 301
 
+# Keep the original Spanish deck links working after moving their pages.
+[[redirects]]
+  from = "/talks/api-security-fundamentals-es/"
+  to = "/es/talks/api-security-fundamentals-es/"
+  status = 301
+
+[[redirects]]
+  from = "/talks/from-javascript-to-go/"
+  to = "/es/talks/from-javascript-to-go/"
+  status = 301
+
+[[redirects]]
+  from = "/talks/fuzzy-search-adc/"
+  to = "/es/talks/fuzzy-search-adc/"
+  status = 301
+
 # Serve static article exports as Markdown, without an HTML wrapper.
 [[headers]]
   for = "/markdown/*.md"
