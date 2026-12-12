@@ -1,5 +1,77 @@
 export const skills = [
   {
+    name: 'adapt-layout',
+    description: 'Adapt a screen to different widths and input methods while keeping key actions and details within reach.',
+    descriptionEs: 'Adapta una pantalla a distintos anchos y métodos de entrada sin perder acceso a las acciones y los detalles clave.',
+    queries: ['Make this table usable on a phone', 'Adapt this form for touch and keyboard input'],
+  },
+  {
+    name: 'clarify-ui-copy',
+    description: 'Rewrite labels, hints, errors, and confirmations so users know what happened and what to do next.',
+    descriptionEs: 'Reescribe etiquetas, ayudas, errores y confirmaciones para que el usuario sepa qué pasó y qué hacer después.',
+    queries: ['Make this error message explain how to recover', 'Clarify what this confirmation button does'],
+  },
+  {
+    name: 'design-first-use',
+    description: 'Guide new users from an empty screen to their first useful result. Show different messages for failed loads and searches with no matches.',
+    descriptionEs: 'Guía al usuario desde una pantalla vacía hasta su primer resultado útil. Distingue los errores de carga de las búsquedas sin resultados.',
+    queries: ['Design the first visit to an empty dashboard', 'Help new users create their first project'],
+  },
+  {
+    name: 'harden-screen',
+    description: 'Check how a screen handles slow responses, partial success, repeated clicks, and unexpected data.',
+    descriptionEs: 'Revisa cómo responde una pantalla ante demoras, operaciones que se completan a medias, clics repetidos y datos inesperados.',
+    queries: ['Show which uploads failed in a batch', 'Check what happens if I click Save twice'],
+  },
+  {
+    name: 'polish-screen',
+    description: 'Refine typography, reading order, and visual emphasis so users can spot the information they need.',
+    descriptionEs: 'Ajusta la tipografía, el orden de lectura y la jerarquía visual para que el usuario encuentre la información que necesita.',
+    queries: ['Make these totals easier to compare', 'Improve the visual hierarchy of this dashboard'],
+  },
+  {
+    name: 'simplify-flow',
+    description: 'Remove redundant steps and repeated decisions while keeping safeguards and ways to recover from mistakes.',
+    descriptionEs: 'Elimina pasos y decisiones repetidas sin perder las medidas de protección ni las opciones para corregir errores.',
+    queries: ['Simplify this checkout flow', 'Find steps where users have to make the same choice twice'],
+  },
+  {
+    name: 'production-diagnosis',
+    description: 'Investigate a production issue using deployment history, request logs, and read-only data checks.',
+    descriptionEs: 'Investiga problemas en producción con el historial de despliegues, los registros de solicitudes y consultas de solo lectura.',
+    queries: ['Investigate why production requests are timing out', 'Check whether these errors started after a deployment'],
+  },
+  {
+    name: 'project-memory',
+    description: 'Record project decisions and their rationale, look up past choices, and resolve conflicting notes across sessions.',
+    descriptionEs: 'Documenta las decisiones del proyecto y sus motivos, consulta decisiones anteriores y resuelve contradicciones entre notas de distintas sesiones.',
+    queries: ['Remember this project convention for future sessions', 'Why did we choose this database?'],
+  },
+  {
+    name: 'review-data-screens',
+    description: 'Follow a filter to an individual record and back. Check for lost selections, misleading totals, and missing values shown as zero.',
+    descriptionEs: 'Sigue un filtro hasta un registro y vuelve al listado. Revisa si se pierden selecciones, si los totales confunden o si los datos faltantes aparecen como ceros.',
+    queries: ['Check whether this report keeps my filters when I go back', 'Does this dashboard distinguish missing data from zero?'],
+  },
+  {
+    name: 'safari-visual-qa',
+    description: 'Test a flow in Safari Technology Preview at desktop and mobile widths. Capture screenshots and steps to reproduce layout issues.',
+    descriptionEs: 'Prueba un flujo en Safari Technology Preview con anchos de pantalla de escritorio y móvil. Documenta los problemas de diseño con capturas y pasos para reproducirlos.',
+    queries: ['Check this flow in Safari Technology Preview', 'Reproduce the layout issue at mobile width in Safari'],
+  },
+  {
+    name: 'safe-deploy',
+    description: 'Run the relevant checks, deploy an authorized change, and verify which revision reached the target environment.',
+    descriptionEs: 'Ejecuta las verificaciones necesarias, despliega un cambio autorizado y confirma qué versión llegó al entorno de destino.',
+    queries: ['Deploy this approved change and verify it', 'Check whether this commit reached production'],
+  },
+  {
+    name: 'audit-agent-guidance',
+    description: 'Check AGENTS.md, CLAUDE.md, and other agent instructions for outdated advice, duplicate rules, and checks that belong in CI.',
+    descriptionEs: 'Revisa AGENTS.md, CLAUDE.md y otras instrucciones para agentes en busca de recomendaciones obsoletas, reglas repetidas y verificaciones que conviene automatizar en CI.',
+    queries: ['Find outdated or duplicate instructions in AGENTS.md', 'Which rules in CLAUDE.md should we enforce in CI?'],
+  },
+  {
     name: 'filling-jira-tickets',
     description: 'Create and fill CORE Jira tickets, including priority, fix versions, and bug root causes.',
     descriptionEs: 'Crea y completa tickets de Jira para CORE, incluida la prioridad, las versiones de corrección y la causa raíz de errores.',

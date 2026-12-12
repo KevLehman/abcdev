@@ -7,6 +7,9 @@ describe('ARD skills manifest', () => {
     const manifest = await response.json();
     expect(response.headers.get('content-type')).toContain('application/json');
     expect(manifest.entries.map((entry) => entry.displayName)).toEqual([
+      'adapt-layout', 'clarify-ui-copy', 'design-first-use', 'harden-screen', 'polish-screen', 'simplify-flow',
+      'production-diagnosis', 'project-memory', 'review-data-screens', 'safari-visual-qa', 'safe-deploy',
+      'audit-agent-guidance',
       'filling-jira-tickets', 'publish-devto', 'managing-github-prs', 'reviewing-code', 'root-cause-analysis', 'security-audit', 'teach-me', 'translate-article',
     ]);
     for (const entry of manifest.entries) {
