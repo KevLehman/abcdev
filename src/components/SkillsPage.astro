@@ -18,6 +18,12 @@ const collectionPage = {
     <h1>{collectionPage.name}</h1>
     <p class="intro">{es ? 'Instrucciones reutilizables para agentes que leen archivos SKILL.md. Cada skill incluye su propósito y cómo usarlo.' : 'Reusable instructions for agents that read SKILL.md files. Each skill includes its purpose and how to use it.'}</p>
     <p class="repo"><a href={repo} data-goatcounter-click="github/skills/repository">{es ? 'Ver el repositorio e instrucciones de instalación' : 'View the repository and installation instructions'} ↗</a></p>
+    <details>
+      <summary>{es ? 'Instalar en OpenAI Codex' : 'Install in OpenAI Codex'}</summary>
+      <p>{es ? 'Agrega el catálogo una sola vez. En el segundo comando, cambia review-data-screens por la skill que quieras instalar.' : 'Add the marketplace once. In the second command, replace review-data-screens with the skill you want to install.'}</p>
+      <pre><code>{`codex plugin marketplace add KevLehman/agent-skills
+codex plugin add review-data-screens@kevinaleman`}</code></pre>
+    </details>
     <ul class="list">
       {skills.map((skill) => (
         <li>
@@ -41,6 +47,11 @@ const collectionPage = {
   h1 { font-family: var(--font-display); font-size: 2.5rem; font-weight: 500; margin-top: 12px; }
   .intro { color: var(--slate); margin-top: 12px; max-width: 62ch; }
   .repo { margin-top: 20px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--signal); }
+  details p { margin-top: 12px; max-width: 62ch; }
+  pre { margin-top: 12px; padding: 12px; border: 1px solid var(--hairline); overflow-x: auto; }
+  code { font: .9rem/1.6 var(--font-mono); }
   .list { list-style: none; padding: 0; margin: 40px 0 0; border-top: 1px solid var(--hairline); }
   .list li { border-bottom: 1px solid var(--hairline); }
   .skill { display: block; padding: 24px 0; color: var(--graphite); text-decoration: none; }

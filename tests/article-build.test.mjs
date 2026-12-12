@@ -26,6 +26,8 @@ it.each([
 
 it.each([['', 'en'], ['es/', 'es']])('uses the right RSS feed and tracks marketplace clicks in %s', (prefix, lang) => {
   const html = readFileSync(`dist/${prefix}skills/index.html`, 'utf8');
+  expect(html).toContain('codex plugin marketplace add KevLehman/agent-skills');
+  expect(html).toContain('codex plugin add review-data-screens@kevinaleman');
   const feeds = html.match(/<a [^>]*href="[^"]*feed\.xml"[^>]*>/g);
   expect(feeds).toHaveLength(2);
   for (const link of feeds) {
