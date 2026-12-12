@@ -1,5 +1,23 @@
 export const skills = [
   {
+    name: 'agent-doctor',
+    description: 'Check Codex skills, plugins, MCP connections, hook trust and required tools without changing the setup.',
+    descriptionEs: 'Revisa las skills, los plugins, las conexiones MCP, los permisos de los hooks y las herramientas necesarias sin cambiar la configuración de Codex.',
+    queries: ['Why is Codex missing this skill?', 'Check my Codex setup for duplicate skills and outdated plugins'],
+  },
+  {
+    name: 'session-handoff',
+    description: 'Prepare a short continuation note with the current goal, decisions, changes, verification and next step.',
+    descriptionEs: 'Resume el objetivo, las decisiones, los cambios, las verificaciones y el siguiente paso para retomar el trabajo en otra sesión.',
+    queries: ['Summarize where we left off for the next session', 'Prepare a handoff for another agent'],
+  },
+  {
+    name: 'skill-evaluator',
+    description: 'Compare skill activation, task outcomes, tool calls and token use against a controlled baseline.',
+    descriptionEs: 'Comprueba cuándo se activa una skill y compara los resultados, las llamadas a herramientas y el consumo de tokens con y sin la skill.',
+    queries: ['Does this skill activate on the right requests?', 'Compare task quality and token use with and without this skill'],
+  },
+  {
     name: 'adapt-layout',
     description: 'Adapt a screen to different widths and input methods while keeping key actions and details within reach.',
     descriptionEs: 'Adapta una pantalla a distintos anchos y métodos de entrada sin perder acceso a las acciones y los detalles clave.',
