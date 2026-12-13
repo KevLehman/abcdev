@@ -4,22 +4,24 @@ title: "I wanted TypeScript and Oxlint in Codex"
 date: 2026-12-12
 slug: "typescript-7-in-claude-code"
 tags: ["typescript", "oxlint", "codex", "claude code", "open source"]
-excerpt: "I asked Codex if we could run TypeScript 7 and Oxlint in the same process. We ended up starting three."
+excerpt: "Oxlint had already told me I left a debugger in the file. So why was the list of problems empty?"
 featuredImage: "../../assets/images/ts7-lsp.webp"
 draft: false
 unlisted: true
 featured: false
 ---
 
-I asked Codex if we could run TypeScript 7 and [Oxlint](https://oxc.rs/docs/guide/usage/linter/editors) in the same process.
+I left a `debugger` in a TypeScript file for the sole purpose of getting [Oxlint](https://oxc.rs/docs/guide/usage/linter/editors) to complain about it.
 
-We ended up starting three.
+And it did! As soon as we opened the file it told us we weren't allowed to use `debugger`. It even offered to remove it for us.
 
-Now, why did I want to do that in the first place? I had written [a plugin for Claude Code](https://github.com/KevLehman/ts7-lsp) to use TypeScript 7 as a language server and I wanted to use Oxlint, too. Turns out [other people had already tried](https://github.com/anthropics/claude-code/issues/32912) installing two plugins that handled the same file extension in Claude Code and only one of the language servers would start.
+Now, all I had to do was ask Oxlint for the list of problems in that very same file and pass it along to Codex.
 
-And I'm using [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) in Codex to help me write a plugin for Claude Code. How useful is that plugin going to be to *me* if I can't use it in Codex?
+I got back an empty array.
 
-## What did I want Codex to see?
+## Why was I asking Oxlint for a list?
+
+I had written [a plugin for Claude Code](https://github.com/KevLehman/ts7-lsp) to use TypeScript 7 as a language server. I wanted to get back whatever TypeScript had to say about the file I was editing *and* whatever Oxlint had to say about it. So I asked [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) to help me implement it in Codex.
 
 I have a function in `money.ts` that takes an amount in cents and gives me back a string with two decimal places.
 
@@ -51,17 +53,15 @@ Now, if I leave a `debugger;` right underneath that line, does my code still com
 
 Well, yes! I'd still like Codex to let me know I left a `debugger` in there.
 
-## Ok, so why three processes?
+## Why don't you just install both plugins?
+
+Well, [other people had already tried that in Claude Code](https://github.com/anthropics/claude-code/issues/32912). When two plugins handled the same file extension, only one of the language servers would start. And I wanted to use both in Codex, too.
 
 Astra wrote [a little Node.js application](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js) that starts TypeScript and Oxlint. Both implement the Language Server Protocol (LSP), so we can send the same file to both, ask each one what's wrong with it and put the results together.
 
 Claude Code talks to that application using LSP. For Codex, Astra exposed a tool called [`inspect_typescript`](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/mcp.js) using the Model Context Protocol (MCP).
 
-The first time we asked Oxlint what was wrong with the file it gave us back an empty array.
-
-How did we know Oxlint had found something? Well, it had *already told us* about the `debugger` when we opened the file. And, if we asked it how to fix it, it would even give us the code to remove it.
-
-Turns out there's a difference between having the language server send you the errors as it finds them and asking it for the errors yourself. We were doing the latter and Oxlint was doing the former.
+So, what happened to the `debugger`? Turns out Oxlint was sending us the warning when we opened the file and our application was waiting for the answer to a question we asked *after* we opened it.
 
 Astra tried the same file with and without [`workspace.diagnostics.refreshSupport`](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js#L60-L68). With Oxlint 1.97.0, letting it know our application could handle a request to refresh the diagnostics was what got it to answer our question.
 
