@@ -4,34 +4,41 @@ title: "ts7-oxc-lsp, one plugin for TypeScript 7 and Oxlint"
 date: 2026-12-12
 slug: "typescript-7-in-claude-code"
 tags: ["typescript", "oxc", "oxlint", "codex", "claude code", "open source"]
-excerpt: "I asked Codex to help me write a plugin for Claude Code. Then I had Codex use the plugin on the code it had just written."
+excerpt: "Search for formatTotal in receipt.ts and you'll miss the only place I'm calling it. TypeScript knows exactly where it is. How do I get Codex to ask TypeScript?"
 featuredImage: "../../assets/images/ts7-lsp.webp"
 draft: false
 unlisted: true
 featured: false
 ---
 
-I asked Codex to help me write a plugin for Claude Code. Then I had Codex use the plugin on the code it had just written.
+Search for `formatTotal` in [this file](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/example/receipt.ts) and you'll miss the only place I'm calling it.
 
-If I pass a string to a function that takes a number, I'd like TypeScript to complain about it. If I leave a `debugger` in there, I'd like [Oxlint](https://oxc.rs/docs/guide/usage/linter/editors) to complain about it, too. As you can imagine, I'm perfectly capable of doing both in the same file.
+```ts
+import { formatTotal as render } from './money';
 
-You'd think I could just [configure two language servers in Claude Code](https://code.claude.com/docs/en/plugins/code-intelligence) and tell both of them to handle `.ts` files. I found [this issue](https://github.com/anthropics/claude-code/issues/32912) where somebody tried the same thing with Python and only one of the two servers started. Oddly enough, the same person got TypeScript and Biome to work together.
+export const label = render('4250');
+debugger;
+```
 
-Now, why do I need two plugins in the first place? If I ask Claude Code what's wrong with the file, I want it to ask both TypeScript 7 and Oxlint.
+Granted, you can always scroll down two lines. Now, am I supposed to pass `render` a string or a number?
 
-So [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and I wrote a plugin that does exactly that. We called it `ts7-oxc-lsp`. The `oxc` part of the name comes from [Oxc](https://oxc.rs/), the project behind Oxlint.
+I don't even have to open `money.ts` to answer that. Hover over `render` in the editor and TypeScript will tell you the argument is called `cents` and it takes a number. Between TypeScript and [Oxlint](https://oxc.rs/docs/guide/usage/linter/editors) I have two things to fix in a four-line file, and one of the lines is empty.
+
+How do I get Codex and Claude Code to ask the same two tools I'm using in my editor?
+
+[GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and I wrote [`ts7-oxc-lsp`](https://github.com/KevLehman/ts7-oxc-lsp), a plugin that runs TypeScript 7 and Oxlint. One of the things we used it for in Codex was to go through the code Astra had just written for the plugin.
 
 {% embed https://github.com/KevLehman/ts7-oxc-lsp %}
 
 ## Ok, how does that work?
 
-To get Claude Code to talk to TypeScript 7, all I had to do was [write a shell script](https://github.com/KevLehman/ts7-lsp/blob/main/plugins/ts7-lsp/bin/ts7-lsp) that found the copy of TypeScript I had installed in the project and ran `tsc --lsp --stdio`. From then on Claude Code writes to TypeScript's standard input and reads from its standard output using the Language Server Protocol (LSP).
+I already had [a shell script](https://github.com/KevLehman/ts7-lsp/blob/main/plugins/ts7-lsp/bin/ts7-lsp) that finds the copy of TypeScript 7 installed in the project and runs `tsc --lsp --stdio`. From then on [Claude Code](https://code.claude.com/docs/en/plugins/code-intelligence) writes to TypeScript's standard input and reads from its standard output using the Language Server Protocol (LSP).
 
 Now, I can start `oxlint --lsp` from that very same script. How do I get Claude Code to write to *that* process, too?
 
 Astra wrote [a little Node.js application](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js#L116-L140) that starts `tsc --lsp --stdio` and `oxlint --lsp` and keeps a separate connection to each one. As far as Claude Code is concerned, [`node server.js` is the language server](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/.lsp.json).
 
-If I want to know where I'm calling a function we ask TypeScript. If I want the suggested fix for a warning from Oxlint we ask Oxlint. Now, if I want to know what's wrong with the file I'm editing, we ask *both*.
+TypeScript knows where I'm calling `formatTotal`. Oxlint knows how to remove the `debugger`. For the list of problems in `receipt.ts` we ask both.
 
 This is [the part of the plugin](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js#L127-L130) that puts the two answers together.
 
@@ -90,7 +97,7 @@ If you're using Claude Code, skip the Codex setup, disable any other TypeScript 
 
 ## What can I ask it?
 
-These are the screenshots we took in Codex when we were testing [the TypeScript-only plugin](https://github.com/KevLehman/ts7-lsp). We imported `formatTotal` as `render` in `receipt.ts`.
+Remember the search for `formatTotal`? We actually ran it in Codex when we were testing [the TypeScript-only plugin](https://github.com/KevLehman/ts7-lsp).
 
 ![The original TypeScript client in Codex. A text search finds the definition and import of formatTotal. TypeScript finds the call to render on line 3, too.](/images/ts7-codex-alias.webp)
 
@@ -120,6 +127,4 @@ What `demo.js` doesn't print is [the edit Oxlint sent back](https://github.com/K
 
 We also used the plugin on [the code Astra had just written](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/server.js#L11). Ask Codex to do the same thing on `server.js`, line 11, column 16. It'll take you to [the function that looks for both executables](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js#L8-L30) and tell you that `ox` can be `null`.
 
-Why would I want to make Oxlint optional in a plugin I wrote for the sole purpose of running Oxlint and TypeScript together?
-
-Well, if I open a TypeScript project that doesn't use Oxlint, I'd still like to be able to find all the references to a function.
+I made Oxlint optional. It would be a little ridiculous to have to install a linter just to find out where I'm calling a function.
