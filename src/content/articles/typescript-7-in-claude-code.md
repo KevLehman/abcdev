@@ -50,6 +50,24 @@ async diagnostics(textDocument) {
 
 We had Codex start the very same application with `node server.js --mcp`. That gives Codex access to a tool called [`inspect_typescript`](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/mcp.js#L25-L60) using the Model Context Protocol. Pass it the name of a saved file and you get the errors and warnings from both servers. We leave them running for the duration of the session.
 
+> [!FLOW] Each session starts its own copy of the plugin
+>
+> <svg viewBox="0 0 460 304" width="100%" role="img" aria-label="Claude Code connects over LSP or Codex connects over MCP to ts7-oxc-lsp. The plugin talks to both TypeScript 7 and Oxlint over LSP." style="display:block;max-width:28rem;margin:auto;font-family:var(--font-display)" text-anchor="middle" font-size="25" fill="currentColor">
+>   <path d="M94 49V99H366V49M230 99V125M230 179V213M94 238V213H366V238" fill="none" stroke="var(--slate)" stroke-width="2"/>
+>   <path d="M1 1H187V49H1ZM273 1H459V49H273ZM1 238H187V303H1ZM273 238H459V303H273Z" stroke="var(--slate)" fill="var(--surface)"/>
+>   <rect x="117" y="125" width="226" height="54" fill="var(--signal)"/>
+>   <g font-weight="600">
+>     <text x="94" y="33">Claude Code</text><text x="366" y="33">Codex</text>
+>     <text x="230" y="160" fill="var(--selection-ink)" style="font-family:var(--font-mono)">ts7-oxc-lsp</text>
+>     <text x="94" y="265">TypeScript 7</text><text x="366" y="265">Oxlint</text>
+>   </g>
+>   <g font-size="23" fill="var(--slate)">
+>     <text x="230" y="32">or</text>
+>     <text x="128" y="81">LSP</text><text x="332" y="81">MCP</text>
+>     <text x="94" y="291">Go</text><text x="366" y="291">Rust</text>
+>   </g>
+> </svg>
+
 To try it on the plugin's own source code, run the following. I'm using Node.js 24 on a Mac.
 
 ```sh
