@@ -4,28 +4,28 @@ title: "ts7-oxc-lsp, one plugin for TypeScript 7 and Oxlint"
 date: 2026-12-12
 slug: "typescript-7-in-claude-code"
 tags: ["typescript", "oxc", "oxlint", "codex", "claude code", "open source"]
-excerpt: "I can understand having to disable one TypeScript plugin to use another one. But why would I have to disable TypeScript to use Oxlint?"
+excerpt: "I asked Codex to help me write a plugin for Claude Code. Then I had Codex use the plugin on the code it had just written."
 featuredImage: "../../assets/images/ts7-lsp.webp"
 draft: false
 unlisted: true
 featured: false
 ---
 
-One of the things I had to explain in [the installation instructions for my TypeScript plugin for Claude Code](https://github.com/KevLehman/ts7-lsp#install) was how to disable the TypeScript plugin for Claude Code.
+I asked Codex to help me write a plugin for Claude Code. Then I had Codex use the plugin on the code it had just written.
 
-Which makes sense. What do I want two TypeScript plugins for?
+If I pass a string to a function that takes a number, I'd like TypeScript to complain about it. If I leave a `debugger` in there, I'd like [Oxlint](https://oxc.rs/docs/guide/usage/linter/editors) to complain about it, too. As you can imagine, I'm perfectly capable of doing both in the same file.
 
-Now, if I want to use TypeScript 7 *and* [Oxlint](https://oxc.rs/docs/guide/usage/linter/editors), which one do I disable?
+You'd think I could just [configure two language servers in Claude Code](https://code.claude.com/docs/en/plugins/code-intelligence) and tell both of them to handle `.ts` files. I found [this issue](https://github.com/anthropics/claude-code/issues/32912) where somebody tried the same thing with Python and only one of the two servers started. Oddly enough, the same person got TypeScript and Biome to work together.
 
-Other people had [already tried installing two plugins for the same file extension](https://github.com/anthropics/claude-code/issues/32912) and only one of the language servers would start. So I asked [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) in Codex to help me write a plugin that started both. And, since I was using Codex to write the thing, I wanted to be able to use it in Codex, too.
+Now, why do I need two plugins in the first place? If I ask Claude Code what's wrong with the file, I want it to ask both TypeScript 7 and Oxlint.
 
-We called it `ts7-oxc-lsp`. The `oxc` part of the name comes from [Oxc](https://oxc.rs/), the project behind Oxlint.
+So [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and I wrote a plugin that does exactly that. We called it `ts7-oxc-lsp`. The `oxc` part of the name comes from [Oxc](https://oxc.rs/), the project behind Oxlint.
 
 {% embed https://github.com/KevLehman/ts7-oxc-lsp %}
 
 ## Ok, how does that work?
 
-My first plugin is pretty much [a shell script](https://github.com/KevLehman/ts7-lsp/blob/main/plugins/ts7-lsp/bin/ts7-lsp). It finds the copy of TypeScript 7 I have installed in the project and runs `tsc --lsp --stdio`. From then on [Claude Code](https://code.claude.com/docs/en/plugins/code-intelligence) writes to TypeScript's standard input and reads from its standard output using the Language Server Protocol (LSP).
+To get Claude Code to talk to TypeScript 7, all I had to do was [write a shell script](https://github.com/KevLehman/ts7-lsp/blob/main/plugins/ts7-lsp/bin/ts7-lsp) that found the copy of TypeScript I had installed in the project and ran `tsc --lsp --stdio`. From then on Claude Code writes to TypeScript's standard input and reads from its standard output using the Language Server Protocol (LSP).
 
 Now, I can start `oxlint --lsp` from that very same script. How do I get Claude Code to write to *that* process, too?
 
@@ -90,7 +90,7 @@ If you're using Claude Code, skip the Codex setup, disable any other TypeScript 
 
 ## What can I ask it?
 
-These are the screenshots we took in Codex when we were testing the first plugin. We imported `formatTotal` as `render` in `receipt.ts`.
+These are the screenshots we took in Codex when we were testing [the TypeScript-only plugin](https://github.com/KevLehman/ts7-lsp). We imported `formatTotal` as `render` in `receipt.ts`.
 
 ![The original TypeScript client in Codex. A text search finds the definition and import of formatTotal. TypeScript finds the call to render on line 3, too.](/images/ts7-codex-alias.webp)
 
