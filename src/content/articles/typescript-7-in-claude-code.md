@@ -31,7 +31,7 @@ I built [ts7-lsp](https://github.com/KevLehman/ts7-lsp) to connect Claude Code t
 
 ## What Codex ran
 
-I used [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) to run ripgrep and then a small Node.js client I wrote for this example. The client uses the same launcher and asks TypeScript for references, a definition, hover information and diagnostics over the Language Server Protocol.
+I used [Codex CLI](https://learn.chatgpt.com/docs/codex/cli) to run ripgrep and then a [small Node.js client](https://github.com/KevLehman/ts7-lsp/tree/main/examples/alias). The client uses the same launcher and asks TypeScript for references, a definition, hover information and diagnostics over the Language Server Protocol. You can run it from a regular terminal, too.
 
 ![Codex CLI shows two text matches for formatTotal. The TypeScript reference list also includes receipt.ts on line 3, where render is called.](/images/ts7-codex-alias.webp)
 
@@ -41,9 +41,11 @@ I also passed a string to a function that expects a number. I removed the quotes
 
 ![Codex CLI shows render(4250), the same references, no diagnostics in receipt.ts and a successful tsc --noEmit check.](/images/ts7-codex-fixed.webp)
 
-## Try it in Claude Code
+## Try it
 
-The Codex example is still local. In [Claude Code](https://code.claude.com/docs/en/plugins/code-intelligence), the published plugin handles the connection. Run these commands in a TypeScript 7 project.
+From a checkout of [ts7-lsp](https://github.com/KevLehman/ts7-lsp), run `cd examples/alias`, then `npm install --ignore-scripts --no-package-lock`. Start Codex there and enter `!node trace.cjs`. The example uses fixed positions in those two files.
+
+In [Claude Code](https://code.claude.com/docs/en/plugins/code-intelligence), the plugin handles the connection. Run these commands in a TypeScript 7 project.
 
 ```text
 /plugin marketplace add KevLehman/ts7-lsp
@@ -51,6 +53,6 @@ The Codex example is still local. In [Claude Code](https://code.claude.com/docs/
 /reload-plugins
 ```
 
-I tried the launcher on this blog, too. It picked up TypeScript 5.9.3, which didn't recognize `--lsp` or `--stdio`. That's why I added `--check` to my local version. I'd rather see which compiler is too old than quietly switch to a different version on my machine.
+I tried the launcher on this blog, too. It picked up TypeScript 5.9.3, which didn't recognize `--lsp` or `--stdio`. That's why I added [`--check`](https://github.com/KevLehman/ts7-lsp#check-which-compiler-will-run). I'd rather see which compiler is too old than quietly switch to a different version on my machine.
 
 {% embed https://github.com/KevLehman/ts7-lsp %}
