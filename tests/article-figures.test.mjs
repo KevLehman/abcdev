@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import remarkFigures from '../src/lib/remark-figures.mjs';
 
@@ -66,5 +67,43 @@ describe('article figures', () => {
     expect(code).toContain('░░░░░░░░░░░░░░░░░░░░');
     expect(code).toContain('▁▁▁');
     expect((code.match(/class="article-figure__bar"/g) ?? []).length).toBe(3);
+  });
+});
+
+describe('D2 diagrams', () => {
+  it('renders D2 in a flow and on its own, leaving other code alone', async () => {
+    const processor = await createMarkdownProcessor({ remarkPlugins: [remarkFigures], syntaxHighlight: false });
+    const { code } = await processor.render([
+      '> [!FLOW] Connections', '>', '> ```d2 Client talks to "Server" & waits',
+      '> client -> server: request', '> ```', '',
+      '```d2', 'one -> two', '```', '',
+      '```text', 'plain code', '```',
+    ].join('\n'));
+    expect(code).toContain('article-figure--flow');
+    const images = [...code.matchAll(/src="data:image\/svg\+xml;base64,([^"]+)"/g)];
+    expect(images).toHaveLength(2);
+    const svg = Buffer.from(images[0][1], 'base64').toString();
+    expect(svg).toContain('<svg');
+    expect(svg).toContain('>request</text>');
+    expect(code).toContain('alt="Client talks to &#x22;Server&#x22; &#x26; waits"');
+    expect(code).toContain('alt="one -');
+    expect(code.match(/class="d2-diagram"/g)).toHaveLength(2);
+    expect(code).toContain('<code class="language-text">plain code');
+    expect(code).not.toContain('<svg');
+  });
+
+  it('identifies the fence when D2 rejects a diagram', async () => {
+    const processor = await createMarkdownProcessor({ remarkPlugins: [remarkFigures] });
+    await expect(processor.render('Intro\n\n```d2\nserver: {\n```')).rejects.toThrow(/D2.*line 3/);
+  });
+
+  it('keeps the plugin diagram labels and background together when the OS and site themes differ', async () => {
+    const article = readFileSync('src/content/articles/typescript-7-in-claude-code.md', 'utf8');
+    const flow = article.match(/> \[!FLOW\][\s\S]*?\n> ```\n/)[0];
+    const processor = await createMarkdownProcessor({ remarkPlugins: [remarkFigures] });
+    const { code } = await processor.render(flow);
+    const svg = Buffer.from(code.match(/base64,([^"]+)/)[1], 'base64').toString();
+    expect(svg.match(/<rect [^>]+>/)[0]).not.toContain('fill="transparent"');
+    expect(svg).toContain('prefers-color-scheme');
   });
 });

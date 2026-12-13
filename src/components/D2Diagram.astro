@@ -1,0 +1,10 @@
+---
+import { renderD2 } from '../lib/d2.mjs';
+
+interface Props {
+  source: string;
+  alt: string;
+}
+const { source, alt } = Astro.props;
+---
+<img class="d2-diagram" src={await renderD2(source)} alt={alt} />

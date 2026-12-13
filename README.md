@@ -97,6 +97,24 @@ date. Leave `series` out for standalone posts.
 Published parts with duplicate orders or conflicting titles for the same series
 ID fail the build with an error identifying the affected entries.
 
+### D2 diagrams
+
+Use a `d2` code fence in any article. The text after `d2` becomes the image's alt
+text. Wrap the fence in a `[!FLOW]` figure for a visible caption.
+
+````md
+> [!FLOW] Where the request goes
+>
+> ```d2 The client sends a request to the server over HTTPS.
+> client -> server: HTTPS
+> ```
+````
+
+In an Astro page, import `D2Diagram` from `src/components/D2Diagram.astro` and use
+`<D2Diagram source="client -> server: HTTPS" alt="The client connects over HTTPS." />`.
+Both forms use [D2](https://d2lang.com/tour/d2js/) to render an SVG image during
+the build. Keep the source self-contained. No CLI or client-side script is needed.
+
 ### Murder mystery model comparison
 
 The mystery uses prerecorded answers for every combination of up to four clues.

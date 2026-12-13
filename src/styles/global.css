@@ -26,6 +26,10 @@ a { color: var(--signal); }
 .sel-prose-layer > i { position: absolute; background: var(--signal); }
 
 /* Markdown figures share the logbook's rules, surface and accent. */
+img.d2-diagram, article .prose img.d2-diagram {
+  display: block; width: auto; max-width: 100%; height: auto; margin: 1.5rem auto;
+}
+.article-figure img.d2-diagram:only-of-type { margin-block: 0; }
 .prose .article-figure {
   margin: 1.5rem 0; padding: 16px 20px; border: 1px solid var(--hairline);
   border-top: 2px solid var(--slate); background: var(--surface); overflow-x: auto;

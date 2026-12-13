@@ -1,4 +1,5 @@
 import { toString } from 'mdast-util-to-string';
+import { renderD2 } from './d2.mjs';
 
 const marker = /^\[!(NOTE|TIP|WARNING|STEPS|TIMELINE|TABLE|CHART|QUOTE|TERMINAL|CHANGELOG|DECISION|CHAT|ENV|ENDPOINT|KEYS|FAQ|FLOW|TREE|BOARD|STAT|SPEC|CHECK|DIFF|COMPARE|RANK|METER|SPARK|WAFFLE)\](?:\s+([^\n]+))?$/;
 
@@ -50,8 +51,10 @@ function addBars(node, kind) {
 }
 
 export default function remarkFigures() {
-  return (tree) => {
-    function visit(node) {
+  return async (tree, file) => {
+    const diagrams = [];
+    function visit(node, index, siblings) {
+      if (node.type === 'code' && node.lang === 'd2') diagrams.push({ node, index, siblings });
       if (node.type === 'blockquote') {
         const label = node.children[0];
         const text = label?.type === 'paragraph' && label.children.length === 1 && label.children[0].type === 'text' && label.children[0];
@@ -67,5 +70,15 @@ export default function remarkFigures() {
       node.children?.forEach(visit);
     }
     visit(tree);
+    for (const { node, index, siblings } of diagrams) {
+      try {
+        siblings[index] = {
+          type: 'image', url: await renderD2(node.value), alt: node.meta || node.value,
+          data: { hProperties: { className: ['d2-diagram'], loading: 'eager' } },
+        };
+      } catch (error) {
+        file.fail(`D2 diagram on line ${node.position.start.line}: ${error.message}`, node);
+      }
+    }
   };
 }
