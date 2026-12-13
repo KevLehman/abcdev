@@ -7,7 +7,7 @@ tags: ["typescript", "oxc", "oxlint", "codex", "claude code", "open source"]
 excerpt: "Search for formatTotal in receipt.ts and you'll miss the only place I'm calling it. TypeScript knows exactly where it is. How do I get Codex to ask TypeScript?"
 featuredImage: "../../assets/images/ts7-lsp.webp"
 draft: false
-unlisted: true
+unlisted: false
 featured: false
 ---
 
