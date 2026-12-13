@@ -69,19 +69,24 @@ We had Codex start the very same application with `node server.js --mcp`. That g
 > plugin -> ox
 > ```
 
-To try it on the plugin's own source code, run the following. I'm using Node.js 24 on a Mac.
+If you already have TypeScript 7 and Oxlint installed in your project, you can [get the plugin from npm](https://www.npmjs.com/package/ts7-oxc-lsp). Run this once.
+
+```sh
+codex mcp add ts7-oxc -- npx -y ts7-oxc-lsp@0.1.0 --mcp
+```
+
+The next time you run `codex` from the root of your project, it'll use the copies of TypeScript and Oxlint you installed there. Keep that in mind when you open somebody else's project. You're going to be running their executables.
+
+If you want to follow along with the examples below, you'll need the plugin's source code. I'm using Node.js 24 on a Mac.
 
 ```sh
 git clone https://github.com/KevLehman/ts7-oxc-lsp.git
 cd ts7-oxc-lsp
 npm ci --ignore-scripts
-node server.js --check
-codex -c 'mcp_servers.ts7-oxc={command="node",args=["server.js","--mcp"]}'
+codex
 ```
 
-`--check` tells you which copy of each tool we're going to use. The last line connects Codex for that session.
-
-If you're using Claude Code, disable any other TypeScript plugins and run `claude --plugin-dir "$PWD"` instead of that last command. To use it in [another project](https://github.com/KevLehman/ts7-oxc-lsp#use-it-in-another-project), make sure you trust the project. We're running the executables installed in it.
+If you're using Claude Code, skip the Codex setup, disable any other TypeScript plugins and run `claude --plugin-dir "$PWD"` in place of `codex`. [Here's how to use it in another project](https://github.com/KevLehman/ts7-oxc-lsp#use-it-in-another-project).
 
 ## What can I ask it?
 
@@ -113,7 +118,7 @@ We left the quotes in [the new example](https://github.com/KevLehman/ts7-oxc-lsp
 
 What `demo.js` doesn't print is [the edit Oxlint sent back](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/mcp.js#L43-L52) to remove the `debugger`. We tried removing it and got back just the TypeScript error. We put it back, removed the quotes and got back just the warning from Oxlint.
 
-We also used the plugin on [the code Astra had just written](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/server.js#L10). Ask Codex to do the same thing on `server.js`, line 10, column 16. It'll take you to [the function that looks for both executables](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js#L8-L30) and tell you that `ox` can be `null`.
+We also used the plugin on [the code Astra had just written](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/server.js#L11). Ask Codex to do the same thing on `server.js`, line 11, column 16. It'll take you to [the function that looks for both executables](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js#L8-L30) and tell you that `ox` can be `null`.
 
 Why would I want to make Oxlint optional in a plugin I wrote for the sole purpose of running Oxlint and TypeScript together?
 
