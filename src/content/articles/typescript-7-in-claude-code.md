@@ -1,37 +1,33 @@
 ---
 idx: 35
-title: "I wanted TypeScript and Oxlint in Codex"
+title: "How I got Codex to talk to TypeScript"
 date: 2026-12-12
 slug: "typescript-7-in-claude-code"
 tags: ["typescript", "oxlint", "codex", "claude code", "open source"]
-excerpt: "Oxlint had already told me I left a debugger in the file. So why was the list of problems empty?"
+excerpt: "I asked Codex to show me how it was using a plugin I wrote for Claude Code. Take a look at the command in the screenshot."
 featuredImage: "../../assets/images/ts7-lsp.webp"
 draft: false
 unlisted: true
 featured: false
 ---
 
-I left a `debugger` in a TypeScript file for the sole purpose of getting [Oxlint](https://oxc.rs/docs/guide/usage/linter/editors) to complain about it.
+I asked Codex to help me improve [a plugin I wrote for Claude Code](https://github.com/KevLehman/ts7-lsp) and, since I wanted to write a little bit about it, I asked it to take a couple of screenshots of itself using the plugin.
 
-And it did! As soon as we opened the file it told us we weren't allowed to use `debugger`. It even offered to remove it for us.
+![Codex CLI shows a search for formatTotal followed by the output of node trace.cjs. TypeScript also finds the call on line 3 of receipt.ts.](/images/ts7-codex-alias.webp)
 
-Now, all I had to do was ask Oxlint for the list of problems in that very same file and pass it along to Codex.
+See where it says **You ran** `node trace.cjs`?
 
-I got back an empty array.
+In [that little script](https://github.com/KevLehman/ts7-lsp/blob/main/examples/alias/trace.cjs#L44-L54) we hardcoded the names of both files, the line and even the column where you'd find the function I wanted to ask TypeScript about.
 
-## Why was I asking Oxlint for a list?
+Which is great if the only function I'm ever going to be interested in is `formatTotal` and I don't move it.
 
-I had written [a plugin for Claude Code](https://github.com/KevLehman/ts7-lsp) to use TypeScript 7 as a language server. I wanted to get back whatever TypeScript had to say about the file I was editing *and* whatever Oxlint had to say about it. So I asked [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) to help me implement it in Codex.
+## What did we have to implement?
 
-I have a function in `money.ts` that takes an amount in cents and gives me back a string with two decimal places.
+The plugin I wrote for Claude Code is pretty much [a shell script](https://github.com/KevLehman/ts7-lsp/blob/main/plugins/ts7-lsp/bin/ts7-lsp). In my case it finds the copy of TypeScript 7 I have installed in the project and runs `tsc --lsp --stdio`.
 
-```ts
-export function formatTotal(cents: number) {
-  return (cents / 100).toFixed(2);
-}
-```
+Now, how much code did I have to write to get Claude Code to find all the references to a function? None. [Claude Code](https://code.claude.com/docs/en/plugins/code-intelligence) already knows how to ask and TypeScript already knows how to answer. They both speak the Language Server Protocol (LSP).
 
-And, for whatever reason, when I imported it in `receipt.ts` I decided to call it `render`.
+Go back to the screenshot. If I search for `formatTotal` I get the definition in `money.ts` and the import in `receipt.ts`. Where am I calling it?
 
 ```ts
 import { formatTotal as render } from "./money";
@@ -39,61 +35,68 @@ import { formatTotal as render } from "./money";
 export const label = render("4250");
 ```
 
-Here's what that looked like in Codex when we were testing the first plugin.
+On line 3. That's the one TypeScript found for us.
 
-![Codex CLI finds two text matches for formatTotal. TypeScript also finds the call to render on line 3 of receipt.ts.](/images/ts7-codex-alias.webp)
+And you can do it the other way around, too. Put the cursor on `render` and ask TypeScript where it's defined and it'll take you to `money.ts`. Hover over it and it'll tell you it takes a number and returns a string. And, as you can see, I'm passing it a string. I removed the quotes around `4250` and ran the script again.
 
-See `receipt.ts:3`? The only line where I'm actually calling `formatTotal` is the only one of the three that doesn't have the word `formatTotal` in it.
+![After removing the quotes around 4250, the original client still finds the call to render and TypeScript reports no errors.](/images/ts7-codex-fixed.webp)
 
-I'm also passing it a string and the function takes a number. So I removed the quotes around `4250` and ran it again.
+## How do I put the cursor on `render` in Codex?
 
-![The original TypeScript example in Codex CLI after removing the quotes. TypeScript reports no diagnostics and the type check passes.](/images/ts7-codex-fixed.webp)
+Well, how does my editor tell TypeScript where I have the cursor? It sends it the file, the line and the column. I can give Codex a tool that takes those three parameters and let it figure out where to put the cursor.
 
-Now, if I leave a `debugger;` right underneath that line, does my code still compile?
+By now I also wanted to use [Oxlint](https://oxc.rs/docs/guide/usage/linter/editors). The problem with installing two plugins for the same file extension in Claude Code was that [only one of the language servers would start](https://github.com/anthropics/claude-code/issues/32912).
 
-Well, yes! I'd still like Codex to let me know I left a `debugger` in there.
+So I asked [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) to help me write a plugin for both. We ended up with [a little Node.js application](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js#L116-L144) that starts both language servers and leaves them running. If I want to know what's wrong with a file we ask both and put the results together. If I want to know where I'm calling a function we just ask TypeScript.
 
-## Why don't you just install both plugins?
+For Claude Code we changed [the command the plugin runs](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/.lsp.json) to `node server.js`. For Codex, Astra added `--mcp` to that very same application and exposed a tool called [`inspect_typescript`](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/mcp.js#L25-L60) using the Model Context Protocol.
 
-Well, [other people had already tried that in Claude Code](https://github.com/anthropics/claude-code/issues/32912). When two plugins handled the same file extension, only one of the language servers would start. And I wanted to use both in Codex, too.
+If Codex only passes it the file name it gets back the errors and warnings for the saved file. Pass it the line and column, too, and [these are the three requests](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/mcp.js#L54-L58) we make to TypeScript.
 
-Astra wrote [a little Node.js application](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js) that starts TypeScript and Oxlint. Both implement the Language Server Protocol (LSP), so we can send the same file to both, ask each one what's wrong with it and put the results together.
+```js
+for (const method of ['hover', 'definition', 'references']) {
+  const params = { textDocument, position };
+  if (method === 'references') params.context = { includeDeclaration: true };
+  result[method] = await backend.query(method, params);
+}
+```
 
-Claude Code talks to that application using LSP. For Codex, Astra exposed a tool called [`inspect_typescript`](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/mcp.js) using the Model Context Protocol (MCP).
+{% embed https://github.com/KevLehman/ts7-oxc-lsp %}
 
-So, what happened to the `debugger`? Turns out Oxlint was sending us the warning when we opened the file and our application was waiting for the answer to a question we asked *after* we opened it.
-
-Astra tried the same file with and without [`workspace.diagnostics.refreshSupport`](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js#L60-L68). With Oxlint 1.97.0, letting it know our application could handle a request to refresh the diagnostics was what got it to answer our question.
-
-If you want to try it, we left both the quotes and the `debugger` in [the example](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/example/receipt.ts). I'm using Node.js 24.24.0.
+If you want to play with it, I'm using Node.js 24 on a Mac. Run the following from your terminal.
 
 ```sh
 git clone https://github.com/KevLehman/ts7-oxc-lsp.git
 cd ts7-oxc-lsp
 npm ci --ignore-scripts
-node demo.js
+codex -c 'mcp_servers.ts7-oxc={command="node",args=["server.js","--mcp"]}'
 ```
 
-> [!TERMINAL] TypeScript 7.0.2 and Oxlint 1.97.0
->
-> ```text
-> Definition: money.ts:1
-> References: receipt.ts:1, receipt.ts:3
-> Hover: (alias) function formatTotal(cents: number): string
-> TS2345 Argument of type 'string' is not assignable to parameter of type 'number'.
-> eslint(no-debugger) `debugger` statement is not allowed
-> ```
+That last line makes the tool available for that particular session. If you're using Claude Code, run `claude --plugin-dir "$PWD"` instead, with any other TypeScript plugins disabled. To use it in [another project](https://github.com/KevLehman/ts7-oxc-lsp#use-it-in-another-project), make sure you trust the project. We're running the copy of TypeScript installed in it.
 
-## Did Codex use it?
+## Where are we using the code we just wrote?
 
-You don't even need Codex to run `demo.js`. It's a little MCP client. So, to make sure we could actually use the thing in Codex, Astra started the Codex app server and called `inspect_typescript` from there.
+Astra wrote a function called `discover` to look for TypeScript and Oxlint. So we started the Codex app server and used the plugin to find out where we were calling `discover` in the plugin itself. You can try it, too.
 
-On what file? Well, on [the one it had just written](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js). We used it to check where we were calling `discover`, the function that figures out which copy of TypeScript and Oxlint to use.
+> Use `inspect_typescript` on `server.js`, line 10, column 16. Where's that function defined, what does it return and where else are we using it?
 
-You can try that one, too. Run `node demo.js engine.js 8 18` from the same directory. That's the file, line and column where you'll find `discover`. You'll get the definition in [`engine.js`](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js#L8), the import in [`server.js`](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/server.js#L3) and the [one place where we call it](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/server.js#L10).
+That's the `discover` in `const tools = discover(root)`. We got back the [definition in `engine.js`](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js#L8), the import and the call in `server.js`. And one of the things TypeScript told us about the return type was that `ox` could be `null`. We wrote the whole thing in JavaScript, BTW.
 
-{% embed https://github.com/KevLehman/ts7-oxc-lsp %}
+Now, take a look at [the last two lines of that function](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/engine.js#L29-L30).
 
-How much did it cost me to start the other two processes? On my machine, starting the original plugin and getting the first diagnostic report for `receipt.ts` took 91 ms. With the new plugin it took 150 ms. That's the median of five runs each, starting from scratch every time.
+```js
+const ox = existsSync(path) ? { path, label: version(path) } : null;
+return { ts, ox };
+```
 
-I'm fine with the extra 59 ms. What I didn't want to do was start TypeScript and Oxlint every time I asked Codex a question. So we leave both running for the duration of the session.
+If I ask you to rename `ox` to `oxlint`, how many files do you have to modify?
+
+We made a copy of the plugin and wrote out the last line like this.
+
+```js
+  return { ts, ox: ox };
+```
+
+Same file, same line. We asked Codex for the references to the first `ox` and got back, among other things, [the places where we're using `tools.ox` in `server.js`](https://github.com/KevLehman/ts7-oxc-lsp/blob/main/server.js#L15-L32). We moved four columns to the right and asked again. Both references were in `engine.js`.
+
+I can change the name of the variable to `oxlint` and return `{ ts, ox: oxlint }`. If all I asked Codex to do was give my local variable a better name, I don't expect to see `server.js` in the diff.
