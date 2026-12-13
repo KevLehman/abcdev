@@ -3,6 +3,7 @@ idx: 35
 title: "ts7-oxc-lsp, one plugin for TypeScript 7 and Oxlint"
 date: 2026-12-12
 slug: "typescript-7-in-claude-code"
+devtoUrl: "https://dev.to/kaleman15/ts7-oxc-lsp-one-plugin-for-typescript-7-and-oxlint-3pa8"
 tags: ["typescript", "oxc", "oxlint", "codex", "claude code", "open source"]
 excerpt: "Search for formatTotal in receipt.ts and you'll miss the only place I'm calling it. TypeScript knows exactly where it is. How do I get Codex to ask TypeScript?"
 featuredImage: "../../assets/images/ts7-lsp.webp"
