@@ -4,90 +4,113 @@ title: "De Santa Tecla a la Luna en seis historias de 2026"
 date: 2026-12-18
 lang: es
 translationOf: "the-world-online-in-2026"
-tags: ["internet", "tecnología", "ia", "El Salvador"]
-excerpt: "En Santa Tecla, un maestro podía ver en qué ejercicio se trababan sus alumnos. En pleno Mundial, bastaba ver el tráfico de internet para saber cuándo había terminado el primer tiempo."
+tags: ["tecnología", "ia", "educación", "seguridad", "El Salvador"]
+excerpt: "En Santa Tecla ya hay alumnos que resuelven ejercicios con un tutor de IA. ¿Qué pasa cuando llega el examen y les toca trabajar solos? Este año también les tocó hacer la prueba a los programadores."
 featuredImage: "../../../assets/images/2026-in-review.webp"
 draft: false
 unlisted: true
 featured: false
 ---
 
-¿Cuánto es un medio más un tercio?
+Un alumno de sexto grado escribe en su cuaderno que 1/2 + 1/3 = 2/5. Un rato después tacha el 2/5 y escribe 5/6.
 
-Si un alumno contesta 2/5, probablemente sumó los numeradores por un lado y los denominadores por el otro. Si veinte alumnos contestan 2/5, al maestro le conviene dejar lo que está haciendo y volver a explicar cómo se suman las fracciones.
+Es bastante fácil adivinar cómo llegó a la respuesta equivocada. Sumó los dos números de arriba y los dos de abajo.
 
-Ahora bien, ¿cuántas notificaciones debería recibir el maestro? Con una basta.
+¿Y a la correcta?
+
+Supongamos que usó un tutor de IA. El tutor pudo haberle dado el resultado. O pudo haberle hecho una pregunta que ni siquiera requiere saber sumar fracciones.
+
+*Si tenías media pizza y te dieron otro pedazo, ¿cómo terminaste con menos de media pizza?*
+
+En el cuaderno, las dos conversaciones dejan exactamente el mismo tachón.
 
 ## Una clase de sexto grado en Santa Tecla
 
-El ejemplo de las fracciones es inventado, pero en Santa Tecla, El Salvador, ya hay maestros que pueden ver en qué ejercicio se trabaron sus alumnos sin tener que esperar a que entreguen la tarea.
+El ejercicio es inventado. En Santa Tecla, El Salvador, los alumnos de sexto grado del Centro Escolar Organización de los Estados Iberoamericanos ya cuentan con un tutor de IA que les da pistas mientras resuelven ejercicios de lectura y matemática.
 
-Uno de ellos es Luis Gustavo Escalante Santillana, que da clases de sexto grado en el Centro Escolar Organización de los Estados Iberoamericanos. En octubre, [el Banco Mundial contó cómo trabajan en esa escuela](https://www.bancomundial.org/es/news/feature/2026/10/08/aprender-futuro-el-salvador-utiliza-inteligencia-artificial-transformar-educacion). Mientras los alumnos resuelven ejercicios de lectura y matemática, pueden pedirle pistas a un tutor de inteligencia artificial. Escalante sigue el avance de cada uno y, según cuenta, eso le permite detectar antes quién necesita ayuda y con qué.
+Su maestro, Luis Gustavo Escalante Santillana, puede ver en qué parte se traban mientras todavía están trabajando. En octubre [le contó al Banco Mundial](https://www.bancomundial.org/es/news/feature/2026/10/08/aprender-futuro-el-salvador-utiliza-inteligencia-artificial-transformar-educacion) que así se da cuenta antes de qué necesita reforzar con cada alumno.
 
-En julio, [1198 alumnos de 171 escuelas del programa de modernización educativa](https://blogs.worldbank.org/es/latinamerica/el-salvador-sistema-alineado-educacion-tecnologia-servicio-aprendizajes-pueden-acelerar-cambios) hicieron la prueba PISA for Schools. En lectura, el grupo obtuvo un promedio de 492 puntos. El promedio nacional que usó el Banco Mundial como referencia fue de 366.
+¿Cuánto cambia lo que aprende un alumno según el tipo de ayuda que recibe?
 
-Hay 126 puntos de diferencia. ¿Cuántos se le pueden atribuir al tutor de IA?
+En [un estudio publicado en 2025](https://www.pnas.org/doi/10.1073/pnas.2422633122), casi mil estudiantes de una secundaria de Turquía participaron en un experimento con dos versiones de un tutor basado en GPT-4. Al grupo que usó un chat parecido a ChatGPT le fue mejor en la práctica que a sus compañeros que trabajaron sin IA. En el examen, ya sin ayuda, **sacó un 17 % menos que esos mismos compañeros**. Con la versión que daba pistas preparadas por los docentes, esa desventaja prácticamente desapareció, aunque tampoco se observó una ventaja clara.
 
-Con esos datos no hay forma de saberlo. Se compararon dos grupos distintos. Los alumnos que hicieron la prueba en julio se ofrecieron como voluntarios y sus resultados no representan al país entero. Además, el programa también cambió los materiales de clase y la formación de los maestros.
+En Benin City, Nigeria, en 2024 se sortearon entre los alumnos interesados los cupos para [un programa de inglés de seis semanas](https://documents1.worldbank.org/curated/en/099548105192529324/pdf/IDU-c09f40d8-9ff8-42dc-b315-591157499be7.pdf). Quienes consiguieron cupo tuvieron doce sesiones de 90 minutos después de clases, con docentes y un tutor de IA. Les fue mejor incluso en el examen de inglés del trimestre, que abarcaba temas de todo el año. El experimento midió el efecto del programa completo. Esas 18 horas adicionales de clase también cuentan.
 
-## ¿Y si los reportes de errores empiezan a ser buenos?
+¿Y en El Salvador? En julio de 2026, [1198 voluntarios de 171 escuelas del programa de modernización educativa](https://blogs.worldbank.org/es/latinamerica/el-salvador-sistema-alineado-educacion-tecnologia-servicio-aprendizajes-pueden-acelerar-cambios) hicieron la prueba PISA for Schools. En lectura promediaron 492 puntos. El Banco Mundial usó como referencia el promedio nacional de 366.
 
-A principios de año, los desarrolladores de [curl](https://curl.se/) tenían que dedicar buena parte de su tiempo a demostrar que ciertas vulnerabilidades no existían. Generar un reporte convincente con ayuda de la IA podía tomar mucho menos tiempo que averiguar qué tenía de cierto.
+Sería buenísimo poder decir que esos alumnos mejoraron 126 puntos. Para empezar, ¿cuánto sacaban antes? Estamos comparando a un grupo de voluntarios con el promedio de todo el país. Y aun si supiéramos cuánto mejoraron, también cambiaron los materiales de clase y la formación de los maestros. Queda por averiguar cuánto aportó el tutor.
 
-En enero, [Daniel Stenberg anunció que curl dejaría de pagar recompensas](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/) por los hallazgos de seguridad. Para abril, los reportes basura prácticamente habían desaparecido.
+Valdría la pena hacer una prueba con alumnos del mismo grado. Todos reciben la misma clase y tienen el mismo tiempo para practicar. Por sorteo, la mitad usa el tutor. A la semana siguiente, todos resuelven problemas nuevos sin ayuda. ¿Qué errores se repiten en cada grupo? Con esa información el maestro ya puede preparar la clase del lunes.
 
-Lo curioso es que [Stenberg sospechaba que casi todos seguían usando IA](https://daniel.haxx.se/blog/2026/04/22/high-quality-chaos/). Los reportes llegaban con el doble de frecuencia que en 2025 y entre el 15 % y el 16 % correspondían a vulnerabilidades reales.
+## Las 45 vulnerabilidades de curl
 
-Con un reporte falso, el trabajo termina cuando logras descartarlo. Con uno bueno, todavía te falta corregir el error, revisar el parche y publicar una versión nueva.
+El 5 de noviembre, Daniel Stenberg recibió un correo automático de Anthropic. En el asunto le avisaban que habían encontrado **45 vulnerabilidades en curl**.
 
-En julio, [el equipo dejó de aceptar reportes de seguridad por un mes](https://daniel.haxx.se/blog/2026/08/03/what-the-bliss-taught-us/). ¿A qué dedicaron ese tiempo? A trabajar en curl. Por fin pudieron revisar los pull requests pendientes, mejorar la documentación y arreglar detalles del sitio web.
+Esta vez el equipo de curl había pedido la revisión. Para entender por qué importa ese detalle, hay que volver a enero.
 
-## ¿Dónde viste el Mundial?
+Ese mes, [Stenberg anunció el fin del programa de recompensas](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/). El equipo perdía demasiado tiempo investigando vulnerabilidades inexistentes. Para abril, [los reportes basura casi habían desaparecido](https://daniel.haxx.se/blog/2026/04/22/high-quality-chaos/), aunque Stenberg sospechaba que casi todos seguían usando IA.
 
-Según el [recuento que publicó Cloudflare en diciembre](https://blog.cloudflare.com/radar-2026-year-in-review/), de cada cinco solicitudes de páginas HTML que pasaron por su red este año, unas tres las hicieron bots. En noviembre, los rastreadores de los buscadores generaron el 19 % de las solicitudes de bots verificados. Los que recopilan datos para entrenar modelos de IA ya andaban por el 18 %.
+Los reportes llegaban con casi el doble de frecuencia que en 2025. Y si el error era real, después de comprobarlo todavía faltaba corregirlo, revisar el parche y publicar una versión nueva. En julio, [el equipo dejó de recibir reportes de seguridad por un mes](https://daniel.haxx.se/blog/2026/08/03/what-the-bliss-taught-us/) para poder atender el resto del proyecto.
 
-¿Y los humanos? En junio era bastante fácil reconocerlos en una gráfica. Bastaba esperar a que el árbitro pitara el final del primer tiempo.
+El correo de noviembre venía con instrucciones para reproducir los problemas y, en muchos casos, hasta con el parche. Stenberg repartió el trabajo de abrir los 45 issues en GitHub a lo largo de varios días para que al equipo no le cayeran todos de un solo.
 
-En el partido entre Argelia y Austria, por ejemplo, el tráfico subió en Austria en cuanto terminó el primer tiempo. En Argelia pasó al revés. Bajó durante el descanso y volvió a subir en cuanto empezó el segundo tiempo.
+El 18 de noviembre publicó el resultado de la revisión inicial.
 
-Una posible explicación tiene que ver con la pantalla en la que viste el partido. Si fue en la tele, a lo mejor aprovechaste el medio tiempo para agarrar el celular y comentar el partido con tus amigos. Si fue en el celular, a lo mejor por fin lo soltaste.
+> [!TABLE] ¿Qué encontró el equipo de curl?
+>
+> | Resultado | Reportes |
+> | --- | ---: |
+> | Vulnerabilidades confirmadas | 5 |
+> | Errores sin impacto de seguridad según el equipo | 36 |
+> | El código funcionaba correctamente | 3 |
+> | El cambio propuesto habría introducido la vulnerabilidad | 1 |
 
-[Los datos de Cloudflare respaldan esa hipótesis](https://blog.cloudflare.com/2026-world-cup-internet-traffic/). En Argelia, buena parte del tráfico adicional durante el partido correspondía a servicios de video y streaming. En Austria se usaron mucho menos.
+{% embed https://daniel.haxx.se/blog/2026/11/18/curl-on-oss-scanner/ %}
 
-## Dos caminos para cruzar el mundo
+¿Acertó la herramienta en 5 de 45 o en 41 de 45? Depende de si le encargaste buscar vulnerabilidades o encontrar errores. A quien le toca decidir si hay que sacar una actualización de emergencia le importa bastante la diferencia.
 
-Para mandar datos desde la costa oriental de la India hasta Estados Unidos, ¿por dónde te irías? ¿Por África o por Australia?
+## ¿Estaba adelantado? Sí. ¿Era gol? Depende.
 
-[En febrero, Google anunció que planeaba usar ambas rutas](https://blog.google/intl/en-in/company-news/announcing-america-india-connect-and-new-investments-to-advance-global-ai-access/). Con los nuevos tramos de fibra óptica submarina, los datos que salgan de Visakhapatnam podrán llegar a la costa este de Estados Unidos rodeando África. Para llegar a la costa oeste podrán pasar por Singapur y Australia.
+Un error en el código puede ser perfectamente real y aun así no ser una vulnerabilidad. En el fútbol hasta hay una regla muy parecida. [La regla 11](https://www.theifab.com/es/laws/latest/offside/) permite que un jugador esté en posición de fuera de juego sin cometer una infracción.
 
-Cuando se rompe un cable, se agradece tener una ruta alterna. Cuando un gobierno ordena cortar el acceso a internet, de poco sirve que todos los cables estén intactos.
+Para el Mundial de 2022, el sistema semiautomatizado de detección del fuera de juego enviaba la información al VAR. [En 2026, la FIFA cambió a quién le llegaba el aviso](https://inside.fifa.com/es/innovation/news/como-innovacion-mejorando-experiencia-copa-mundial-2026). En las jugadas claras, los árbitros en la cancha podían recibirlo directamente.
 
-El 8 de enero, entre las ocho y las ocho y media de la noche, hora local, [Cloudflare vio caer casi un 90 % el tráfico procedente de Irán](https://blog.cloudflare.com/iran-protests-internet-shutdown). Tras el corte ordenado por el gobierno iraní, [el tráfico se mantuvo cerca de cero hasta el 21 de enero](https://blog.cloudflare.com/q1-2026-internet-disruption-summary/). Ese día volvió una pequeña parte. Duró poco más de 24 horas.
+Ahora imagina un remate desde fuera del área. Hay un delantero adelantado junto al poste izquierdo. El balón entra por el derecho y el delantero ni lo toca. Cambia una sola cosa. Pon al delantero justo delante del portero, tapándole la vista al momento del remate.
 
-## Hay señal. ¿Y el celular?
+En las dos jugadas el sistema puede ubicar al delantero con la misma precisión. En la segunda hace falta determinar si le impidió al portero jugar el balón al obstruirle claramente la visión. La FIFA dejó esa decisión en manos del equipo arbitral.
 
-En Ruanda, la red 4G ya llegaba a cerca del 96 % de la población y las tarifas de datos estaban entre las más bajas de África oriental. Aun así, [según un informe que publicó la GSMA en septiembre](https://www.gsma.com/newsroom/press-release/digital-reforms-could-connect-over-1-million-more-people-to-mobile-internet-in-rwanda-gsma-finds/), a muchas familias todavía no les alcanzaba para comprar el teléfono.
+Algo parecido pasa con los datos de quienes vieron el Mundial desde casa. ¿Una caída en el tráfico de internet al medio tiempo significa que la gente dejó de prestarle atención al partido? [En el encuentro entre Argelia y Austria](https://blog.cloudflare.com/2026-world-cup-internet-traffic/), el tráfico subió en Austria y bajó en Argelia. Buena parte del tráfico adicional en Argelia venía de los servicios de streaming. Si estás viendo el partido en la tele, al medio tiempo tal vez agarras el celular. Si lo estás viendo en el celular, por fin lo sueltas.
 
-A escala mundial, [la Unión Internacional de Telecomunicaciones estimó en noviembre](https://www.itu.int/es/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx) que el 97 % de la población vivía en zonas con cobertura 3G o superior. El 76 % usaba internet.
+## Cómo llegaron 271 correcciones a Firefox
 
-Unos **2000 millones de personas** seguían sin conectarse.
+En abril, [Mozilla publicó Firefox 150 con correcciones para 271 vulnerabilidades](https://blog.mozilla.org/en/firefox/ai-security-zero-day-vulnerabilities/) que había identificado con una versión preliminar de Claude Mythos. ¿Cómo se revisa semejante cantidad de reportes sin pasar el resto del año contestando correos?
 
-## Dos veces se atravesó la Luna
+En mayo, los ingenieros de Mozilla explicaron qué cambiaron. En sus primeros intentos, el modelo leía código y señalaba posibles problemas. Había tantas falsas alarmas que no valía la pena extender la revisión a todo el navegador.
 
-En abril, cuatro astronautas enviaron fotos y video a la Tierra desde las inmediaciones de la Luna.
+{% embed https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/ %}
 
-A esa distancia, los equipos de radio de la misión Artemis II transmitían a menos de 10 Mbps. La radio siguió siendo el principal medio de comunicación, pero la NASA también probó un enlace láser entre la nave Orion y varios telescopios en la Tierra. El enlace llegó a los **260 Mbps** en más de una ocasión.
+Mozilla ya tenía infraestructura para ejecutar pruebas automáticas. La aprovechó para que el agente pudiera escribir y ejecutar una prueba que demostrara el fallo. Si cinco pruebas provocaban el mismo error, todavía había que darse cuenta de que se trataba de un solo problema, averiguar si ya estaba reportado y decidir qué tan grave era.
 
-Por ahí llegaron las fotos de la Tierra ocultándose detrás del horizonte lunar y volviendo a salir del otro lado. En los diez días de la misión, la nave y las estaciones terrestres intercambiaron 484 GB por láser.
+Más de cien personas contribuyeron con código. Otras se encargaron de clasificar los hallazgos, probar las correcciones y coordinar las versiones. De todo ese trabajo, al usuario tal vez solo le tocó reiniciar el navegador.
 
-{% embed https://www.nasa.gov/missions/artemis/artemis-2/nasa-laser-terminal-enhances-views-during-artemis-ii-mission/ %}
+## Tres astronautas y una libreta de OneNote
 
-El 6 de abril, [la NASA perdió contacto con la tripulación durante unos 40 minutos](https://www.nasa.gov/blogs/missions/2026/04/06/artemis-ii-flight-day-6-crew-wraps-historic-lunar-flyby/). Lo tenían previsto. Mientras la nave pasaba por la cara oculta de la Luna, ni la radio ni el láser podían atravesarla.
+En abril, [la nave Orion intercambió 484 GB con la Tierra por láser](https://www.nasa.gov/missions/artemis/artemis-2/nasa-laser-terminal-enhances-views-during-artemis-ii-mission/). En varias ocasiones el enlace alcanzó los 260 Mbps. Durante el vuelo de Artemis II por la cara oculta de la Luna, [la tripulación pasó unos 40 minutos sin comunicación](https://www.nasa.gov/blogs/missions/2026/04/06/artemis-ii-flight-day-6-crew-wraps-historic-lunar-flyby/).
 
-Cuatro meses después, el 12 de agosto, la Luna volvió a interponerse. Esta vez pasó entre la Tierra y el Sol.
+Fue en ese rato cuando los astronautas vieron unos destellos muy tenues en la superficie lunar. ¿Cómo se ponen de acuerdo tres personas para saber si vieron el mismo destello?
 
-Cloudflare comparó el tráfico de ese miércoles con el de los tres miércoles anteriores, a la misma hora y en intervalos de cinco minutos. Conforme avanzaba la sombra de la Luna, el tráfico caía hasta un 47 % en Islandia, un 36 % en España y un 29 % en Portugal.
+Vale la pena detenerse en [la captura de pantalla que publicó la NASA](https://ciencia.nasa.gov/feature/informe-preliminar-ciencia-lunar-artemis-ii/). Sobre una imagen de la Luna en OneNote, cada astronauta marcó dónde había visto los destellos. Reid Wiseman usó azul, Victor Glover verde y Jeremy Hansen rojo. Alguien encerró en un círculo las marcas que probablemente correspondían al mismo impacto.
 
-{% embed https://blog.cloudflare.com/total-eclipse-internet-traffic-iceland-spain-portugal/ %}
+Tras descartar reflejos de la nave y rayos cósmicos, el equipo científico confirmó cinco destellos de impacto. A unos 74 000 kilómetros de la Luna también hace falta eliminar duplicados.
 
-En abril se perdió la señal. En agosto, como al medio tiempo en Argelia, había una buena razón para soltar el celular.
+## El examen que les tocó a los programadores
+
+En enero, [Anthropic publicó un experimento con 52 desarrolladores](https://www.anthropic.com/research/AI-assistance-coding-skills). La mayoría tenía poca experiencia profesional. Todos usaban Python, pero ninguno conocía Trio, la biblioteca de programación asíncrona que les tocó usar para implementar dos funciones.
+
+El grupo que pudo usar IA terminó, en promedio, dos minutos antes. La diferencia de tiempo no fue estadísticamente significativa. En el examen que hicieron enseguida, ya sin asistente, ese grupo promedió un 50 % de aciertos. El que programó sin IA promedió un 67 %. **La mayor diferencia estuvo en las preguntas que pedían encontrar y explicar errores.**
+
+Es un experimento pequeño con una biblioteca nueva. Pero resulta que una de las tareas que más les costó a esos programadores es justo la que el equipo de curl tuvo que hacer 45 veces en noviembre.
+
+Volvamos al cuaderno de sexto grado. Al día siguiente, sin el tutor, al mismo alumno le toca sumar media taza de leche y un cuarto de taza. Escribe 2/6.
+
+¿Lo tachará por su cuenta?
