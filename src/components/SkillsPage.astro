@@ -24,6 +24,11 @@ const collectionPage = {
       <pre><code>{`codex plugin marketplace add KevLehman/agent-skills
 codex plugin add review-data-screens@kevinaleman`}</code></pre>
     </details>
+    <aside>
+      <p class="eyebrow">// {es ? 'Claude Code y Codex CLI' : 'Claude Code and Codex CLI'}</p>
+      <h2><a href="https://github.com/KevLehman/ts7-lsp" data-goatcounter-click="github/plugins/ts7-lsp">ts7-lsp ↗</a></h2>
+      <p>{es ? 'Ver definiciones, buscar referencias y comprobar tipos con TypeScript 7. Instala el plugin en Claude Code o prueba el ejemplo de Node.js en Codex CLI.' : 'Find definitions, trace references and check types with TypeScript 7. Install the Claude Code plugin or run the Node.js example in Codex CLI.'}</p>
+    </aside>
     <ul class="list">
       {skills.map((skill) => (
         <li>
@@ -52,7 +57,10 @@ codex plugin add review-data-screens@kevinaleman`}</code></pre>
   details p { margin-top: 12px; max-width: 62ch; }
   pre { margin-top: 12px; padding: 12px; border: 1px solid var(--hairline); overflow-x: auto; }
   code { font: .9rem/1.6 var(--font-mono); }
-  .list { list-style: none; padding: 0; margin: 40px 0 0; border-top: 1px solid var(--hairline); }
+  aside { margin-top: 32px; padding: 16px 20px; border-left: 3px solid var(--signal); }
+  aside h2 { margin: 8px 0; }
+  aside p:last-child { color: var(--slate); max-width: 62ch; }
+  .list { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--hairline); }
   .list li { border-bottom: 1px solid var(--hairline); }
   .skill { display: block; padding: 24px 0; color: var(--graphite); text-decoration: none; }
   .skill:has(+ a) { padding-bottom: 8px; }

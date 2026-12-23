@@ -27,7 +27,7 @@ export function GET() {
       },
       {
         name: 'ts7-lsp',
-        description: 'TypeScript/JavaScript code intelligence from the native TypeScript 7 language server (tsc --lsp), using the project\'s own tsc.',
+        description: 'Find definitions, trace references and check types in JavaScript and TypeScript with the native TypeScript 7 language server.',
         source: {
           source: 'git-subdir',
           url: 'https://github.com/KevLehman/ts7-lsp.git',

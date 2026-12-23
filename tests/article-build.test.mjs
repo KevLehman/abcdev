@@ -28,6 +28,9 @@ it.each([['', 'en'], ['es/', 'es']])('uses the right RSS feed and tracks marketp
   const html = readFileSync(`dist/${prefix}skills/index.html`, 'utf8');
   expect(html).toContain('codex plugin marketplace add KevLehman/agent-skills');
   expect(html).toContain('codex plugin add review-data-screens@kevinaleman');
+  expect(html).toContain('href="https://github.com/KevLehman/ts7-lsp"');
+  expect(html).toContain(lang === 'es' ? 'Claude Code y Codex CLI' : 'Claude Code and Codex CLI');
+  expect(html).toContain(lang === 'es' ? 'Ver definiciones' : 'Find definitions');
   const feeds = html.match(/<a [^>]*href="[^"]*feed\.xml"[^>]*>/g);
   expect(feeds).toHaveLength(2);
   for (const link of feeds) {
