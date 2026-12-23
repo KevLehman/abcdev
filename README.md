@@ -46,7 +46,7 @@ npm install
 npm run dev       # local dev server
 npm run build     # production build → dist/
 npm run preview   # preview the built site
-npm run check     # type-check (astro check)
+npm run check     # generate Astro types and check TypeScript and .astro files with TS 7
 npm run test      # unit tests (vitest)
 ```
 

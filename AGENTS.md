@@ -2,6 +2,8 @@
 
 Apply these rules to all writing and editing for this project, including articles, titles, excerpts, captions, documentation and user-facing replies. See [README.md](README.md) for project commands and content conventions.
 
+Use the project's TypeScript 7 for all type checks and language queries. Run `npm run check` for the project and `node_modules/.bin/tsc --lsp --stdio` for the language server.
+
 ## Writing voice
 
 - Be concise, with impact. Use concrete language and direct statements; cut padding before cutting substance. Keep a natural rhythm instead of turning every sentence into a short punchline.
