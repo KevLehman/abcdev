@@ -3,6 +3,7 @@ idx: 37
 title: "How Slop Sans fits a model inside a font"
 date: 2026-12-23
 slug: "slop-sans"
+devtoUrl: "https://dev.to/kaleman15/how-slop-sans-fits-a-model-inside-a-font-an0"
 tags: ["typography", "ai", "writing"]
 excerpt: "Slop Sans underlined four words in my first sentence. To check the whole paragraph for signs of AI writing, its editor measures how wide it is. Twice."
 featuredImage: "../../assets/images/slop-sans.webp"
