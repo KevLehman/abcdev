@@ -1,116 +1,144 @@
 ---
 idx: 36
-title: "De Santa Tecla a la Luna en seis historias de 2026"
+title: "De Santa Tecla a la Luna en ocho historias de 2026"
 date: 2026-12-18
 lang: es
 translationOf: "the-world-online-in-2026"
 tags: ["tecnología", "ia", "educación", "seguridad", "El Salvador"]
-excerpt: "En Santa Tecla ya hay alumnos que resuelven ejercicios con un tutor de IA. ¿Qué pasa cuando llega el examen y les toca trabajar solos? Este año también les tocó hacer la prueba a los programadores."
+excerpt: "Un cuaderno de sexto grado en Santa Tecla, un videojuego salvadoreño sobre Marte y una tarde de Python en una pizzería del Salvador del Mundo."
 featuredImage: "../../../assets/images/2026-in-review.webp"
 draft: false
 unlisted: true
 featured: false
 ---
 
-Un alumno de sexto grado escribe en su cuaderno que 1/2 + 1/3 = 2/5. Un rato después tacha el 2/5 y escribe 5/6.
+En el cuaderno de un niño de sexto grado, a la par de un 5/6, todavía se alcanza a leer un 2/5 medio tachado. Le habían pedido que sumara un medio y un tercio.
 
-Es bastante fácil adivinar cómo llegó a la respuesta equivocada. Sumó los dos números de arriba y los dos de abajo.
+Es fácil imaginar de dónde salió el 2/5. Sumó los dos números de arriba y después los dos de abajo. Lo que ya cuesta un poco más es adivinar qué lo hizo cambiar de opinión.
 
-¿Y a la correcta?
+Digamos que estaba haciendo la tarea con un tutor de IA. A lo mejor le pidió que le resolviera la suma y copió el resultado. O quizá bastó con que el tutor le preguntara cómo era posible que, si tenía media pizza y le acababan de dar otro pedazo, ahora tuviera menos de media pizza.
 
-Supongamos que usó un tutor de IA. El tutor pudo haberle dado el resultado. O pudo haberle hecho una pregunta que ni siquiera requiere saber sumar fracciones.
-
-*Si tenías media pizza y te dieron otro pedazo, ¿cómo terminaste con menos de media pizza?*
-
-En el cuaderno, las dos conversaciones dejan exactamente el mismo tachón.
+En el cuaderno nos queda el mismo tachón.
 
 ## Una clase de sexto grado en Santa Tecla
 
-El ejercicio es inventado. En Santa Tecla, El Salvador, los alumnos de sexto grado del Centro Escolar Organización de los Estados Iberoamericanos ya cuentan con un tutor de IA que les da pistas mientras resuelven ejercicios de lectura y matemática.
+Lo de la pizza es un ejemplo, pero en Santa Tecla, El Salvador, ya hay niños de sexto grado que hacen sus ejercicios de lectura y matemática con un tutor de IA.
 
-Su maestro, Luis Gustavo Escalante Santillana, puede ver en qué parte se traban mientras todavía están trabajando. En octubre [le contó al Banco Mundial](https://www.bancomundial.org/es/news/feature/2026/10/08/aprender-futuro-el-salvador-utiliza-inteligencia-artificial-transformar-educacion) que así se da cuenta antes de qué necesita reforzar con cada alumno.
+En octubre, [el Banco Mundial contó cómo trabajan en el Centro Escolar Organización de los Estados Iberoamericanos](https://www.bancomundial.org/es/news/feature/2026/10/08/aprender-futuro-el-salvador-utiliza-inteligencia-artificial-transformar-educacion). Mientras los alumnos resuelven los ejercicios, el tutor les va dando pistas y su maestro, Luis Gustavo Escalante Santillana, puede ver en qué parte se traban. Escalante cuenta que así le resulta más fácil identificar a tiempo quién necesita ayuda.
 
-¿Cuánto cambia lo que aprende un alumno según el tipo de ayuda que recibe?
+Hay una diferencia bastante grande entre encontrar veinte veces el mismo error el viernes por la tarde, cuando te llevas los cuadernos a casa, y darte cuenta el lunes, cuando todavía tienes a los veinte niños ahí y puedes dedicarle un rato más a las fracciones.
 
-En [un estudio publicado en 2025](https://www.pnas.org/doi/10.1073/pnas.2422633122), casi mil estudiantes de una secundaria de Turquía participaron en un experimento con dos versiones de un tutor basado en GPT-4. Al grupo que usó un chat parecido a ChatGPT le fue mejor en la práctica que a sus compañeros que trabajaron sin IA. En el examen, ya sin ayuda, **sacó un 17 % menos que esos mismos compañeros**. Con la versión que daba pistas preparadas por los docentes, esa desventaja prácticamente desapareció, aunque tampoco se observó una ventaja clara.
+En julio, [1198 alumnos de 171 escuelas salvadoreñas que participan en el programa de modernización educativa](https://blogs.worldbank.org/es/latinamerica/el-salvador-sistema-alineado-educacion-tecnologia-servicio-aprendizajes-pueden-acelerar-cambios) hicieron la prueba PISA for Schools. En lectura promediaron 492 puntos, bastante por encima de los 366 del promedio nacional que tomó como referencia el Banco Mundial.
 
-En Benin City, Nigeria, en 2024 se sortearon entre los alumnos interesados los cupos para [un programa de inglés de seis semanas](https://documents1.worldbank.org/curated/en/099548105192529324/pdf/IDU-c09f40d8-9ff8-42dc-b315-591157499be7.pdf). Quienes consiguieron cupo tuvieron doce sesiones de 90 minutos después de clases, con docentes y un tutor de IA. Les fue mejor incluso en el examen de inglés del trimestre, que abarcaba temas de todo el año. El experimento midió el efecto del programa completo. Esas 18 horas adicionales de clase también cuentan.
+Da gusto ver ese resultado, aunque todavía queda por averiguar cuánto ayudó el tutor. Los alumnos se ofrecieron como voluntarios y, para saber cuánto avanzaron, haría falta conocer cómo les iba antes a esos mismos muchachos. En sus escuelas también cambiaron los materiales de clase y la formación de los maestros.
 
-¿Y en El Salvador? En julio de 2026, [1198 voluntarios de 171 escuelas del programa de modernización educativa](https://blogs.worldbank.org/es/latinamerica/el-salvador-sistema-alineado-educacion-tecnologia-servicio-aprendizajes-pueden-acelerar-cambios) hicieron la prueba PISA for Schools. En lectura promediaron 492 puntos. El Banco Mundial usó como referencia el promedio nacional de 366.
+Una manera de averiguarlo sería darles a dos grupos del mismo grado la misma clase y el mismo tiempo para practicar. Por sorteo, uno de los grupos usaría el tutor. Una semana después, todos resolverían ejercicios nuevos sin ayuda.
 
-Sería buenísimo poder decir que esos alumnos mejoraron 126 puntos. Para empezar, ¿cuánto sacaban antes? Estamos comparando a un grupo de voluntarios con el promedio de todo el país. Y aun si supiéramos cuánto mejoraron, también cambiaron los materiales de clase y la formación de los maestros. Queda por averiguar cuánto aportó el tutor.
+En una secundaria de Turquía hicieron algo parecido con casi mil estudiantes y [dos versiones de un tutor basado en GPT-4](https://www.pnas.org/doi/10.1073/pnas.2422633122). Según el estudio, publicado en 2025, a quienes usaron un chat parecido a ChatGPT les fue mejor durante la práctica que a sus compañeros que trabajaron sin IA. El día del examen, ya sin el chat, sacaron en promedio un 17 % menos.
 
-Valdría la pena hacer una prueba con alumnos del mismo grado. Todos reciben la misma clase y tienen el mismo tiempo para practicar. Por sorteo, la mitad usa el tutor. A la semana siguiente, todos resuelven problemas nuevos sin ayuda. ¿Qué errores se repiten en cada grupo? Con esa información el maestro ya puede preparar la clase del lunes.
+La otra versión daba pistas que los maestros habían preparado de antemano. Con esa ayuda, la desventaja en el examen prácticamente desapareció, aunque tampoco se observó una mejora clara frente al grupo que practicó sin IA.
 
-## Las 45 vulnerabilidades de curl
+En Benin City, Nigeria, varias escuelas ofrecieron [un programa de inglés de seis semanas](https://documents1.worldbank.org/curated/en/099548105192529324/pdf/IDU-c09f40d8-9ff8-42dc-b315-591157499be7.pdf) en 2024. Los muchachos que consiguieron un cupo por sorteo sacaron mejores notas que sus compañeros incluso en el examen del trimestre, que incluía temas de todo el año.
 
-El 5 de noviembre, Daniel Stenberg recibió un correo automático de Anthropic. En el asunto le avisaban que habían encontrado **45 vulnerabilidades en curl**.
+Además de tener un tutor de IA, esos muchachos se quedaron doce tardes después de clases a practicar inglés con sus maestros. A la hora de repartir el mérito, también cuentan esas 18 horas de práctica.
 
-Esta vez el equipo de curl había pedido la revisión. Para entender por qué importa ese detalle, hay que volver a enero.
+## El correo que le llegó a Daniel Stenberg
 
-Ese mes, [Stenberg anunció el fin del programa de recompensas](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/). El equipo perdía demasiado tiempo investigando vulnerabilidades inexistentes. Para abril, [los reportes basura casi habían desaparecido](https://daniel.haxx.se/blog/2026/04/22/high-quality-chaos/), aunque Stenberg sospechaba que casi todos seguían usando IA.
+El 5 de noviembre por la mañana, Daniel Stenberg recibió un correo automático de Anthropic. Según el asunto, la herramienta de la empresa había encontrado 45 vulnerabilidades en curl.
 
-Los reportes llegaban con casi el doble de frecuencia que en 2025. Y si el error era real, después de comprobarlo todavía faltaba corregirlo, revisar el parche y publicar una versión nueva. En julio, [el equipo dejó de recibir reportes de seguridad por un mes](https://daniel.haxx.se/blog/2026/08/03/what-the-bliss-taught-us/) para poder atender el resto del proyecto.
+El equipo de curl había pedido la revisión. Lo que cuesta imaginar, con el año que llevaban, es de dónde iban a sacar tiempo para leer los 45 reportes.
 
-El correo de noviembre venía con instrucciones para reproducir los problemas y, en muchos casos, hasta con el parche. Stenberg repartió el trabajo de abrir los 45 issues en GitHub a lo largo de varios días para que al equipo no le cayeran todos de un solo.
+En enero, [Stenberg había anunciado el fin del programa de recompensas](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/). Se les iba buena parte del día investigando vulnerabilidades que resultaban ser falsas alarmas. Para abril, [la calidad de los reportes había mejorado muchísimo](https://daniel.haxx.se/blog/2026/04/22/high-quality-chaos/), aunque Stenberg sospechaba que casi todos seguían usando IA para prepararlos.
 
-El 18 de noviembre publicó el resultado de la revisión inicial.
+Para entonces los reportes llegaban con casi el doble de frecuencia que en 2025. Y cada vez que alguien daba con un problema de verdad, al equipo le quedaba por delante corregirlo, revisar el parche y publicar una nueva versión.
 
-> [!TABLE] ¿Qué encontró el equipo de curl?
+[En julio dejaron de recibir reportes de seguridad por un mes](https://daniel.haxx.se/blog/2026/08/03/what-the-bliss-taught-us/). Al contar cómo les fue, Stenberg habla del gusto que les dio volver a revisar los pull requests que tenían pendientes, arreglar detalles del sitio web y completar la documentación. Hacía rato que no tenían tiempo para esas cosas.
+
+Así que en noviembre Stenberg se tomó varios días para ir abriendo los 45 issues en GitHub y que al equipo no le cayeran todos de un solo. Cada reporte traía una forma de reproducir el supuesto problema y muchos venían hasta con una propuesta para corregirlo.
+
+> [!TABLE] La primera revisión del equipo de curl, publicada el 18 de noviembre
 >
-> | Resultado | Reportes |
+> | Qué encontraron | Reportes |
 > | --- | ---: |
 > | Vulnerabilidades confirmadas | 5 |
-> | Errores sin impacto de seguridad según el equipo | 36 |
+> | Errores sin consecuencias para la seguridad, a juicio del equipo | 36 |
 > | El código funcionaba correctamente | 3 |
 > | El cambio propuesto habría introducido la vulnerabilidad | 1 |
 
 {% embed https://daniel.haxx.se/blog/2026/11/18/curl-on-oss-scanner/ %}
 
-¿Acertó la herramienta en 5 de 45 o en 41 de 45? Depende de si le encargaste buscar vulnerabilidades o encontrar errores. A quien le toca decidir si hay que sacar una actualización de emergencia le importa bastante la diferencia.
+De los 45 reportes, 41 señalaban problemas reales. Es un muy buen resultado para una herramienta que busca errores. Ahora, entre encontrar un error y poder decir que ese error pone en riesgo a alguien hay un trecho. De ahí que en el correo aparecieran 45 vulnerabilidades y en la lista de Stenberg quedaran cinco.
 
-## ¿Estaba adelantado? Sí. ¿Era gol? Depende.
+## El delantero que no tocó la pelota
 
-Un error en el código puede ser perfectamente real y aun así no ser una vulnerabilidad. En el fútbol hasta hay una regla muy parecida. [La regla 11](https://www.theifab.com/es/laws/latest/offside/) permite que un jugador esté en posición de fuera de juego sin cometer una infracción.
+En el fútbol podemos pasarnos un buen rato discutiendo si valía un gol aun cuando todos estamos de acuerdo en que el delantero estaba adelantado.
 
-Para el Mundial de 2022, el sistema semiautomatizado de detección del fuera de juego enviaba la información al VAR. [En 2026, la FIFA cambió a quién le llegaba el aviso](https://inside.fifa.com/es/innovation/news/como-innovacion-mejorando-experiencia-copa-mundial-2026). En las jugadas claras, los árbitros en la cancha podían recibirlo directamente.
+Pensemos en un remate desde fuera del área que entra pegado al poste derecho. Junto al otro poste hay un delantero en posición adelantada que ni siquiera toca la pelota. Ahora veamos la misma jugada con el delantero un par de metros más hacia el centro, justo entre el portero y la pelota.
 
-Ahora imagina un remate desde fuera del área. Hay un delantero adelantado junto al poste izquierdo. El balón entra por el derecho y el delantero ni lo toca. Cambia una sola cosa. Pon al delantero justo delante del portero, tapándole la vista al momento del remate.
+El delantero sigue igual de adelantado. Lo que cambia, y ahí es donde entra [la regla 11](https://www.theifab.com/es/laws/latest/offside/), es que ahora hay que ver si le tapó la vista al portero al punto de impedirle jugar la pelota.
 
-En las dos jugadas el sistema puede ubicar al delantero con la misma precisión. En la segunda hace falta determinar si le impidió al portero jugar el balón al obstruirle claramente la visión. La FIFA dejó esa decisión en manos del equipo arbitral.
+[Una de las novedades de este Mundial](https://inside.fifa.com/es/innovation/news/como-innovacion-mejorando-experiencia-copa-mundial-2026) fue que, en los casos claros, el sistema semiautomatizado podía avisarles directamente a los árbitros en la cancha. En 2022, el aviso le llegaba al VAR. Decidir si un jugador que no tocó la pelota interfirió en la jugada siguió siendo tarea de los árbitros.
 
-Algo parecido pasa con los datos de quienes vieron el Mundial desde casa. ¿Una caída en el tráfico de internet al medio tiempo significa que la gente dejó de prestarle atención al partido? [En el encuentro entre Argelia y Austria](https://blog.cloudflare.com/2026-world-cup-internet-traffic/), el tráfico subió en Austria y bajó en Argelia. Buena parte del tráfico adicional en Argelia venía de los servicios de streaming. Si estás viendo el partido en la tele, al medio tiempo tal vez agarras el celular. Si lo estás viendo en el celular, por fin lo sueltas.
+También se podía seguir el Mundial desde las gráficas de tráfico de internet. Al medio tiempo del [partido entre Argelia y Austria](https://blog.cloudflare.com/2026-world-cup-internet-traffic/), el tráfico subió en Austria y bajó en Argelia. Al separar los datos por servicio, Cloudflare encontró que buena parte del tráfico adicional en Argelia venía del streaming.
 
-## Cómo llegaron 271 correcciones a Firefox
+Una posible explicación tiene que ver con la pantalla que cada quien tenía enfrente. Si estabas viendo el partido en la tele, el medio tiempo se prestaba para agarrar el celular y comentar la jugada con los amigos. Si lo estabas viendo en el celular, era el primer rato que tenías para soltarlo.
 
-En abril, [Mozilla publicó Firefox 150 con correcciones para 271 vulnerabilidades](https://blog.mozilla.org/en/firefox/ai-security-zero-day-vulnerabilities/) que había identificado con una versión preliminar de Claude Mythos. ¿Cómo se revisa semejante cantidad de reportes sin pasar el resto del año contestando correos?
+## Todo lo que pasó antes de reiniciar Firefox
 
-En mayo, los ingenieros de Mozilla explicaron qué cambiaron. En sus primeros intentos, el modelo leía código y señalaba posibles problemas. Había tantas falsas alarmas que no valía la pena extender la revisión a todo el navegador.
+Para quienes usan Firefox, la actualización de abril pudo pasar tan desapercibida como cualquier otra. Por dentro, la versión 150 traía [correcciones para 271 vulnerabilidades](https://blog.mozilla.org/en/firefox/ai-security-zero-day-vulnerabilities/) que Mozilla había identificado con una versión preliminar de Claude Mythos.
+
+En mayo, los ingenieros de Mozilla contaron que al principio les había pasado algo muy parecido a lo que le pasó al equipo de curl. Le daban a leer el código al modelo y luego les tocaba pasar tanto tiempo descartando falsas alarmas que resultaba poco práctico revisar así todo el navegador.
 
 {% embed https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/ %}
 
-Mozilla ya tenía infraestructura para ejecutar pruebas automáticas. La aprovechó para que el agente pudiera escribir y ejecutar una prueba que demostrara el fallo. Si cinco pruebas provocaban el mismo error, todavía había que darse cuenta de que se trataba de un solo problema, averiguar si ya estaba reportado y decidir qué tan grave era.
+Por suerte ya tenían dónde correr pruebas automáticas. Aprovecharon esa infraestructura para que el agente pudiera escribir una prueba y ejecutarla. Así, quien recibía el reporte podía correr la misma prueba, ver cómo fallaba Firefox y, más adelante, comprobar si el cambio que acababa de hacer resolvía el problema.
 
-Más de cien personas contribuyeron con código. Otras se encargaron de clasificar los hallazgos, probar las correcciones y coordinar las versiones. De todo ese trabajo, al usuario tal vez solo le tocó reiniciar el navegador.
+Todavía quedaba por averiguar cuántas de esas pruebas tropezaban con el mismo error, si alguien ya lo estaba corrigiendo y qué tan urgente era publicar la corrección. Más de cien personas aportaron código. Otras se encargaron de revisar los reportes, probar los cambios y coordinar las versiones.
 
-## Tres astronautas y una libreta de OneNote
+## Tres astronautas compartiendo una página de OneNote
 
-En abril, [la nave Orion intercambió 484 GB con la Tierra por láser](https://www.nasa.gov/missions/artemis/artemis-2/nasa-laser-terminal-enhances-views-during-artemis-ii-mission/). En varias ocasiones el enlace alcanzó los 260 Mbps. Durante el vuelo de Artemis II por la cara oculta de la Luna, [la tripulación pasó unos 40 minutos sin comunicación](https://www.nasa.gov/blogs/missions/2026/04/06/artemis-ii-flight-day-6-crew-wraps-historic-lunar-flyby/).
+Por esos mismos días, tres astronautas tuvieron que ponerse de acuerdo para no contar dos veces lo que habían visto por la ventana.
 
-Fue en ese rato cuando los astronautas vieron unos destellos muy tenues en la superficie lunar. ¿Cómo se ponen de acuerdo tres personas para saber si vieron el mismo destello?
+En los diez días que duró la misión Artemis II, [la nave Orion intercambió 484 GB con la Tierra por láser](https://www.nasa.gov/missions/artemis/artemis-2/nasa-laser-terminal-enhances-views-during-artemis-ii-mission/). Pero el 6 de abril, al pasar por la cara oculta de la Luna, [la tripulación perdió contacto con la Tierra durante unos 40 minutos](https://www.nasa.gov/blogs/missions/2026/04/06/artemis-ii-flight-day-6-crew-wraps-historic-lunar-flyby/), tal como estaba previsto. Fue en ese rato cuando alcanzaron a ver unos destellos muy tenues en la superficie lunar.
 
-Vale la pena detenerse en [la captura de pantalla que publicó la NASA](https://ciencia.nasa.gov/feature/informe-preliminar-ciencia-lunar-artemis-ii/). Sobre una imagen de la Luna en OneNote, cada astronauta marcó dónde había visto los destellos. Reid Wiseman usó azul, Victor Glover verde y Jeremy Hansen rojo. Alguien encerró en un círculo las marcas que probablemente correspondían al mismo impacto.
+Entre las imágenes que [publicó la NASA](https://ciencia.nasa.gov/feature/informe-preliminar-ciencia-lunar-artemis-ii/) hay una captura de pantalla de una tableta. Sobre una imagen de la Luna en OneNote, Reid Wiseman marcó en azul los destellos que había visto, Victor Glover hizo lo mismo en verde y Jeremy Hansen en rojo. Donde dos marcas parecen corresponder al mismo impacto, alguien se tomó la molestia de encerrarlas en un círculo.
 
-Tras descartar reflejos de la nave y rayos cósmicos, el equipo científico confirmó cinco destellos de impacto. A unos 74 000 kilómetros de la Luna también hace falta eliminar duplicados.
+El equipo científico descartó que fueran reflejos de la nave o efectos de los rayos cósmicos y confirmó cinco destellos de impacto. Los habían visto desde unos 74 000 kilómetros de distancia.
 
-## El examen que les tocó a los programadores
+## Un viaje a Marte desde San Salvador
 
-En enero, [Anthropic publicó un experimento con 52 desarrolladores](https://www.anthropic.com/research/AI-assistance-coding-skills). La mayoría tenía poca experiencia profesional. Todos usaban Python, pero ninguno conocía Trio, la biblioteca de programación asíncrona que les tocó usar para implementar dos funciones.
+A Valeria Monserrat Alvayero Guardado y Chrístian Noé Chámul García se les ocurrió hacer un videojuego sobre otra misión de la NASA. Para cuando se sentaron a programar, hacía ocho años que se había perdido el contacto con el protagonista del juego.
 
-El grupo que pudo usar IA terminó, en promedio, dos minutos antes. La diferencia de tiempo no fue estadísticamente significativa. En el examen que hicieron enseguida, ya sin asistente, ese grupo promedió un 50 % de aciertos. El que programó sin IA promedió un 67 %. **La mayor diferencia estuvo en las preguntas que pedían encontrar y explicar errores.**
+En 2004, la NASA puso en Marte un vehículo que debía durar unos 90 días. Se llamaba Opportunity, funcionaba con energía solar y [anduvo por ahí casi quince años](https://ciencia.nasa.gov/sistema-solar/en-20-anos-rovers-de-la-nasa-transformaron-la-ciencia-marciana/), hasta que en 2018 una tormenta de polvo cubrió el planeta.
 
-Es un experimento pequeño con una biblioteca nueva. Pero resulta que una de las tareas que más les costó a esos programadores es justo la que el equipo de curl tuvo que hacer 45 veces en noviembre.
+Valeria y Chrístian tenían un fin de semana para contar esos quince años. El 14 y 15 de noviembre participaron en el [NASA Space Apps Challenge de San Salvador](https://www.spaceappschallenge.org/2026/local-events/san-salvador/) y convirtieron algunos de los obstáculos que encontró Opportunity en Marte en parte del recorrido que le toca hacer al jugador.
 
-Volvamos al cuaderno de sexto grado. Al día siguiente, sin el tutor, al mismo alumno le toca sumar media taza de leche y un cuarto de taza. Escribe 2/6.
+El domingo 15 publicaron *Opportunity: The Last Journey*. Hicieron el prototipo en Godot y se puede jugar desde el navegador.
 
-¿Lo tachará por su cuenta?
+{% embed https://cchamul.itch.io/opportunity-the-last-journey %}
+
+[Valeria contó que era la primera vez que participaban](https://es.linkedin.com/posts/valeria-monserrat-alvayero-guardado_nasaspaceapps-nasa-spaceappschallenge-activity-7530628973580664832-yBY9). Según su relato, de una conversación entre los dos salió el juego que les dio el primer lugar en El Salvador y una nominación para la ronda internacional.
+
+## A los programadores también les tocó hacer examen
+
+A principios de año, [Anthropic publicó los resultados de un experimento con 52 programadores](https://www.anthropic.com/research/AI-assistance-coding-skills). La mayoría estaba empezando su carrera. Todos usaban Python con frecuencia, pero ninguno había trabajado con Trio, la biblioteca de programación asíncrona que iban a usar ese día.
+
+Tenían que agregarle dos funciones a un programa. Un grupo podía pedirle ayuda a la IA y el otro tenía que arreglárselas sin ella. En promedio, los que tenían asistente terminaron un par de minutos antes, una diferencia que no fue estadísticamente significativa.
+
+Después les quitaron el asistente y les hicieron un examen sobre el código con el que acababan de trabajar. Quienes habían practicado con IA acertaron, en promedio, el 50 % de las preguntas. Sus compañeros acertaron el 67 %. Donde más se notó la diferencia fue a la hora de encontrar y explicar errores.
+
+El estudio fue pequeño y los programadores apenas estaban conociendo la biblioteca. Habría sido interesante volver a reunirlos una semana después y pedirles que hicieran un cambio en su propio código. A veces basta con que pase un fin de semana para que cueste un poquito entender lo que uno mismo escribió el viernes.
+
+## Un sábado por la tarde en el Salvador del Mundo
+
+El sábado 7 de noviembre, en una pizzería del Salvador del Mundo, también se habló de cómo hacer varias cosas a la vez en Python. Carlos Mario Ayala Amaya dio una charla sobre concurrencia y paralelismo en Python 3.15, la última de cuatro que hubo esa tarde.
+
+Después de un tiempo sin reunirse, [Python El Salvador abrió la convocatoria para veinte personas](https://python.org.sv/eventos/reactivacion-2026/). En el programa habían dejado cinco minutos entre la bienvenida con pizza y la charla de Héctor Zelaya sobre cómo hacer un servidor TURN con Python y eBPF. Antes del café también hubo tiempo para una introducción a FastAPI con Emilio Serrano y otra a AWS Lambda con Victor Ascencio.
+
+[Al día siguiente, Josué Gómez Baquedano contó cómo se vivió el encuentro desde el lado de los organizadores](https://es.linkedin.com/posts/josue-gomez_python-pythonelsalvador-comunidadtech-activity-7525260347985985537-BIOJ). Esta vez le tocó conseguir apoyo, armar el programa y presentar a los ponentes. Junto con Victor y Kriscia Alfaro se encargó de buena parte del trabajo que uno rara vez ve cuando llega a sentarse a escuchar una charla.
+
+Un mes después, el 5 de diciembre, [también volvió el DevFest a San Salvador](https://gdg.community.dev/events/details/google-gdg-san-salvador-presents-devfest-2026-desarrollo-y-creacion-en-la-era-de-los-agentes/). En uno de los talleres, [Ricardo Chavarria y los asistentes](https://es.linkedin.com/posts/ricardochl21_devfestsv-devfest2026-googledeveloperexperts-activity-7536909319464734720-g_Iw) armaron paso a paso un equipo de agentes de IA para planificar maratones.
+
+Uno puede pasar toda la semana trabajando con Python y no tener a nadie cerca a quien enseñarle el error que lleva dos días tratando de resolver. Qué bueno que en San Salvador vuelva a haber un lugar donde sentarse a verlo con alguien más, aunque sea un sábado entre la pizza y el café.
+
+Josué dejó abierta la invitación de [Python El Salvador](https://python.org.sv/) tanto para quien se anime a dar su primera charla como para quien solo quiera llegar a aprender.
