@@ -8,6 +8,7 @@ import KeepReading from '../components/KeepReading.astro';
 import SeriesNavigation from '../components/SeriesNavigation.astro';
 import CollaborationDisclosure from '../components/CollaborationDisclosure.astro';
 import MurderMystery from '../components/MurderMystery.astro';
+import SlopMeasure from '../components/SlopMeasure.astro';
 import Subscribe from '../components/Subscribe.astro';
 import { oembedHref } from '../lib/oembed.mjs';
 import { pickRelatedArticle } from '../lib/related-articles.mjs';
@@ -78,7 +79,7 @@ const { lang, ogImage, oembed, modifiedTime } = variants[0];
       imagesrcset={variants[0].cover.srcSet.attribute} imagesizes={sizes} />}
   </Fragment>
   {variants.map(({ article, lang, Content, rec, rt, toc, iso, series, cover, ogImage, oembed, modifiedTime }, index) => (
-  <article class="wrap post" lang={lang} data-language-article={lang} data-title={`${article.data.title} — Kev's logbook`} data-headline={article.data.title} data-description={article.data.excerpt} data-modified={modifiedTime} data-og-image={new URL(ogImage, Astro.site).href} data-oembed={oembed} data-markdown={new URL(`/markdown/${article.id}.md`, Astro.site).href} hidden={index !== 0}>
+  <article class:list={['wrap', 'post', { 'slop-sans': article.id === 'slop-sans' }]} lang={lang} data-language-article={lang} data-title={`${article.data.title} — Kev's logbook`} data-headline={article.data.title} data-description={article.data.excerpt} data-modified={modifiedTime} data-og-image={new URL(ogImage, Astro.site).href} data-oembed={oembed} data-markdown={new URL(`/markdown/${article.id}.md`, Astro.site).href} hidden={index !== 0}>
     <a class="back" href={lang === 'es' ? '/es/' : '/'}>← {lang === 'es' ? 'bitácora' : 'logbook'} / {String(article.data.idx).padStart(3, '0')}</a>
     <h1>{article.data.title}</h1>
     <div class="readout">
@@ -108,6 +109,7 @@ const { lang, ogImage, oembed, modifiedTime } = variants[0];
       </nav>
     )}
     <div class="prose"><Content /></div>
+    {article.id === 'slop-sans' && <SlopMeasure />}
     {article.id === 'can-ai-solve-a-murder-mystery' && <MurderMystery />}
     <Subscribe lang={lang} />
     {series && <SeriesNavigation series={series} lang={lang} />}
@@ -273,6 +275,18 @@ const { lang, ogImage, oembed, modifiedTime } = variants[0];
   .toc a:hover { color: var(--signal); }
   .toc-idx { font-family: var(--font-mono); font-weight: 400; font-size: .74rem; color: var(--slate); }
   .prose { font-size: 1.15rem; line-height: 1.7; }
+  @font-face {
+    font-family: "Slop Sans";
+    src: url("/fonts/slop-sans/SlopSans.woff2") format("woff2");
+    font-display: swap;
+  }
+  .slop-sans h1, .slop-sans .prose {
+    --font-display: "Slop Sans", sans-serif;
+    --font-mono: var(--font-display);
+    font-family: var(--font-display);
+    font-feature-settings: "calt" 1;
+    letter-spacing: normal;
+  }
   .prose :global(h2), .prose :global(h3) { scroll-margin-top: 24px; }
   .prose :global(img) { display: block; width: 100%; height: auto; margin: 1.5rem 0; }
   /* Loading placeholder: a soft shimmer while the bitmap streams in. The static

@@ -1,0 +1,294 @@
+---
+const off = 323488;
+const on = 322530;
+const score = on - off;
+const cutoff = 1292;
+const format = (n: number) => n.toLocaleString('en-US').replace('-', '−');
+const end = (width: number) => 64 + (width - 320000) * 0.128;
+const tick = (n: number) => 320 + n * 0.128;
+// source/rank.json at 5773ac5. Each match adjusts the advance of its first glyph.
+const matches = { n: 7, no: 1, not: 7, notin: 31, noting: 31 };
+const firstShift = Object.values(matches).reduce((a, b) => a + b, 0);
+const shifts = [firstShift, 19, 15, 6, 9, 0]; // HarfBuzz advances for “noting” in isolation.
+const steps = [
+  ['Build the spacing rules', 'The authors trained a model to tell human and AI writing apart. It learned a weight for each selected sequence of letters. The font stores those weights as spacing rules.'],
+  ['Make a hidden copy', 'Put all 54 words on one line. Turn off the underlines. At 2,048 px, one font unit equals one CSS pixel.'],
+  ['Match the first n', 'With ss03 on, five rules match at the first n in “noting”. Their weights add up to 77. The browser moves 1,287 units before drawing the o instead of 1,210.'],
+  ['Move the next letter', 'The browser repeats that lookup at each letter. It moves the glyphs without inserting any spaces. The illustration exaggerates the movement.'],
+  ['Measure the line twice', 'First measure the ordinary spacing. Then turn on ss03. The ruler skips the first 320,000 pixels so you can see the difference.'],
+  ['Cancel the base width', 'The base width is the space the letters already took up. Subtract it and only the learned changes remain. Across all 54 words they add up to −958.'],
+  ['Check the score', 'The score falls below 1,292, so the editor reports no strong AI-style signal. It can’t tell you who wrote the text.'],
+];
+---
+<div id="slop-measure" data-values={[off, on, score].map(format).join(' ')} role="group" aria-label="How the editor scores 54 words" hidden>
+  <div class="sheet">
+    <div class="heading"><span class="step"></span><strong></strong></div>
+    <svg viewBox="0 0 640 360" aria-hidden="true">
+      <defs>
+        <pattern id="dot-ink" width="8" height="8" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="4" r="3.4" fill="#003fee" />
+        </pattern>
+        <pattern id="red-ink" width="8" height="8" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="4" r="3.4" fill="#cc2139" />
+        </pattern>
+      </defs>
+      <g class="scene">
+        <text x="320" y="48">Human and AI writing</text>
+        <g class="appear" style="--delay: 650ms">
+          <path class="guide" d="M320 64v40m-10 -10l10 10 10 -10" />
+          <text x="320" y="147">Weights saved in the font</text>
+        </g>
+        {Object.entries({ n: matches.n, no: matches.no, o: -8 }).map(([letters, weight], i) => (
+          <g class="appear" style={`--delay:${1500 + i * 650}ms`}>
+            <text class="big" x={144 + i * 176} y="222" fill="url(#dot-ink)">{letters}</text>
+            <text class="weight" x={144 + i * 176} y="269">{weight > 0 ? '+' : ''}{format(weight)}</text>
+          </g>
+        ))}
+        <text class="appear" style="--delay: 3600ms" x="320" y="332">Positive widens · negative narrows</text>
+      </g>
+      <g class="scene">
+        <text x="320" y="66" class="sum">54 words</text>
+        {Array.from({ length: 54 }, (_, i) => (
+          <rect x={52 + i * 10} y="166" width="7" height="28" rx="2" fill={i === 2 ? '#ca1c31' : '#003fee'}
+            style={`--dx:${(i % 18) * 30 - i * 10}px; --dy:${(Math.floor(i / 18) - 1) * 54}px; --delay:${500 + i * 34}ms`}
+            class="word" />
+        ))}
+        <g class="appear" style="--delay: 3600ms">
+          <path d="M75 198v30l74 48h36" class="guide" />
+          <text x="320" y="291" fill="#ae152b" class="sum">“noting”</text>
+          <text x="320" y="333" class="scale">Word 3 of 54</text>
+        </g>
+      </g>
+      <g class="scene">
+        <text x="188" y="40">Match</text>
+        <text x="458" y="40">Weight</text>
+        {Object.entries(matches).map(([prefix, value], i) => (
+          <g class="appear" style={`--delay:${300 + i * 650}ms`}>
+            <text x="116" y={88 + i * 43} text-anchor="start" fill="#003ccf" font-weight="700">{prefix}<tspan fill="#101e4b" opacity=".28">{'noting'.slice(prefix.length)}</tspan></text>
+            <path d={`M259 ${76 + i * 43}h137`} stroke="#898579" stroke-width="2" stroke-dasharray="3 6" />
+            <text class="weight" x="458" y={88 + i * 43}>+{value}</text>
+          </g>
+        ))}
+        <g class="appear" style="--delay: 3800ms">
+          <path d="M68 281H572" stroke="currentColor" stroke-width="2" />
+          <text x="320" y="333" class="sum">1,210 <tspan fill="#ae152b">+ {firstShift}</tspan> = {format(1210 + firstShift)}</text>
+        </g>
+      </g>
+      <g class="scene">
+        <text x="320" y="45">Extra space after each letter</text>
+        {shifts.map((delta, i) => (
+          <g transform={`translate(${105 + i * 86} 0)`}>
+            <text class="letter" y="158" fill="url(#dot-ink)"
+              style={`--travel:${-shifts.slice(0, i).reduce((a, b) => a + b, 0) * 0.23}px`}>{'noting'[i]}</text>
+            <g class="appear" style={`--delay:${450+i*530}ms`}>
+              <path d="M0 188v18" class="guide" />
+              <text class="weight" y="242">{delta ? '+' + delta : '0'}</text>
+            </g>
+          </g>
+        ))}
+        <g class="appear" style="--delay: 3700ms">
+          <path d="M68 265H572" stroke="currentColor" stroke-width="2" />
+          <text x="320" y="322" class="sum">6,070 + 126 = 6,196</text>
+        </g>
+      </g>
+      <g class="scene">
+        <path d="M64 40H576" stroke="currentColor" stroke-width="2" />
+        {Array.from({ length: 41 }, (_, i) => (
+          <path d={`M${64 + i * 12.8} 40v${i % 5 === 0 ? -17 : -8}`} stroke="currentColor" stroke-width="2" />
+        ))}
+        <g class="scale">
+          <text x="64" y="72" text-anchor="start">320,000</text>
+          <text x="320" y="72">322,000</text>
+          <text x="576" y="72" text-anchor="end">324,000 px</text>
+        </g>
+        {[off, on].map((width, i) => (
+          <g transform={`translate(0 ${i * 100})`} style={`--delay:${300+i*1850}ms; --travel:${64-end(width)}px`}>
+            <text x="64" y="124" text-anchor="start">ss03 {i ? 'on' : 'off'}</text>
+            <text class="appear" x="576" y="124" text-anchor="end" style={`--delay:${1700+i*1850}ms`}>{format(width)} px</text>
+            <rect class="ink" x="64" y="136" width={end(width) - 64} height="32" fill="url(#dot-ink)" />
+            <path class="head" d={`M${end(width)} 130v44`} stroke="#da2037" stroke-width="5" />
+          </g>
+        ))}
+        <g class="appear" style="--delay: 4100ms">
+          <path class="guide" d={`M${end(off)} 235V310H${end(on)}V278`} />
+          <text x="64" y="322" text-anchor="start" class="weight">{-score} px shorter</text>
+        </g>
+      </g>
+      <g class="scene">
+        <text x="320" y="50">ss03 on − ss03 off</text>
+        <text x="320" y="120" class="sum">{format(on)} − {format(off)}</text>
+        <g class="appear" style="--delay: 1000ms">
+          <text x="145" y="189">base</text>
+          <text x="320" y="189">+ changes −</text>
+          <text x="495" y="189">base</text>
+          <path class="strike" d="M99 185l92 -16 M449 185l92 -16" stroke="#cb1d34" stroke-width="5" />
+        </g>
+        <text class="appear big" style="--delay: 3100ms" x="320" y="278" fill="#003fee">{format(score)}</text>
+        <text class="appear" style="--delay: 3400ms" x="320" y="324">Total spacing change</text>
+      </g>
+      <g class="scene">
+        <rect x="64" y="157" width="512" height="40" fill="url(#dot-ink)" opacity=".22" />
+        <rect x={tick(cutoff)} y="157" width={576-tick(cutoff)} height="40" fill="url(#red-ink)" />
+        <path class="guide" d={`M${tick(cutoff)} 146v84`} />
+        <text x={tick(cutoff)} y="128" class="weight">Cutoff</text>
+        <text x="320" y="238">0</text>
+        <text x={tick(cutoff)} y="265" class="weight">1,292</text>
+        <g class="needle" style={`--travel:${320-tick(score)}px`}>
+          <text x={tick(score)} y="86" class="big" fill="#003fee">{format(score)}</text>
+          <path d={`M${tick(score)-14} 107h28l-14 25z M${tick(score)-3} 126h6v88h-6z`} fill="#003fee" />
+        </g>
+        <text class="appear" x="320" y="326" style="--delay: 2300ms">Below the cutoff</text>
+      </g>
+    </svg>
+  </div>
+  <div class="controls">
+    <button type="button" data-back aria-label="Previous step">←</button>
+    <button type="button" data-play>Play</button>
+    <input type="range" aria-label="Animation position" min="0" max={steps.length * 7000} step="100" value="0" />
+    <button type="button" data-next aria-label="Next step">→</button>
+  </div>
+  <div class="captions" aria-live="polite">
+    {steps.map(([title, caption]) => <div data-title={title} hidden>{caption}</div>)}
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const player = document.getElementById('slop-measure');
+    const table = document.querySelector('.slop-sans .article-figure--table table');
+    if (!table || !window.IntersectionObserver || !player.getAnimations) return;
+    // Keep the original table if the article's measurements change.
+    if ([...table.querySelectorAll('td:last-child')].map(cell => cell.textContent).join(' ') !== player.dataset.values) return;
+    const scenes = [...player.querySelectorAll('.scene')];
+    const captions = [...player.querySelectorAll('[data-title]')];
+    const play = player.querySelector('[data-play]');
+    const back = player.querySelector('[data-back]');
+    const next = player.querySelector('[data-next]');
+    const seek = player.querySelector('input');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const duration = Number(seek.max);
+    const period = duration / scenes.length;
+    let index = -1, time = 0, frame = 0, last = 0;
+    let effects = [];
+
+    function draw(position) {
+      time = Math.max(0, Math.min(position, duration));
+      seek.value = String(time);
+      const step = Math.min(Math.floor(time / period), scenes.length - 1);
+      if (step !== index) {
+        index = step;
+        scenes.forEach((scene, i) => scene.classList.toggle('active', i === index));
+        captions.forEach((caption, i) => caption.hidden = i !== index);
+        const title = captions[index].dataset.title;
+        player.querySelector('.step').textContent = `${index + 1} / ${scenes.length}`;
+        player.querySelector('strong').textContent = title;
+        seek.setAttribute('aria-valuetext', `Step ${index + 1}. ${title}`);
+        back.disabled = index === 0;
+        next.disabled = index === scenes.length - 1;
+        effects = scenes[index].getAnimations({ subtree: true });
+      }
+      for (const effect of effects) effect.currentTime = time - index * period;
+    }
+
+    function pause() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      play.textContent = time === duration ? 'Replay' : 'Play';
+    }
+    function advance(now) {
+      draw(time + now - last);
+      last = now;
+      if (time === duration) pause();
+      else frame = requestAnimationFrame(advance);
+    }
+    function run() {
+      if (time === duration) draw(0);
+      play.textContent = 'Pause';
+      last = performance.now();
+      frame = requestAnimationFrame(advance);
+    }
+    function jump(position) {
+      draw(position);
+      pause();
+    }
+    play.onclick = () => frame ? pause() : run();
+    back.onclick = () => jump(index * period - 2000);
+    next.onclick = () => jump((index + 2) * period - 2000);
+    seek.oninput = () => jump(Number(seek.value));
+    reduced.addEventListener('change', () => jump(time));
+    let firstView = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) pause();
+      else if (entry.intersectionRatio >= 0.6 && firstView) {
+        firstView = false;
+        if (!reduced.matches && !time && !frame) run();
+      }
+    }, { threshold: [0, 0.6] });
+
+    table.before(player);
+    player.hidden = false;
+    draw(0);
+    table.classList.add('measure-fallback');
+    observer.observe(player);
+  })();
+</script>
+
+<style>
+  .sheet {
+    color: #101e4b; background: #fff7e7; position: relative; padding-top: 5%;
+    font-variant-numeric: tabular-nums; container-type: inline-size;
+  }
+  .sheet::before, .sheet::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 5%;
+    background: radial-gradient(circle, #101e4b 27%, transparent 30%) center / 100% 7cqw;
+    border-right: 1px dashed #aaa290;
+  }
+  .sheet::before { left: 0; }
+  .sheet::after { right: 0; transform: scaleX(-1); }
+  .heading {
+    margin: 0 9%; padding-bottom: 3%; border-bottom: 1px dashed #aaa290;
+    display: flex; gap: 4%; align-items: center; font-size: 5cqw; line-height: 1.2;
+  }
+  .step { color: #003ccf; font-size: 4.2cqw; white-space: nowrap; }
+  svg { width: 100%; display: block; font-size: 32px; fill: currentColor; text-anchor: middle; }
+  .guide { fill: none; stroke: #cb1d34; stroke-width: 3; }
+  .scale { font-size: 25px; }
+  .weight { fill: #ae152b; font-weight: 700; }
+  .sum { font-size: 43px; font-weight: 700; }
+  .big { font-size: 60px; font-weight: 700; }
+  .letter { font-size: 116px; font-weight: 700; }
+  .scene:not(.active) { display: none; }
+  .controls { display: flex; align-items: center; gap: 4px; padding: 8px 0; }
+  button, input { cursor: pointer; min-height: 44px; }
+  button {
+    min-width: 44px; color: var(--signal); border: none; background: transparent;
+    font: inherit; font-size: 1.25rem;
+  }
+  button:disabled { color: var(--slate); opacity: .5; cursor: default; }
+  button:not(:disabled):hover { background: var(--hairline); }
+  [data-play] { font-size: .95rem; min-width: 64px; }
+  input { flex: 1; min-width: 0; accent-color: var(--signal); }
+  .captions { display: grid; font-size: 1rem; line-height: 1.5; }
+  .captions > div { grid-area: 1 / 1; }
+  .captions > div[hidden] { display: block; visibility: hidden; }
+  @media screen {
+    #slop-measure + :global(.measure-fallback) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  }
+  @media print { #slop-measure { display: none; } }
+
+  /* The scrubber controls the paused CSS animations, including their delays. */
+  .scene * {
+    animation-duration: 600ms; animation-delay: var(--delay, 0ms); animation-fill-mode: both;
+    animation-play-state: paused; animation-timing-function: ease-in-out;
+  }
+  .word { animation-name: unwrap; animation-duration: 1200ms; transform-box: fill-box; }
+  .appear { animation-name: rise; }
+  .letter { animation-name: travel; animation-delay: 500ms; animation-duration: 1800ms; }
+  .head, .needle { animation-name: travel; animation-duration: 1400ms; }
+  .ink { animation-name: print-line; animation-duration: 1400ms; }
+  .strike { animation-name: print-line; animation-delay: 2100ms; }
+  @keyframes unwrap { from { transform: translate(var(--dx), var(--dy)) scaleX(3); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  @keyframes travel { from { transform: translateX(var(--travel)); } }
+  @keyframes print-line { from { clip-path: inset(0 100% 0 0) fill-box; } to { clip-path: inset(0 0 0 0) fill-box; } }
+</style>
