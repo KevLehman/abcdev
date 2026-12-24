@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 332" width="600" height="332" role="img" aria-labelledby="title desc">
+  <title id="title">Two presses of Enter while “Deploy it” is sending</title>
+  <desc id="desc">On the left, Enter tries to send the original draft again and the duplicate is blocked. On the right, Enter sends a new draft saying “to staging”. The first request is still pending in both chats.</desc>
+  <style>
+    text { font: 22px system-ui, sans-serif; fill: #15181b }
+    .label { font-size: 19px; fill: #565c63 }
+    .message { fill: white }
+    .total { font-weight: 650 }
+    @media (prefers-reduced-motion: no-preference) {
+      .first { animation: send .45s .25s backwards }
+      .second { animation: send .45s 1.65s backwards }
+      .strike { animation: strike .32s 2.2s backwards }
+      .total { animation: send .4s 2.65s backwards }
+      @keyframes send { from { opacity: 0; transform: translateY(12px) } }
+      @keyframes strike { from { stroke-dashoffset: 150 } }
+    }
+  </style>
+  <rect width="600" height="332" fill="#efefea"/>
+  <rect x="8" y="8" width="288" height="316" fill="#fff"/>
+  <rect x="304" y="8" width="288" height="316" fill="#fff"/>
+  <path d="M8 60H296M304 60H592M8 264H296M304 264H592" stroke="#d5d6d0"/>
+  <g text-anchor="middle">
+    <text x="152" y="42" font-weight="600">Same draft</text>
+    <text x="448" y="42" font-weight="600">New draft</text>
+    <g class="first">
+      <text class="label" x="63" y="119">Click</text>
+      <text class="label" x="359" y="119">Click</text>
+      <rect x="108" y="84" width="168" height="56" rx="20" fill="#2347ff"/>
+      <rect x="404" y="84" width="168" height="56" rx="20" fill="#2347ff"/>
+      <text class="message" x="192" y="120">Deploy it</text>
+      <text class="message" x="488" y="120">Deploy it</text>
+    </g>
+    <g class="second">
+      <text class="label" x="63" y="193">Enter</text>
+      <text class="label" x="359" y="193">Enter</text>
+      <rect x="108" y="158" width="168" height="56" rx="20" fill="#efefea"/>
+      <rect x="404" y="158" width="168" height="56" rx="20" fill="#2347ff"/>
+      <text x="192" y="194">Deploy it</text>
+      <text class="message" x="488" y="194">to staging</text>
+    </g>
+    <path class="strike" d="M130 190l124 -8" stroke="#9b3324" stroke-width="4" stroke-linecap="round" stroke-dasharray="150"/>
+    <g class="total">
+      <text x="152" y="302">1 request</text>
+      <text x="448" y="302">2 requests</text>
+    </g>
+  </g>
+</svg>
