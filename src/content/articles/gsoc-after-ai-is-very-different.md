@@ -5,243 +5,235 @@ date: 2026-12-24
 slug: "gsoc-after-ai-is-very-different"
 related: you-got-selected-for-gsoc-2026-now-what-1bdc
 tags: ["gsoc", "opensource", "ai", "mentoring"]
-excerpt: "AI wrote the spec, built the feature and fixed every issue your mentor found. The project works. What did you learn this summer?"
+excerpt: "Your mentor leaves a review. You paste it into your agent. The agent explains the fix and you paste that back into GitHub. What did you learn?"
 featuredImage: "../../assets/images/gsoc-after-ai-is-very-different.webp"
 draft: false
 unlisted: true
 featured: false
 ---
 
-Back in May I wrote this in an [article for the people who got selected for Google Summer of Code](/you-got-selected-for-gsoc-2026-now-what-1bdc/).
+Open [this review comment on a Rocket.Chat PR](https://github.com/RocketChat/Rocket.Chat/pull/43580#discussion_r4497860971) and scroll down a little bit. There's a section called **Prompt for AI agents**.
 
-> [!QUOTE] Me, a few months ago
+The bot found something worth checking and went through the trouble of writing the prompt for you too. You can copy it, paste it into your agent and go do something else.
+
+Now imagine you're doing Google Summer of Code and the person leaving you a comment is your mentor. You read it, have absolutely no idea what they're talking about and do exactly the same thing.
+
+Your agent makes the changes, runs the tests and gives you a pretty good explanation of what was wrong. You copy that explanation, paste it into GitHub and request another review.
+
+Your mentor has a follow-up question.
+
+Where do you paste it?
+
+![You forward your mentor's question to the agent and its reply to your mentor. The next question takes the same route.](/images/gsoc-review-loop.svg)
+
+Back in May I wrote this in an [article for the people who got selected for GSoC](/you-got-selected-for-gsoc-2026-now-what-1bdc/).
+
+> [!QUOTE] On spotting AI-generated code
 >
 > Maintainers can smell it.
 
-I was talking about AI-generated code. Sometimes the person even forgets to delete part of the conversation with the LLM lol.
+Ok, say we can tell. Now what? We're all using AI now. I use Codex myself. And I think we're going to see a lot more *good* PRs. The changes make sense, the tests pass, the feature works and the code goes to production.
 
-But what happens when the code is good?
+But what's the point of doing a GSoC project if you ask AI to write the spec, send an agent to build it and spend the summer forwarding messages between your mentor and your agent?
 
-And I mean *good*. The fix makes sense, the test fails without your changes and passes with them. The PR gets merged and the code goes to production.
-
-We're all using AI now. I use Codex myself. And I think we're going to see a lot more of those good PRs.
-
-But what's the point of spending a whole summer on a project if you ask AI to write the spec, hand it to an agent to build the whole thing and never bother to check what it's doing?
-
-The project got a new feature. **What did you learn?**
+**The project got a new feature. What did you learn?**
 
 > [!NOTE] Applying for GSoC?
 >
 > Check [your organization's AI policy](https://developers.google.com/open-source/gsoc/resources/ai_guidance). Some organizations don't allow AI even for writing the proposal.
 
-## What does “send the same message twice” mean?
+## What was the bot asking for?
 
-In [one of my talks](/talks/open-source-contributions/) I use a simple example. You're on a slow connection, you click Send and press Enter and end up sending the same message twice.
+Back to [the actual PR](https://github.com/RocketChat/Rocket.Chat/pull/43580). What I like about this one is that the author took two suggestions from the same bot and made two different decisions.
 
-The button and the keyboard shortcut call the same function. You add a check there to skip the second request while the first one is pending. Your test clicks Send, presses Enter and checks that only one request went out. It passes.
+When several Rocket.Chat servers started at the same time, they loaded settings into memory. One server ran the database migrations while the others waited. By the time they were done waiting, some of the settings they'd loaded could already be outdated.
 
-Your mentor asks whether you can still send a message to somebody else while that request is pending.
+The fix was to read the settings again. Pretty reasonable. But what happens when a migration *deletes* a setting? You can read the whole database as many times as you want, you're never going to get that setting back. How do you know you have to remove it from memory?
 
-You paste the comment into your agent. It moves the check to each individual chat and adds a test. That's actually where the example in my talk ends.
+[The bot caught that](https://github.com/RocketChat/Rocket.Chat/pull/43580#discussion_r4497860971). The author [added the cleanup and a test](https://github.com/RocketChat/Rocket.Chat/pull/43580/files). Then the bot [suggested changing another piece of code](https://github.com/RocketChat/Rocket.Chat/pull/43580#discussion_r4498197256) that handles settings removed while the server is running. The author [said that change belonged in a follow-up](https://github.com/RocketChat/Rocket.Chat/pull/43580#discussion_r4498202956).
 
-But say you send these two messages before the server responds.
-
-> [!CHAT] Same chat, a few seconds apart
->
-> - Deploy it
-> - to staging
-
-That second message is pretty important lol. And the fix you just submitted blocks it.
-
-![After clicking Send on “Deploy it”, pressing Enter again should deliver just one message. Typing “to staging” before pressing Enter should deliver both.](/images/gsoc-two-sends.svg)
+{% embed https://github.com/RocketChat/Rocket.Chat/pull/43580 %}
 
 <details>
-<summary>Reproduce it on paper</summary>
+<summary>How can a setting survive a database migration?</summary>
 
-> [!ENV] Fictional chat app
+> [!ENV] Simplified setup
 >
-> ```text
-> RESPONSE_DELAY_MS=5000
-> ```
+> Two servers, one database, a separate settings cache on each server.
 
-> [!TREE] Two ways to send
+> [!TIMELINE] During startup
 >
-> - Composer
->   - Send button
->   - Keyboard shortcut
+> - Both servers cache setting A.
+> - A migration deletes A.
+> - The second server finishes waiting.
 
-> [!KEYS] In the composer
+> [!TABLE] Before the reload
 >
-> - `Enter` sends
-> - `Shift + Enter` inserts a line break
+> | Where | Setting A |
+> | --- | --- |
+> | Database | Gone |
+> | Second server's cache | Still there |
 
-> [!ENDPOINT] Send a message
+> [!SPEC] After the reload
 >
-> `POST /rooms/42/messages`
+> The cache should no longer contain A.
 
-> [!STEPS] With the per-chat check
+> [!TREE] Under apps/meteor/server
 >
-> 1. Send “Deploy it”.
-> 2. Two seconds later, send “to staging”.
-> 3. Count the requests.
+> - settings
+>   - startup.ts
+>   - startup.test.ts
+>   - CachedSettings.ts
+> - startup
+>   - migrations
+>     - xrun.ts
 
-> [!TERMINAL] Expected trace with the bug
+> [!STEPS] How the patch finds deleted settings
 >
-> ```text
-> 0s  POST  "Deploy it"
-> 2s  SKIP  "to staging"
-> 5s  201   "Deploy it"
-> ```
+> 1. Save the IDs already in memory.
+> 2. Cross off each ID returned by the database.
+> 3. Remove the remaining IDs from the cache.
 
-> [!WARNING] Check the draft too
+> [!WARNING] Why save the IDs first?
 >
-> Does the first response clear what you just typed?
+> A setting registered during the read could otherwise look like a deletion.
+
+> [!DIFF] One more distinction
+>
+> - Removed record — drop the ID.
+> - Record with an undefined value — keep the ID.
+
+> [!CHANGELOG] What changed for users
+>
+> Servers pick up migrated settings without another restart.
 
 </details>
 
-You could spend the whole summer like this. Your mentor finds a problem, you send the comment to your agent and a few minutes later the PR is ready for another review.
+<details>
+<summary>What can you tell about a PR just by counting things?</summary>
 
-Now imagine you're the one who tried sending that second message. You open the network tab, type “to staging”, press Enter and nothing happens. There's only one request. Which, funny enough, is exactly what your test says should happen.
+These numbers come from the [files](https://github.com/RocketChat/Rocket.Chat/pull/43580/files) and [inline review comments](https://api.github.com/repos/RocketChat/Rocket.Chat/pulls/43580/comments), including replies.
 
-**What did you leave out of the spec?**
+> [!STAT] Rocket.Chat PR #43580
+>
+> - **4** commits
+> - **5** files
+> - **157** lines added
 
-You wanted to prevent somebody from sending one message twice. You ended up preventing them from sending two messages.
+> [!METER] Lines added in the test file
+>
+> 63% of the additions (99 of 157, rounded).
 
-Make a copy of your test and type “to staging” before pressing Enter. Now you expect *two* requests. Codex could've written both tests for you. You still had to figure out how the app should behave, and you learned why the first test alone gave you a false sense of security.
+> [!RANK] Inline comments by account
+>
+> - CodeRabbit: 6
+> - PR author: 5
+> - cubic: 4
 
-## You get to figure this out with somebody
+> [!WAFFLE] Bot accounts
+>
+> 67% of inline comments (10 of 15, rounded).
 
-In [*Mentorship, Interrupted*](https://arxiv.org/abs/2610.38167), the authors went through the GSoC mentors' mailing list and interviewed 15 mentors and organization administrators. One mentor thought AI helped contributors ask more specific questions. Another had trouble figuring out what their contributors were thinking because they'd gone quiet.
+> [!CHART] Inline comments by file
+>
+> ```text
+> startup.ts  █████████████ 13
+> xrun.ts     ██             2
+> ```
+
+> [!SPARK] Comments per ten minutes starting at 21:30 UTC on November 6, 2026
+>
+> 3 3 4 3 2
+
+> [!ENDPOINT] GitHub review comments
+>
+> `GET /repos/RocketChat/Rocket.Chat/pulls/43580/comments`
+
+> [!TERMINAL] Read the comments with the GitHub CLI
+>
+> ```sh
+> gh api repos/RocketChat/Rocket.Chat/pulls/43580/comments --jq '.[].body'
+> ```
+
+None of these numbers tell you whether the author should've made that second change.
+
+</details>
+
+## You can disagree with a review
+
+Say that's your GSoC project and you send both comments to your agent. It makes both changes. Your mentor comes back asking why fixing a bug that only happens during startup required changing how every running server handles a deleted setting.
+
+Up until you read that comment you didn't even know there were two places handling this.
+
+Paste the question into Codex and you might get a very convincing explanation of why both changes belong together. Ask it to address the review and you might get a new commit reverting the second change. Which one are you going to submit?
+
+In [*Mentorship, Interrupted*](https://arxiv.org/abs/2610.38167), the authors went through the GSoC mentors' mailing list and interviewed 15 mentors and organization administrators. One mentor described asking contributors why they'd made a change and getting what the mentor identified as an AI-generated answer.
 
 {% embed https://research.google/pubs/mentorship-interrupted-how-ai-disrupts-the-gsoc-pipeline-and-why-mentors-matter-more/ %}
 
-GSoC gives you a few months to learn how to contribute to an open source project. Sometimes you get to take that half-finished PR to the very person who wrote the message composer and debug it together. How often do you get to do that?
+The funny thing is that the first thing you typed into your agent might've been the most useful thing you could've sent your mentor. *I didn't know we handled this in two places. When does the second one run?*
 
-And what happens when you actually want to send “Deploy it” twice?
+## What do you do with the next comment?
+
+Ask Codex to help you find both places. In a codebase as big as Rocket.Chat, finding the files can take longer than reading them.
+
+Then leave the second file alone and try the upgrade again. Can you still reproduce the bug? What happens if you delete a setting *after* the servers start?
+
+Maybe you've just found a separate bug. Now you can open an issue, explain how to reproduce it and link it in your reply. You could even disagree with your mentor and make a pretty good case for fixing both in the same PR.
 
 <details>
-<summary>Would comparing the text work?</summary>
+<summary>Try a review question from the same patch</summary>
 
-> [!SPEC] While the first request is pending
->
-> Each new draft gets a unique ID. Two actions on one draft share its ID. Each draft should go through once.
+Why does the patch take a copy of the cached IDs before reading the database?
 
-> [!TABLE] How many requests should start?
+> [!KEYS] In your editor
 >
-> | Second action | Total |
+> - `⌘ F` to find `reloadSettings` on macOS
+> - `Ctrl F` on Windows or Linux
+
+> [!FLOW] The case to look for
+>
+> Start reading → register a setting in memory → finish reading without that setting
+
+> [!COMPARE] When do you collect the IDs?
+>
+> | | New setting |
 > | --- | --- |
-> | Enter on the original draft | 1 |
-> | Send in another chat | 2 |
-> | Send “to staging” here | 2 |
-> | Type “Deploy it” again and send | 2 |
+> | Before the read | Survives |
+> | After the read | Mistakenly removed |
 
-> [!COMPARE] Two identical messages in one chat
+> [!CHECK] In startup.test.ts
 >
-> | | First ID | Second ID |
-> | --- | --- | --- |
-> | Accidental double submission | A | A |
-> | Deliberate repetition | A | B |
+> - [ ] Find the test that registers a setting during the read.
+> - [ ] Predict what happens if you collect the IDs after the read and subtract the IDs returned.
+> - [ ] Check your prediction against the assertion for `late`.
 
-> [!DECISION] What counts as a duplicate?
+> [!CHAT] What to include in your reply
 >
-> Check the pending draft ID. I'm perfectly capable of sending “hello” twice, especially when you're ignoring me.
+> - When the new setting appeared.
+> - Why collecting the IDs later would remove it.
 
-> [!FLOW] One possible implementation
+> [!DECISION] Keep the original order
 >
-> Capture draft → skip pending IDs → mark pending → send → release ID on completion
+> Only settings present before the read are candidates for removal.
 
-</details>
-
-<details>
-<summary>Compare the fixes across four ways of sending a message</summary>
-
-> [!RANK] Predicted passes in the four examples above
->
-> - Check draft ID: 4
-> - Check text within the chat: 3
-> - Check chat: 2
-> - One global flag: 1
-
-> [!METER] Where my talk ended
->
-> 50% of these cases work with one pending flag per chat.
-
-> [!WAFFLE] Comparing text
->
-> 25% of the cases still fail. You can't deliberately repeat yourself.
-
-> [!CHART] Requests started across the four cases
->
-> ```text
-> No check  ████████ 8
-> Draft ID  ███████  7
-> Text      ██████   6
-> Chat      █████    5
-> Global    ████     4
-> ```
-
-> [!SPARK] Pending requests as both sends start and finish
->
-> 0 1 2 1 0
-
-> [!STAT] With the draft ID check
->
-> - **1** duplicate prevented
-> - **0** intentional sends blocked
-
-</details>
-
-Ask your agent to find where the composer clears the text. Put a breakpoint there. Does the next draft get a new ID right away or when the server responds? Does it even have an ID? I have no idea, I just made up the app.
-
-## Ok, now you review my PR
-
-[Sanket Shevkar wrote about an idea from the GSoC Mentor Summit](https://accordproject.org/news/accord-project-at-gsoc-mentor-summit-2026/). Give applicants a problem and let them figure out what to propose. I like that idea. Why stop once you're selected?
-
-{% embed https://accordproject.org/news/accord-project-at-gsoc-mentor-summit-2026/ %}
-
-Two weeks later I open a PR that disables the upload button while a file is being uploaded. You've already spent quite a bit of time figuring out all the different ways to send a message. What would you try first?
-
-<details>
-<summary>What would you ask me before approving?</summary>
-
-> [!DIFF] My pull request
->
-> - Added a pending flag to the button.
-> - Kept drag and drop as it was.
-
-> [!CHECK] Try it
->
-> - [x] Check that the button stays disabled.
-> - [ ] Drop another file into the chat.
-> - [ ] Paste a screenshot.
-
-> [!FAQ] Can two uploads run at once?
->
-> **Does the app support it?** Check what happens when you select two files together.
-
-> [!TIMELINE] A failure worth checking
->
-> - Start uploading a video.
-> - Paste a screenshot.
-> - The screenshot finishes first. Is the video still listed?
-
-> [!BOARD] Split the review
+> [!BOARD] Still unsure?
 >
 > - **You**
->   - Check the other ways to upload.
-> - **Me**
->   - Check what the server accepts.
+>   - Share the failing case.
+> - **Mentor**
+>   - Help trace when settings get registered.
 
-> [!CHANGELOG] A possible release note after your review
+> [!FAQ] Is the setting really deleted?
 >
-> - Fixed an issue where uploading a screenshot hid an ongoing video upload.
+> **From the database?** No. This test only checks what stays in memory.
 
 </details>
 
-> [!TIP] Reviewing your mentor's PR
+> [!TIP] When you're stuck
 >
-> You can leave a comment asking how something works. You don't need to find a bug to justify being there.
+> Send your mentor the smallest example where what you expected and what actually happened are different. You don't have to wait until you've fixed it.
 
-One of [Google's goals for GSoC](https://developers.google.com/open-source/gsoc/faq) is for people to stick around in open source. We spend quite a bit of time teaching you how to get a PR merged. How much time do we spend teaching you how to review somebody else's?
+One of [Google's goals for GSoC](https://developers.google.com/open-source/gsoc/faq) is for people to stick around in open source. You get a few months to work alongside the people who built the software, ask them questions and have them question your decisions too.
 
-By the end of the summer, you could be the person a new contributor asks for help with the message composer. You already know why that one weird check is there. You put it there.
+By the end of the summer, somebody else could open a PR touching those same two files. You'd know enough to review it.

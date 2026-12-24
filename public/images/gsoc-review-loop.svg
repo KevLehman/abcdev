@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 310" width="600" height="310" role="img" aria-labelledby="title desc">
+  <title id="title">Passing a code review back and forth</title>
+  <desc id="desc">The mentor's question goes through you to the agent. You send the agent's proposed answer back to the mentor. The follow-up question follows the same path.</desc>
+  <style>
+    text { font: 22px system-ui, sans-serif; fill: #15181b; text-anchor: middle }
+    .role { font-weight: 700 }
+    .question { stroke: #2247dc; fill: #2247dc }
+    .answer { stroke: #b43c1e; fill: #b43c1e }
+    @media (prefers-reduced-motion: no-preference) {
+      .out, .back, .again { animation: pass 1.5s ease-in-out both }
+      .back { animation-delay: 1.5s }
+      .again { animation-delay: 3s }
+      @keyframes pass {
+        0% { opacity: 0; transform: translateX(-210px) }
+        10%, 90% { opacity: 1 }
+        40%, 60% { transform: translateX(0) }
+        100% { opacity: 0; transform: translateX(210px) }
+      }
+    }
+  </style>
+  <rect width="600" height="310" fill="#faf6ed"/>
+  <rect x="238" width="124" height="310" fill="#f1e9db"/>
+  <text class="role" x="80" y="40">Mentor</text>
+  <text class="role" x="300" y="40">You</text>
+  <text class="role" x="520" y="40">Agent</text>
+  <path d="M80 58V292 M520 58V292" stroke="#aaa499" stroke-dasharray="5 5"/>
+  <text x="300" y="89">Review question</text>
+  <text x="300" y="168">Proposed answer</text>
+  <text x="300" y="247">Follow-up question</text>
+  <g class="question">
+    <path d="M80 111H510 M80 269H510" stroke-width="3"/>
+    <path d="M520 111l-17 -9v18z M520 269l-17 -9v18z"/>
+    <circle class="out" cx="300" cy="111" r="8"/>
+    <circle class="again" cx="300" cy="269" r="8"/>
+  </g>
+  <g class="answer" transform="translate(600 0) scale(-1 1)">
+    <path d="M80 190H510" stroke-width="3"/>
+    <path d="M520 190l-17 -9v18z"/>
+    <circle class="back" cx="300" cy="190" r="8"/>
+  </g>
+</svg>
