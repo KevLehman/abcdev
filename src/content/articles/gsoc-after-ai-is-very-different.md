@@ -5,7 +5,7 @@ date: 2026-12-24
 slug: "gsoc-after-ai-is-very-different"
 related: you-got-selected-for-gsoc-2026-now-what-1bdc
 tags: ["gsoc", "opensource", "ai", "mentoring"]
-excerpt: "I can approve your PR, use your code in production and still have no idea what you learned. That's a problem when I'm your GSoC mentor."
+excerpt: "AI wrote the spec, built the feature and fixed every issue your mentor found. The project works. What did you learn this summer?"
 featuredImage: "../../assets/images/gsoc-after-ai-is-very-different.webp"
 draft: false
 unlisted: true
@@ -22,36 +22,38 @@ I was talking about AI-generated code. Sometimes the person even forgets to dele
 
 But what happens when the code is good?
 
-And I mean *good*. You found the bug, the fix makes sense, the test fails without your changes and passes with them. I'd approve that PR. I might've used AI to review it too.
+And I mean *good*. The fix makes sense, the test fails without your changes and passes with them. The PR gets merged and the code goes to production.
 
-It feels like we're all using AI. I use Codex myself. And I think we're going to see a lot more of those good PRs.
+We're all using AI now. I use Codex myself. And I think we're going to see a lot more of those good PRs.
 
-**I can approve your PR, use your code in production and still have no idea what you learned.** Which is a little bit of a problem when I'm your mentor.
+But what's the point of spending a whole summer on a project if you ask AI to write the spec, hand it to an agent to build the whole thing and never bother to check what it's doing?
+
+The project got a new feature. **What did you learn?**
 
 > [!NOTE] Applying for GSoC?
 >
 > Check [your organization's AI policy](https://developers.google.com/open-source/gsoc/resources/ai_guidance). Some organizations don't allow AI even for writing the proposal.
 
-## How much of your project did I do?
+## What does “send the same message twice” mean?
 
 In [one of my talks](/talks/open-source-contributions/) I use a simple example. You're on a slow connection, you click Send and press Enter and end up sending the same message twice.
 
-The button and the keyboard shortcut call the same function. You add a check there to skip the second request while the first one is pending. Works pretty well.
+The button and the keyboard shortcut call the same function. You add a check there to skip the second request while the first one is pending. Your test clicks Send, presses Enter and checks that only one request went out. It passes.
 
-Now, can I send a message to somebody else while that request is still pending?
+Your mentor asks whether you can still send a message to somebody else while that request is pending.
 
-You paste my comment into your agent and it moves the check to each individual chat and adds a test. That's actually where the example in my talk ends.
+You paste the comment into your agent. It moves the check to each individual chat and adds a test. That's actually where the example in my talk ends.
 
-But say I send you these two messages.
+But say you send these two messages before the server responds.
 
 > [!CHAT] Same chat, a few seconds apart
 >
 > - Deploy it
 > - to staging
 
-I'd very much appreciate it if the second message went through as well.
+That second message is pretty important lol. And the fix you just submitted blocks it.
 
-![While “Deploy it” is sending, Enter should skip a duplicate but send a new draft saying “to staging”.](/images/gsoc-two-sends.svg)
+![After clicking Send on “Deploy it”, pressing Enter again should deliver just one message. Typing “to staging” before pressing Enter should deliver both.](/images/gsoc-two-sends.svg)
 
 <details>
 <summary>Reproduce it on paper</summary>
@@ -97,25 +99,25 @@ I'd very much appreciate it if the second message went through as well.
 
 </details>
 
-I can keep doing this the whole summer. I find the edge case, I tell you where to look, I suggest a solution and you ask the agent to implement it. By the final evaluation we have a pretty good feature and a bunch of tests.
+You could spend the whole summer like this. Your mentor finds a problem, you send the comment to your agent and a few minutes later the PR is ready for another review.
 
-**Which one of us got better at reviewing code?**
+Now imagine you're the one who tried sending that second message. You open the network tab, type “to staging”, press Enter and nothing happens. There's only one request. Which, funny enough, is exactly what your test says should happen.
 
-I did. I got to think about all the ways I could break your implementation. I could've given you the opportunity to do the same thing by shutting up a little bit earlier.
+**What did you leave out of the spec?**
 
-## We do this as mentors too
+You wanted to prevent somebody from sending one message twice. You ended up preventing them from sending two messages.
 
-It's Friday, you've been stuck for two days and it takes me five minutes to explain exactly how to fix this. I've just done the same thing I'm asking you to be careful with when using AI.
+Make a copy of your test and type “to staging” before pressing Enter. Now you expect *two* requests. Codex could've written both tests for you. You still had to figure out how the app should behave, and you learned why the first test alone gave you a false sense of security.
 
-In [*Mentorship, Interrupted*](https://arxiv.org/abs/2610.38167), the authors went through the GSoC mentors' mailing list and interviewed 15 mentors and organization administrators. One mentor described how much **they** learned debugging something with a contributor. Another had trouble figuring out what their contributors were thinking because they'd gone quiet.
+## You get to figure this out with somebody
+
+In [*Mentorship, Interrupted*](https://arxiv.org/abs/2610.38167), the authors went through the GSoC mentors' mailing list and interviewed 15 mentors and organization administrators. One mentor thought AI helped contributors ask more specific questions. Another had trouble figuring out what their contributors were thinking because they'd gone quiet.
 
 {% embed https://research.google/pubs/mentorship-interrupted-how-ai-disrupts-the-gsoc-pipeline-and-why-mentors-matter-more/ %}
 
-You can be opening PRs, addressing every single one of my comments and still be pretty much absent from the conversation.
+GSoC gives you a few months to learn how to contribute to an open source project. Sometimes you get to take that half-finished PR to the very person who wrote the message composer and debug it together. How often do you get to do that?
 
-I'd much rather get a half-finished PR with a question about something you tried. We can sit down and debug it together. How often do you get to do that with the person who wrote the code?
-
-Back to the chat. How can you tell whether I meant to send the same message twice?
+And what happens when you actually want to send “Deploy it” twice?
 
 <details>
 <summary>Would comparing the text work?</summary>
@@ -189,9 +191,7 @@ Back to the chat. How can you tell whether I meant to send the same message twic
 
 </details>
 
-Maybe you don't know how the app identifies a draft. Neither do I, I just made up the app. Ask your agent to help you find where the composer clears the text. Does the next draft get a new ID right away or when the server responds? That little detail could make my suggestion completely useless.
-
-And please tell me when you figure that out. Otherwise I'll keep suggesting the same thing to the next person who comes along.
+Ask your agent to find where the composer clears the text. Put a breakpoint there. Does the next draft get a new ID right away or when the server responds? Does it even have an ID? I have no idea, I just made up the app.
 
 ## Ok, now you review my PR
 
@@ -199,7 +199,7 @@ And please tell me when you figure that out. Otherwise I'll keep suggesting the 
 
 {% embed https://accordproject.org/news/accord-project-at-gsoc-mentor-summit-2026/ %}
 
-Say two weeks later I open a PR that disables the upload button while a file is being uploaded. You've spent more time working on the composer than I have. Why am I still the only one reviewing PRs?
+Two weeks later I open a PR that disables the upload button while a file is being uploaded. You've already spent quite a bit of time figuring out all the different ways to send a message. What would you try first?
 
 <details>
 <summary>What would you ask me before approving?</summary>
@@ -242,6 +242,6 @@ Say two weeks later I open a PR that disables the upload button while a file is 
 >
 > You can leave a comment asking how something works. You don't need to find a bug to justify being there.
 
-One of [Google's goals for GSoC](https://developers.google.com/open-source/gsoc/faq) is for people to stick around in open source. We spend quite a bit of time teaching you how to get a PR merged. How much time do we spend teaching you how to decide whether somebody else's PR should be merged?
+One of [Google's goals for GSoC](https://developers.google.com/open-source/gsoc/faq) is for people to stick around in open source. We spend quite a bit of time teaching you how to get a PR merged. How much time do we spend teaching you how to review somebody else's?
 
-I'd be very happy to have your project running in production by the end of the summer. I'd be even happier if a few months later somebody opens a PR touching the message composer and the first thing I do is request a review from you.
+By the end of the summer, you could be the person a new contributor asks for help with the message composer. You already know why that one weird check is there. You put it there.
